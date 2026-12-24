@@ -146,6 +146,7 @@
     // 사전 정보: 집단급식소·도시락일 때만
     $('#step-pre').hidden = !M.isMeal(M.BIZ_TYPES.find(b => b.code === r.bizType));
     $$('#mealType button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cur.pre.mealType));
+    $('#dorm-l').hidden = r.bizType !== 'SCH'; $$('#dorm button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cur.pre.dorm));   // 12.24. 기숙사 학교(사전 정보)
     $$('[data-p]').forEach(i => i.value = cur.pre[i.dataset.p] ?? '');
     renderFoodCat(); renderTeam(); renderPrep(); renderAside(); showIncub();
     if (window.syncFacTiles) syncFacTiles();   // 12.18. 시설 종류 타일
@@ -290,6 +291,7 @@
   $('#form').addEventListener('keydown', e => { const i = e.target.closest('.food-in'); if (!i || e.key !== 'Enter') return; e.preventDefault();
     const l = $$('.food-in', i.closest('.food-list')), n = l[l.indexOf(i) + 1]; if (n) n.focus(); });
   $$('#mealType button').forEach(b => b.addEventListener('click', () => { cur.pre.mealType = cur.pre.mealType === b.dataset.v ? '' : b.dataset.v; render(); saveSoon(); }));
+  $$('#dorm button').forEach(b => b.addEventListener('click', () => { cur.pre.dorm = cur.pre.dorm === b.dataset.v ? '' : b.dataset.v; render(); saveSoon(); }));
   $$('[data-p]').forEach(i => i.addEventListener('input', () => { cur.pre[i.dataset.p] = i.value === '' ? null : Number(i.value); saveSoon(); }));
 
   // 시험용 가상 사건

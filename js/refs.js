@@ -30,8 +30,7 @@
     if (!pg) return null;
     return { url: `${d.f}#page=${pg + d.off}`, label: `${d.n} p.${pg}` };
   }
-  function open(r) { if (!r) return false; if (/manual-env-2024/.test(r.url)) { if (g.toast) g.toast(r.label + ' · 지원단 배포 자료(원문 비공개)'); return true; }   // 시험판: 작성매뉴얼 PDF는 넣지 않음
-    try { window.open(r.url, '_blank', 'noopener'); } catch (e) { /* 무시 */ } if (g.toast) g.toast(r.label + ' 열기'); return true; }
+  function open(r) { if (!r) return false; try { window.open(r.url, '_blank', 'noopener'); } catch (e) { /* 무시 */ } if (g.toast) g.toast(r.label + ' 열기'); return true; }
   // 출처 글자(예: 'p.57 그림9 · 고시 별지 제2호 1-2 · 법 제88조제2항제7호')를 부분마다 누를 수 있는 글자로
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function linkify(text, defLaw) {

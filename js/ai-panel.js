@@ -81,6 +81,7 @@
   const D = g.QA_DEMO || { QA: {}, CATS: [], A: [] };
   const ICO = {
     hand: '<path d="M8 21h8a3 3 0 0 0 3-3v-6a1.5 1.5 0 0 0-3 0V6.5a1.5 1.5 0 0 0-3 0V5a1.5 1.5 0 0 0-3 0v1.5a1.5 1.5 0 0 0-3 0V14l-1.6-1.6a1.4 1.4 0 0 0-2 2L8 21z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
     gavel: '<path d="M14 4l6 6M11 7l6 6M8 10l6 6"/><path d="M12.5 5.5l-7 7M4 21h10"/>',
     clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 11h6M9 15h4"/>',
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',

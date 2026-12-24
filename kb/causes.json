@@ -1,0 +1,1188 @@
+{
+ "file": "causes",
+ "title": "추정 원인 후보(지침 제3장 Ⅲ)",
+ "sets": {
+  "TYPE": {
+   "shape": "map",
+   "items": [
+    {
+     "id": "CAUSE.TYPE.WATER",
+     "type": "cause",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "81",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "water",
+     "value": {
+      "n": "식품용수 오염",
+      "p": "p.81"
+     }
+    },
+    {
+     "id": "CAUSE.TYPE.INGR",
+     "type": "cause",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "83",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "ingr",
+     "value": {
+      "n": "식재료 오염",
+      "p": "p.83"
+     }
+    },
+    {
+     "id": "CAUSE.TYPE.FAC",
+     "type": "cause",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "85",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "fac",
+     "value": {
+      "n": "시설·사람에 의한 오염",
+      "p": "p.85"
+     }
+    }
+   ]
+  },
+  "C": {
+   "shape": "map",
+   "items": [
+    {
+     "id": "CAUSE.W1",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "W1",
+     "value": [
+      "water",
+      "분변에 오염된 지하수 사용"
+     ]
+    },
+    {
+     "id": "CAUSE.W2",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "W2",
+     "value": [
+      "water",
+      "비식용 지하수와 상수 혼용 사용"
+     ]
+    },
+    {
+     "id": "CAUSE.W3",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "W3",
+     "value": [
+      "water",
+      "용수탱크·정수시설 관리 불량"
+     ]
+    },
+    {
+     "id": "CAUSE.W4",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "W4",
+     "value": [
+      "water",
+      "부적합 지하수 사용"
+     ]
+    },
+    {
+     "id": "CAUSE.W5",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "W5",
+     "value": [
+      "water",
+      "수질검사 미실시"
+     ]
+    },
+    {
+     "id": "CAUSE.I1",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "I1",
+     "value": [
+      "ingr",
+      "부패·변질 원료 및 식품 사용"
+     ]
+    },
+    {
+     "id": "CAUSE.I2",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "I2",
+     "value": [
+      "ingr",
+      "소비기한 경과 제품 사용"
+     ]
+    },
+    {
+     "id": "CAUSE.I3",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "I3",
+     "value": [
+      "ingr",
+      "무허가 업소 원료 납품"
+     ]
+    },
+    {
+     "id": "CAUSE.I4",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "I4",
+     "value": [
+      "ingr",
+      "비위생적으로 취급된 식재료 사용"
+     ]
+    },
+    {
+     "id": "CAUSE.F1",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "F1",
+     "value": [
+      "fac",
+      "제반 시설·설비 기준 미달"
+     ]
+    },
+    {
+     "id": "CAUSE.F2",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "F2",
+     "value": [
+      "fac",
+      "조리·가열온도 미흡"
+     ]
+    },
+    {
+     "id": "CAUSE.F3",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "F3",
+     "value": [
+      "fac",
+      "전처리 과정 교차 오염"
+     ]
+    },
+    {
+     "id": "CAUSE.F4",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "F4",
+     "value": [
+      "fac",
+      "냉장·냉동 관리 온도 미준수"
+     ]
+    },
+    {
+     "id": "CAUSE.F5",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "F5",
+     "value": [
+      "fac",
+      "종사자 건강 진단 미실시"
+     ]
+    },
+    {
+     "id": "CAUSE.F6",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "F6",
+     "value": [
+      "fac",
+      "감염자(질환자)의 급식조리 종사"
+     ]
+    }
+   ]
+  },
+  "MAP": {
+   "shape": "map",
+   "items": [
+    {
+     "id": "CAUSE.MAP.1-1-소비기한-경과-원료-보관-사용",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-1|소비기한 경과 원료 보관·사용",
+     "value": "I2"
+    },
+    {
+     "id": "CAUSE.MAP.1-1-부패-변질-원료-확인",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-1|부패·변질 원료 확인",
+     "value": "I1"
+    },
+    {
+     "id": "CAUSE.MAP.1-1-무허가-업체-원료-구입",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-1|무허가 업체 원료 구입",
+     "value": "I3"
+    },
+    {
+     "id": "CAUSE.MAP.1-2-납품-온도-미확인",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-2|납품 온도 미확인",
+     "value": "I4"
+    },
+    {
+     "id": "CAUSE.MAP.1-2-운반차량-온도-부적정",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-2|운반차량 온도 부적정",
+     "value": "I4"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-수질검사-부적합-이력-있음",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-3|수질검사 부적합 이력 있음",
+     "value": "W4"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-저수조-청소-소독-미흡",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-3|저수조 청소·소독 미흡",
+     "value": "W3"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-저수조-잠금-안-됨",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-3|저수조 잠금 안 됨",
+     "value": "W3"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-지하수-상수도-혼용",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-3|지하수·상수도 혼용",
+     "value": "W2"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-배관-혼입-가능-구조",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "1-3|배관 혼입 가능 구조",
+     "value": "W2"
+    },
+    {
+     "id": "CAUSE.MAP.2-1-냉장-온도-10--초과",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "2-1|냉장 온도 10℃ 초과",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.2-1-냉동-온도-영하-18--초과",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "2-1|냉동 온도 영하 18℃ 초과",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.2-1-성에-청소-불량",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "2-1|성에·청소 불량",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.2-1-원재료-완제품-혼재",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "폐기",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 고시 서식대로 2-2로 옮김(CAUSE.MAP.2-2-원재료-완제품-혼재)",
+     "key": "2-1|원재료·완제품 혼재",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.2-2-식품-비식품-혼재",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "2-2|식품·비식품 혼재",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.2-2-바닥-벽-밀착-보관",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "2-2|바닥·벽 밀착 보관",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.2-2-해충-설치류-흔적",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "2-2|해충·설치류 흔적",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-칼-도마-구분-사용-안-함",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-1|칼·도마 구분 사용 안 함",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-바닥에서-작업",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-1|바닥에서 작업",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-채소류-소독-미실시",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-1|채소류 소독 미실시",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-비가열-식품-교차오염-우려",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-1|비가열 식품 교차오염 우려",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-2-실온-장시간-해동",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-2|실온 장시간 해동",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.3-2-해동-후-재냉동",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-2|해동 후 재냉동",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.3-2-해동-중-교차오염-우려",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-2|해동 중 교차오염 우려",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-3-중심온도-확인-안-함",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-3|중심온도 확인 안 함",
+     "value": "F2"
+    },
+    {
+     "id": "CAUSE.MAP.3-3-가열-온도-시간-미달",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-3|가열 온도·시간 미달",
+     "value": "F2"
+    },
+    {
+     "id": "CAUSE.MAP.3-3-대량-조리-가열-불균일-우려",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-3|대량 조리 가열 불균일 우려",
+     "value": "F2"
+    },
+    {
+     "id": "CAUSE.MAP.3-4-조리-후-2시간-넘게-보관",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-4|조리 후 2시간 넘게 보관",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.3-4-배식-온도-관리-미흡",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-4|배식 온도 관리 미흡",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.3-6-용기-세척-상태-불량",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-6|용기 세척 상태 불량",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-6-식품용-아닌-용기-사용",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-6|식품용 아닌 용기 사용",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.3-6-운반-용기-온도-관리-미흡",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "3-6|운반 용기 온도 관리 미흡",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.4-1-바닥-배수구-청소-불량",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "4-1|바닥·배수구 청소 불량",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-1-천장-응결수-벗겨짐",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "4-1|천장 응결수·벗겨짐",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-1-방충망-출입문-훼손",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "4-1|방충망·출입문 훼손",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-2-화장실-위생-불량",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "4-2|화장실 위생 불량",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-2-작업장과-분리-안-됨",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "4-2|작업장과 분리 안 됨",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-2-손-씻는-시설-미비",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "4-2|손 씻는 시설 미비",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.2-2-원재료-완제품-혼재",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 2-1에서 옮김(고시 서식 2-2)",
+     "key": "2-2|원재료·완제품 혼재",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.1-1-검사받지-않은-축산물-사용",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-1|검사받지 않은 축산물 사용",
+     "value": "I3"
+    },
+    {
+     "id": "CAUSE.MAP.1-1-이물-혼입-원료-확인",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-1|이물 혼입 원료 확인",
+     "value": "I1"
+    },
+    {
+     "id": "CAUSE.MAP.1-1-비위생적으로-취급된-식재료-사용",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-1|비위생적으로 취급된 식재료 사용",
+     "value": "I4"
+    },
+    {
+     "id": "CAUSE.MAP.1-2-검수-시-보관방법-원산지-미확인",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-2|검수 시 보관방법·원산지 미확인",
+     "value": "I4"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-수질검사-미실시",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-3|수질검사 미실시",
+     "value": "W5"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-살균-소독장치-작동-안-함",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-3|살균·소독장치 작동 안 함",
+     "value": "W3"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-필터-교체-안-함",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-3|필터 교체 안 함",
+     "value": "W3"
+    },
+    {
+     "id": "CAUSE.MAP.1-3-취수원이-오염원과-20M-이내",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "1-3|취수원이 오염원과 20m 이내",
+     "value": "W1"
+    },
+    {
+     "id": "CAUSE.MAP.2-1-냉장-냉동고-용량-부족",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "2-1|냉장·냉동고 용량 부족",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.2-2-선입선출-안-함",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "2-2|선입선출 안 함",
+     "value": "I2"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-기구-소독-절차-주기-미흡",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-1|기구 소독 절차·주기 미흡",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-행주-장갑-구분-사용-안-함",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-1|행주·장갑 구분 사용 안 함",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-1-육류-수산물-세척-절단-교차오염-우려",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-1|육류·수산물 세척·절단 교차오염 우려",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.3-2-부적절한-해동-방법",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-2|부적절한 해동 방법",
+     "value": "F4"
+    },
+    {
+     "id": "CAUSE.MAP.3-3-재가열-기준-없음",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-3|재가열 기준 없음",
+     "value": "F2"
+    },
+    {
+     "id": "CAUSE.MAP.3-3-냉각-기준-없음-냉각-지연",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-3|냉각 기준 없음·냉각 지연",
+     "value": "F2"
+    },
+    {
+     "id": "CAUSE.MAP.3-4-조리-후-섭취까지-시간-기준-없음",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-4|조리 후 섭취까지 시간 기준 없음",
+     "value": "F2"
+    },
+    {
+     "id": "CAUSE.MAP.3-4-배식-도구-불결",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "3-4|배식 도구 불결",
+     "value": "F3"
+    },
+    {
+     "id": "CAUSE.MAP.4-1-바닥-젖음-재질-부적합",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "4-1|바닥 젖음·재질 부적합",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-1-조리장-온도-높음",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "4-1|조리장 온도 높음",
+     "value": "F1"
+    },
+    {
+     "id": "CAUSE.MAP.4-1-시설-설비-기준-미달",
+     "type": "cause",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "12.7. 새 관찰 보기 연결",
+     "key": "4-1|시설·설비 기준 미달",
+     "value": "F1"
+    }
+   ]
+  }
+ }
+}

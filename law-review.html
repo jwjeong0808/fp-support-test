@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법령 연결 자문 · 식중독 대응 통합 지원시스템</title>
+<link rel="stylesheet" href="css/base.css">
+<style>
+  body { margin: 0; background: var(--bg, #F4F6F9); font-family: var(--font); color: var(--ink); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 20px 60px; }
+  .top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .top img { height: 34px; }
+  .top .nm { font-weight: 800; font-size: 17px; } .top .sub { font-size: 12px; color: var(--ink-3); }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h1.ttl { text-align: center; font-size: 26px; margin: 6px 0 18px; }
+  .sec-h { display: inline-block; min-width: 230px; text-align: center; font-size: 17px; font-weight: 700; margin: 14px 0 10px; padding: 7px 26px; background: #fff; border: 1px solid #333; box-shadow: 3px 3px 0 #444; }
+  .sec-p { margin: 0 0 14px; padding: 0 4px; font-size: 15.5px; line-height: 1.85; text-indent: .6em; }
+  .lead { color: var(--ink-2); line-height: 1.7; margin: 0 0 14px; }
+  .item { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  .item .no { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; font-weight: 800; color: #fff; background: #B5532A; border-radius: 999px; font-size: 16px; }
+  .item .law-head { gap: 10px; margin-bottom: 8px; }
+  .law-head .law-title { font-size: 18px; }
+  .lt-hd { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .lt-hd small { flex: 1; margin: 0 !important; }
+  .law-text.flash { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px #FFD54D; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .pv { margin: 4px 0 10px; }
+  .pv-cap { font-size: 13.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 6px; text-align: center; }
+  .qa-sub { list-style: none; padding-left: 14px; margin: 4px 0 2px; }
+  .qa-sub li { margin: 2px 0; }
+  .qa-sub b { color: #6B4E00; }
+  .pv-phone { width: min(390px, 100%); box-sizing: border-box; border: 8px solid #1F2937; border-radius: 26px; background: #fff; padding: 16px 14px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.15); margin: 0 auto; }
+  .pv-phone .law-title { font-size: 16px; }
+  .pv-phone .law-text { font-size: 14px; }
+  .pv-phone .law-links .btn { flex: 1 1 100%; white-space: normal; height: auto; min-height: 40px; padding: 8px 10px; line-height: 1.4; }
+  .pv-who { display: inline-block; font-weight: 700; font-size: 13px; padding: 2px 10px; margin: 6px 0 4px; border-radius: 999px; background: #FFF6DB; border: 1px solid #E9B949; color: #6B4E00; }
+  .optv .lnk-who { min-width: 150px; box-sizing: border-box; }
+  .law-it { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-2); }
+  .law-it > div { flex: 1; } .law-it b { display: block; font-size: 14px; } .law-it .ref { font-size: 12.5px; color: var(--ink-2); } .law-it .why { font-size: 12px; color: var(--ink-3); }
+  .law-grp { font-size: 12.5px; font-weight: 800; color: var(--ink-2); margin: 10px 0 2px; }
+  .law-note { font-size: 12.5px; margin: 8px 0; color: #7A3E00; }
+  .fac-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 10px; align-items: start; }
+  .fac-grid button { min-height: 36px; padding: 4px 6px; border-radius: 8px; border: 1px solid #C9D6EA; background: #fff; font: 700 13.5px var(--font); color: var(--brand); cursor: pointer; line-height: 1.3; }
+  .fac-grid button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); border-style: solid; color: #fff; }
+  @media (max-width: 640px) { .fac-grid { grid-template-columns: repeat(3, 1fr); } .fac-grid button { grid-column: auto !important; grid-row: auto !important; } }
+  .law-cond { position: relative; margin: 22px 0 4px; padding: 14px 12px 2px; border: 2px solid #E9B949; border-radius: 10px; background: #FFFBEB; }
+  .law-cond-h { position: absolute; top: -13px; left: 10px; padding: 2px 12px; border-radius: 999px; background: #E9B949; color: #3D2B00; font-size: 13px; font-weight: 800; }
+  .law-cond .law-it:first-of-type { border-top: 0; }
+  .pv-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 8px; }
+  .pv-tabs button { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #C9D6EA; background: #fff; font: 600 13px var(--font); color: var(--brand); cursor: pointer; }
+  .pv-tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .qa-fac { display: inline-block; margin: 0 6px 2px 0; padding: 1px 10px; border-radius: 999px; background: #FFF6DB; border: 1px solid #E9B949; color: #6B4E00; font-size: 13px; font-weight: 800; }
+  .std-t { table-layout: fixed; } .std-t td { font-size: 13px; } .std-t th:first-child { width: 92px; } .std-t th:nth-child(2) { width: 22%; } .std-t td.fac { font-weight: 700; }
+  .std-t .lc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; margin: 0 0 4px; font-size: 12px; } .std-t .lc small { white-space: nowrap; } .std-t .lc b { word-break: keep-all; } .std-add { margin-top: 6px; } .std-add b { font-size: 12.5px; margin-right: 4px; }
+  .lc-link { cursor: pointer; } .lc-link:hover { box-shadow: 0 0 0 2px #9DBBF0; }
+  .stage-h { margin: 26px 0 10px; padding: 8px 14px; font-size: 18px; color: #fff; background: var(--brand); border-radius: 10px; }
+  .std-note { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
+  .qa-crit { margin: 2px 0 4px; padding: 6px 10px; background: #fff; border-left: 3px solid #E9B949; border-radius: 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+  .qa-crit b { color: #6B4E00; margin-right: 4px; }
+  .qa-l { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+  .qa-l .lk { font-size: 12px; padding: 2px 8px; }
+  .pv-ref { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
+  .pv-q { border: 1.5px dashed #C2410C; color: #9A3412; background: #FFF7ED; border-radius: 8px; padding: 10px 12px; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .item .hold-box { font-size: 16px; line-height: 1.8; padding: 14px 18px; color: var(--ink); background: #FFF6DB; border: 2px solid #E9B949; border-left-width: 6px; }
+  .item .hold-box b { color: #0F2A55; }
+  .ans { margin-top: 10px; border: 2px solid #9DBBF0; border-radius: 10px; background: #F5F9FF; padding: 10px 14px 12px; }
+  .ans label { display: block; font-weight: 800; color: var(--brand); margin-bottom: 6px; font-size: 15px; }
+  .ans textarea { width: 100%; box-sizing: border-box; min-height: 84px; border: 1px solid #C9D6EA; border-radius: 8px; padding: 10px 12px; font: 15.5px/1.7 var(--font); color: var(--ink); background: #fff; resize: vertical; }
+  .ans textarea:focus { outline: 3px solid #9DBBF0; outline-offset: 1px; }
+  .ans .saved { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; min-height: 1em; }
+  .tools { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .tools .st { font-size: 12px; color: var(--ink-3); }
+  .optv { margin: 10px 0; }
+  .optv .lnk-row.sel { cursor: pointer; border-radius: 8px; }
+  .optv .lnk-row.sel:hover { background: #F5F9FF; }
+  .optsel { border: 1px solid #C9D6EA; border-left: 4px solid var(--brand); border-radius: 10px; background: #F7FAFE; padding: 10px 14px 14px; }
+  .optsel .lnk { margin: 0 0 12px; background: #fff; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+  .bar .st { font-size: 13px; color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .two > div { border: 1px solid #C9D6EA; border-left: 4px solid var(--brand); background: #F7FAFE; border-radius: 8px; padding: 12px 14px; line-height: 1.7; font-size: 14.5px; }
+  .two h2 { margin: 0 0 6px; font-size: 14px; }
+  .two .sv { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  table.lw { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  @media (max-width: 720px) { table.lw td, table.lw th { word-break: normal; } }
+  table.lw th, table.lw td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; line-height: 1.55; }
+  table.lw th { background: #F3F6FA; font-weight: 700; }
+  table.lw td.fac { width: 150px; font-weight: 700; background: #FAFBFD; }
+  table.lw .ref { font-weight: 700; } table.lw .why { color: var(--ink-3); font-size: 12.5px; }
+  table.lw .row { padding: 4px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 8px; align-items: flex-start; }
+  table.lw .row:last-child { border-bottom: 0; }
+  table.lw .row > div { flex: 1; }
+  table.lw .fnote { font-size: 12.5px; color: #8A3B12; margin-top: 4px; }
+  .lk { flex: none; font-size: 12px; padding: 3px 8px; border: 1px solid #C9D6EA; border-radius: 6px; background: #fff; color: var(--brand); cursor: pointer; }
+  ul.pl { margin: 6px 0 10px; padding-left: 20px; line-height: 1.75; font-size: 14px; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  @media print { .lk { display: none; } }
+  @media print { body { background: #fff; } .item { break-inside: avoid; } .law-links { display: none; } .noprint { display: none; } }
+
+  .purpose { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; line-height: 1.75; font-size: 15px; }
+  .purpose h2 { font-size: 16px; margin: 0 0 6px; }
+  .purpose p { margin: 0; }
+  .pick { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 8px; }
+  .pick button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #9DBBF0; background: #fff; color: var(--brand); font: 700 14px var(--font); cursor: pointer; }
+  .pick button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .ref-t td:first-child { width: 120px; font-weight: 700; background: #FAFBFD; }
+  .ref-t td:nth-child(3) { width: 150px; font-size: 12.5px; color: var(--ink-2); }
+  .up-t td:first-child { width: 22%; font-weight: 700; } .up-t td.up-sub { width: 24%; font-weight: 400; }
+  .up-t tr.cond td { background: #FFFBEB; }
+  .stage-scr { font-size: 13px; font-weight: 600; opacity: .85; margin-left: 6px; }
+  .ref-t td:first-child { width: 34%; font-weight: 400; background: #fff; }
+  .item .qa-m { margin: 6px 0 0; }
+  .ref-lead { margin: 0 0 6px; font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+  p.sec-p { background: #EEF4FB; border: 1px solid #C9D6EA; border-radius: 10px; padding: 14px 18px; text-indent: 0; word-break: keep-all; text-wrap: pretty; }
+  .sec-note { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .b1m-t th:first-child { width: 28%; } .b1m-t th:nth-child(3) { width: 14%; }
+  .part-lead { margin: 0 0 6px; font-size: 15px; color: var(--ink-2); line-height: 1.75; }
+  .stage-h.s3 { background: #6B4E00; }
+  .item.s3 .no { background: #6B4E00; }
+  .use-l { font-weight: 800; font-size: 14px; color: #6B4E00; margin: 10px 0 0; }
+  .pick.use button { border-color: #E9B949; color: #6B4E00; }
+  .pick.use button[aria-pressed="true"] { background: #6B4E00; border-color: #6B4E00; color: #fff; }
+  .pick-l { font-weight: 800; font-size: 14px; color: var(--brand); margin: 10px 0 0; }
+
+  .printbar { margin: 36px 0 10px; text-align: center; }
+  .pbtn { display: block; width: 100%; min-height: 68px; border: 0; border-radius: 14px; background: var(--brand); color: #fff; font: 800 22px var(--font); letter-spacing: .02em; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.22); }
+  .pbtn:hover { filter: brightness(1.1); } .pbtn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.22); }
+  .pbtn:focus-visible { outline: 3px solid #FFD54D; outline-offset: 3px; }
+  .printbar .st { display: block; margin-top: 8px; font-size: 13px; color: #B42318; }
+  a.lc, a[data-ext] { text-decoration: none; color: inherit; }
+  a.btn-law { display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+  @media print {
+    @page { size: A4; margin: 12mm 11mm; }
+    html { zoom: .7; }
+    .pb { break-before: page; page-break-before: always; } .keep { break-inside: avoid; page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #records { break-inside: auto; page-break-inside: auto; } .stage-h:has(+ #records) { break-before: page; page-break-before: always; }
+    .pv-phone .law-text { font-size: 13px; }
+    .wrap { max-width: none; padding: 0; }
+    .printbar, .ans .saved { display: none !important; }
+    .item { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+    .stage-h, .sec-h, .part-lead, .law-head { break-after: avoid; page-break-after: avoid; }
+    .stage-h { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .optsel:has(.pv) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    .optsel:has(.pv) .lnk { margin: 0; }
+    .pv-phone { width: 100%; box-shadow: none; border-width: 5px; }
+    .pick button { border: 1.5px solid #555 !important; background: #fff !important; color: #111 !important; }
+    .pick button::before { content: '□ '; } .pick button[aria-pressed="true"]::before { content: '■ '; }
+    .pick button[aria-pressed="true"] { font-weight: 800; }
+    .ans { background: #fff; border-color: #555; }
+    .ans textarea { border-color: #999; } .ans textarea::placeholder { color: transparent; }
+    .ans textarea.empty { min-height: 42mm; }
+    #overall .ans textarea.empty { min-height: 70mm; }
+    a.lc, a[data-ext] { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><img src="img/logo-gg.png" alt="경기도"><div><div class="nm">식중독 대응 통합 지원시스템</div><div class="sub">경기도 식품안전과 · 경기도식품안전정책지원단</div></div>
+    </div>
+  <h1 class="ttl">법령 연결 자문</h1>
+  <h2 class="sec-h">Ⅰ. 자문 개요</h2>
+  <p class="sec-p">본 자문은 ‘식중독 대응 통합 지원시스템’ 구축과 관련하여 시군 공무원이 현장조사 때 보는 관계 법령을 검토하기 위한 것입니다. Ⅱ는 시스템에 반영한 내용으로, 「식중독 표준업무 지침」(식품의약품안전처, 2026)이 인용하거나 수록한 법령만 연결했습니다. Ⅲ은 지침에 근거 조문이 없는 현장 업무에 법령을 연결해 본 해석안으로, 시스템에는 반영하지 않았습니다. Ⅲ은 해석의 타당성과 함께 이 해석을 시스템에 표시해도 되는지 의견을 주시기 바랍니다.<span class="sec-note">법령 칩을 누르면 국가법령정보센터의 현행 조문이나 별표가 열립니다.</span></p>
+  <h2 class="sec-h">Ⅱ. 지침 근거 법령 연결</h2>
+  <p class="part-lead">시스템에 반영한 관계 법령입니다. 문항마다 연결 법령을 확인하신 뒤 ‘적절함’ 또는 ‘수정 필요’를 고르고 의견을 적어 주십시오.</p>
+  <div id="list"></div>
+  <div class="pb"><h2 class="sec-h">Ⅲ. 지침 밖 법령 해석 검토</h2>
+  <p class="part-lead">지침에 근거 조문이 없는 현장 업무에 법령을 연결해 본 해석안입니다(시스템 미반영). 문항마다 ① 연결안 또는 해석의 타당성, ② 활용 범위를 골라 주십시오.</p></div>
+  <div id="list3"></div>
+  <div class="keep"><h2 class="sec-h">Ⅳ. 종합 의견</h2>
+  <section class="item" id="overall" aria-label="종합 의견"><div class="hold-box qa"><p class="qa-ask"><b>자문 질의</b></p><p class="qa-m">위 문항 외에 시스템의 관계 법령 구성이나 현장조사 업무의 법령 근거와 관련하여 추가 의견이 있으시면 자유롭게 적어 주시기 바랍니다.</p></div></section></div>
+  <div class="printbar noprint"><button type="button" class="pbtn" onclick="print()">인쇄 · PDF로 저장</button><span class="st" id="ans-st" aria-live="polite"></span></div>
+</main>
+<script src="js/kb.js"></script>
+<script src="js/law-refs.js"></script>
+<script src="js/laws.js"></script>
+<script>
+  const HL = t => t.replace(/\[\[(.+?)\]\]/g, '<span class="hl">$1</span>');
+  const kOf = ref => /규칙|시행령/.test(ref) ? 'rule' : /고시/.test(ref) ? 'gosi' : /축산물/.test(ref) ? 'other' : 'law';
+  const chip = (x, k) => `<span class="lc k-${k || kOf(x.ref)}${x.url ? ' lc-link' : ''}"${x.url ? ` data-ext="${x.url}" role="link" tabindex="0" title="현행 조문·별표 보기"` : ''}><b>${x.ref}</b></span>`;
+  const G = '「식중독 표준업무 지침」';
+
+  // ===== Ⅱ. 지침 근거 법령 연결(시스템 반영) =====
+  const lawT = list => `<table class="lw ref-t"><thead><tr><th>법령</th><th>시스템에 보여 주는 내용</th><th>지침 위치</th></tr></thead><tbody>`
+    + list.map(x => `<tr><td>${chip(x)}</td><td><b>${x.t}</b><div class="why">${x.why}</div></td><td>${x.src.replace(/^지침 /, '')}</td></tr>`).join('') + `</tbody></table>`;
+  const W = LAWS.upjong('9');
+  const upT = () => { const f = LAWS.UPJONG.filter(u => /^8/.test(u.k)), sub = u => u.n.replace(/^식품접객업\((.+)\)$/, '$1');
+    return `<table class="lw up-t"><thead><tr><th colspan="2">업종(시스템 선택지)</th><th>보여 주는 부분</th></tr></thead><tbody>`
+    + LAWS.UPJONG.map(u => /^8/.test(u.k)
+      ? `<tr>${u.k === f[0].k ? `<td rowspan="${f.length}">식품접객업</td>` : ''}<td class="up-sub">${sub(u)}</td><td>${chip(LAWS.B14(u), 'rule')}</td></tr>`
+      : `<tr><td colspan="2">${u.n}</td><td>${chip(LAWS.B14(u), 'rule')}</td></tr>`).join('') + `</tbody></table>`; };
+  const STAGES = [
+    ['1. 출동 준비', 'PC 출동 준비 화면', [
+      { k: 'basis', t: '조사 근거', q: `${G} 제1장 2. 법적 근거에 인용된 법령을 출동 전 ‘조사 근거’로 보여 줍니다. [[연결 법령이 적절한지 검토 부탁드립니다.]]`, body: () => lawT(LAWS.BASIS) },
+      { k: 'field', t: '현장 조사 때 볼 법령', q: `${G} 본문(p.52)과 [그림1](p.5)에 인용된 조문을 ‘현장 조사 때’ 볼 법령으로 보여 줍니다. [[연결 법령이 적절한지 검토 부탁드립니다.]]`, body: () => lawT(LAWS.FIELD) },
+    ]],
+    ['2. 현장 확인 조사표 작성', '휴대폰 조사표 화면', [
+      { k: 'common', t: '모든 시설 공통 기준', q: `${G} p.53 다.4)의 위생적인 취급 기준과 p.11의 먹는물 수질기준을 모든 시설에 보여 줍니다. [[연결 법령이 적절한지 검토 부탁드립니다.]]`, body: () => lawT(LAWS.COMMON) },
+      { k: 'meal', t: '집단급식소 기준', q: `집단급식소에는 ${G} 부록 관계 법령에 수록된 집단급식소 조문을 보여 줍니다. [[연결 법령이 적절한지 검토 부탁드립니다.]]`, body: () => lawT(LAWS.MEAL) },
+      { k: 'b14', t: '업종별 시설기준 [별표 14]', q: `${G} p.53 다.4)의 업종별 시설기준은 영업신고증·허가증의 업종을 고르면 [별표 14] 가운데 그 업종의 호만 보여 줍니다. [[이 표시 방식이 적절한지 검토 부탁드립니다.]]`, body: upT },
+      { k: 'witak', t: '위탁 운영 집단급식소', q: `급식방법이 위탁인 집단급식소는 집단급식소 기준(문항 4)에 더해 위탁급식영업의 시설기준을 보여 줍니다. [[이 연결이 적절한지 검토 부탁드립니다.]]`, body: () => lawT([LAWS.B14(W)]) },
+    ]],
+  ];
+  const ITEMS = STAGES.flatMap(([h, scr, xs]) => xs.map(x => Object.assign(x, { part: 'Ⅱ', stage: h, scr })));
+  ITEMS.forEach((x, i) => { x.no = i + 1; });
+  document.getElementById('list').innerHTML = STAGES.map(([h, scr, xs]) => `<h3 class="stage-h">${h} <small class="stage-scr">${scr}</small></h3>`
+    + xs.map(x => `<section class="item" id="${x.k}" aria-label="자문 문항 ${x.no}">${HL(`<div class="law-head"><span class="no">${x.no}</span><span class="law-title">${x.t}</span></div>
+      <div class="hold-box qa"><p class="qa-ask"><b>자문 질의</b></p><p class="qa-m">${x.q}</p></div>
+      ${x.body()}`)}</section>`).join('')).join('');
+
+  // ===== Ⅲ. 지침 밖 법령 해석 검토(시스템 미반영, 11.26. 오전 13문항 자문) =====
+  const it = LawRef.ITEMS, A = LawRef.ART;
+  const LAWP = { '식품위생법': '법령/식품위생법', '식품위생법 시행규칙': '법령/식품위생법시행규칙', '학교급식법': '법령/학교급식법', '학교급식법 시행규칙': '법령/학교급식법시행규칙',
+    '영유아보육법': '법령/영유아보육법', '영유아보육법 시행규칙': '법령/영유아보육법시행규칙', '유아교육법': '법령/유아교육법', '유아교육법 시행규칙': '법령/유아교육법시행규칙', '급식안전관리 고시': '행정규칙/집단급식소급식안전관리기준' };
+  const lawUrl = (sm, b) => { const base = LAWP[sm]; if (!base) return ''; const m = /제\d+조(의\d+)?/.exec(b); return 'https://www.law.go.kr/' + base + (m && !/^행정규칙/.test(base) ? '/' + m[0] : ''); };
+  const lc = (sm, b, em, k) => { const u = lawUrl(sm, b); return `<span class="lc k-${k || 'law'}${u ? ' lc-link' : ''}"${u ? ` data-ext="${u}" role="link" tabindex="0" title="현행 조문 보기"` : ''}><small>${sm}</small><b>${b}</b>${em ? `<em>${em}</em>` : ''}</span>`; };
+  const B1 = em => lc('식품위생법 시행규칙', '제2조 [별표 1]', em || '위생적인 취급 기준', 'rule');
+  const MEALL = () => `${lc('식품위생법', '제88조②', '설치·운영자 준수사항')}${lc('식품위생법 시행규칙', '제95조 [별표 24]', '', 'rule')}${lc('급식안전관리 고시', '제2023-32호', '', 'gosi')}`;
+  const STD = { task: '시설 유형별 준수사항·시설기준', src: '지침 p.53 다.4)', body: () => HL(`<div class="law-head"><span class="law-title">시설 유형별 준수사항·시설기준</span><span class="lc k-guide"><small>지침</small><b>p.53 다.4)</b></span></div>
+    <div class="hold-box qa"><p class="qa-ask"><b>자문 질의</b></p><ol class="qa-pts">
+      <li><span class="qa-m">아래 표는 현장 확인 때 담당자가 위생기준 준수 여부를 확인하도록 시설 유형(식약처 발생보고 시설 유형)별로 <b>참고로 보여 주는 식품위생 법령</b>입니다. [[표의 분류 기준과 연결 법령이 적절한지 검토 부탁드립니다.]]</span><ul class="qa-sub"><li><b>(학교 · 학교 외 집단급식 관련 질의)</b> ${G} p.53은 점검 기준으로 「식품위생법 시행규칙」 제2조와 제36조(업종별 시설기준)를 듭니다. 법 제36조는 영업의 시설기준이고 집단급식소 준용 조문(제88조③)에 없어, 집단급식소의 시설기준은 시행규칙 제96조 [별표 25]를 연결했습니다. [[집단급식소에 제96조 [별표 25]를 연결한 것이 적절한지 검토 부탁드립니다.]]</li><li><b>(위탁 운영 관련 질의)</b> 급식안전관리 고시 제3조는 위탁계약을 한 경우 고시를 위탁급식영업자에게 적용하도록 정합니다. 위탁급식영업은 식품접객업이므로 준수사항(시행규칙 제57조 [별표 17] 제8호)과 시설기준(제36조 [별표 14] 제9호)을 함께 연결했습니다. [[위탁 운영 집단급식소에 위탁급식영업자 준수사항·시설기준을 함께 연결한 것이 적절한지 검토 부탁드립니다.]]</li></ul></li></ol></div>
+    <div class="optv"><div class="optsel">
+    <table class="lw std-t"><thead><tr><th>시설 유형</th><th>분류 기준</th><th>준수사항</th><th>시설기준</th><th>위생적인 취급 기준</th></tr></thead><tbody>
+      <tr><td class="fac">학교</td><td rowspan="2">영리를 목적으로 하지 않고 특정 다수인에게 [[1회 50명 이상 계속 급식]]하는 집단급식소(식품위생법 제2조제12호, ${G} p.3)<div class="why">학교: 초·중·고등학교 등</div><div class="why">학교 외: 기숙사·병원·사회복지시설·산업체·공공기관·유치원·어린이집 등</div></td><td>${MEALL()}${lc('학교급식법 시행규칙', '제6조 [별표 4]', '학교급식 위생·안전관리기준', 'other')}</td><td>${lc('식품위생법 시행규칙', '제96조 [별표 25]', '집단급식소 시설기준', 'rule')}</td><td>${B1('제88조③ 준용')}</td></tr>
+      <tr><td class="fac">학교 외 집단급식</td><td>${MEALL()}</td><td>${lc('식품위생법 시행규칙', '제96조 [별표 25]', '집단급식소 시설기준', 'rule')}</td><td>${B1('제88조③ 준용')}</td></tr>
+      <tr><td class="fac">위탁 운영인 경우<br><span class="why">(학교 · 학교 외)</span></td><td>집단급식소 설치·운영자가 위탁급식영업자와 위탁계약(급식안전관리 고시 제3조)</td><td>위 집단급식소 법령에 추가 ${lc('식품위생법 시행규칙', '제57조 [별표 17] 제8호', '위탁급식영업자', 'rule')}</td><td>${lc('식품위생법 시행규칙', '제36조 [별표 14] 제9호', '위탁급식영업', 'rule')}</td><td>위와 같음</td></tr>
+      <tr><td class="fac">식품접객업</td><td>영업 신고·허가 업소</td><td>${lc('식품위생법 시행규칙', '제57조 [별표 17]', '영업자 준수사항', 'rule')}</td><td>${lc('식품위생법 시행규칙', '제36조 [별표 14]', '업종별 시설기준', 'rule')}</td><td>${B1()}</td></tr>
+    </tbody></table></div></div>`) };
+  const KID = { task: '유치원·어린이집 급식에 함께 적용할 법령', src: '지침 p.3, p.9', body: () => HL(`<div class="law-head"><span class="law-title">유치원·어린이집 급식에 함께 적용할 법령</span><span class="lc k-guide"><small>지침</small><b>p.3, p.9</b></span></div>
+    <div class="hold-box qa"><p class="qa-ask"><b>자문 질의</b></p><ol class="qa-pts">
+      <li><span class="qa-m">유치원·어린이집은 1회 급식 인원에 따라 ‘학교 외 집단급식’ 또는 ‘기타’로 분류되고, 급식 기준을 정한 다른 기관 소관 법령(학교급식법·유아교육법은 교육감, 영유아보육법은 시장·군수·구청장의 보육 부서)이 함께 있습니다. [[아래 표의 분류와 연결 법령이 적절한지 검토 부탁드립니다.]]</span><ul class="qa-sub"><li><b>(기타(집단급식소 아님) 관련 질의)</b> 1회 50명 미만 급식하는 어린이집·사립유치원은 집단급식소 신고 대상이 아닙니다(「2026년 식품안전관리지침」 p.20). [[이 시설에 「식품위생법 시행규칙」 [별표 1](위생적인 취급 기준)을 적용해 보여 주는 것이 적절한지 검토 부탁드립니다.]]</li><li><b>(다른 기관 소관 법령 관련 질의)</b> 학교급식법·유아교육법·영유아보육법의 급식 기준은 관리 기관이 달라, 위반이 의심되면 관리 기관에 통보할 때 참고하도록 보여 주려 합니다. [[이 활용 방식이 적절한지 검토 부탁드립니다.]]</li></ul></li></ol></div>
+    <div class="optv"><div class="optsel">
+    <table class="lw std-t"><thead><tr><th>시설</th><th>시설 유형(분류 기준)</th><th>식품위생 법령</th><th>함께 적용할 법령</th><th>관리 기관</th></tr></thead><tbody>
+      <tr><td class="fac">유치원</td><td rowspan="2">학교 외 집단급식<div class="why">[[1회 50명 이상 급식]](${G} p.3)</div></td><td rowspan="2">집단급식소 법령에 따름</td><td>${lc('학교급식법', '제4조제1호', '학교급식 대상', 'other')}${lc('학교급식법 시행규칙', '제6조 [별표 4]', '', 'other')}${lc('유아교육법', '제17조③·④', '급식', 'other')}${lc('유아교육법 시행규칙', '제3조 [별표 1]', '급식 시설·설비', 'other')}</td><td>교육감</td></tr>
+      <tr><td class="fac">어린이집</td><td>${lc('영유아보육법', '제33조·제33조의4', '급식·위생관리', 'other')}${lc('영유아보육법 시행규칙', '제34조·제34조의3 [별표 8] 제3호', '', 'other')}</td><td>시장·군수·구청장(보육 부서)</td></tr>
+      <tr><td class="fac">어린이집</td><td rowspan="2">기타<div class="why">[[1회 50명 미만 급식]], 집단급식소 신고 대상이 아닌 자유업(「2026년 식품안전관리지침」 p.20)</div></td><td rowspan="2">${B1('적용 확인 필요')}</td><td>${lc('영유아보육법', '제33조·제33조의4', '급식·위생관리', 'other')}${lc('영유아보육법 시행규칙', '제34조·제34조의3 [별표 8] 제3호', '', 'other')}</td><td>시장·군수·구청장(보육 부서)</td></tr>
+      <tr><td class="fac">원아 50명 미만 사립유치원</td><td>${lc('유아교육법', '제17조③·④', '급식', 'other')}${lc('유아교육법 시행규칙', '제3조 [별표 1]', '급식 시설·설비', 'other')}<div class="why">학교급식 대상 제외(학교급식법 시행령 제2조의2)</div></td><td>교육감</td></tr>
+    </tbody></table></div></div>`) };
+  // 20: 조사표 관찰 결과 ↔ [별표 1] 해당 호(문구가 그대로 대응하는 것만)
+  const B1U = LAWS.BYL('식품위생법 시행규칙', 1);
+  const ho = n => `<span class="lc k-rule lc-link" data-ext="${B1U}" role="link" tabindex="0" title="현행 별표 보기"><small>[별표 1]</small><b>제${n}호</b></span>`;
+  const B1MAP = [
+    ['1-1 오염우려가 있는 원료 구입 및 처리', '소비기한 경과 원료 보관·사용', 8, '소비기한이 경과된 식품 등을 판매의 목적으로 진열·보관 금지'],
+    ['2-1 냉장, 냉동시설 관리의 적정성', '냉장 온도 10℃ 초과 / 냉동 온도 영하 18℃ 초과', 3, '부패·변질되기 쉬운 것은 냉동·냉장시설에 보관·관리'],
+    ['3-1 전처리 공정 및 작업의 적정성', '칼·도마 구분 사용 안 함', 7, '어류·육류·채소류를 취급하는 칼·도마는 각각 구분하여 사용'],
+    ['3-6 보관·운반 용기 사용 또는 배관 등의 설치', '용기 세척 상태 불량', 7, '기계·기구 및 음식기는 사용 후 세척·살균 등 청결하게 유지·관리'],
+    ['4-1 작업장 환경오염 여부', '바닥·배수구 청소 불량', 2, '원료보관실·조리실 등의 내부는 항상 청결하게 관리'],
+  ];
+  const B1M = { task: '조사표 관찰 결과에 [별표 1] 해당 호 표시', src: '지침 p.53 다.4)', body: () => HL(`<div class="law-head"><span class="law-title">조사표 관찰 결과에 [별표 1] 해당 호 표시</span><span class="lc k-guide"><small>지침</small><b>p.53 다.4)</b></span></div>
+    <div class="hold-box qa"><p class="qa-ask"><b>자문 질의</b></p><ol class="qa-pts">
+      <li><span class="qa-m">현장 확인 조사표의 관찰 결과가 「식품위생법 시행규칙」 [별표 1](식품등의 위생적인 취급에 관한 기준)의 특정 호와 문구상 대응하는 경우, 관찰 결과 옆에 해당 호를 함께 보여 주려 합니다(예: 칼·도마 구분 사용 안 함은 [별표 1] 제7호). [[아래 표의 대응이 적절한지 검토 부탁드립니다.]]</span><ul class="qa-sub"><li><b>(적용 대상 관련 질의)</b> [별표 1]은 식품위생법 제3조에 따른 기준이고, 집단급식소에는 제88조③의 준용으로 적용됩니다(문항 18 참고). [[집단급식소 조사에도 이 표시를 쓸 수 있는지 검토 부탁드립니다.]]</li></ul></li></ol></div>
+    <table class="lw std-t b1m-t"><thead><tr><th>조사표 항목</th><th>관찰 결과(보기)</th><th>[별표 1] 해당 호</th><th>해당 호 내용(요지)</th></tr></thead><tbody>
+      ${B1MAP.map(([a, b, n, c]) => `<tr><td>${a}</td><td><b>${b}</b></td><td>${ho(n)}</td><td>${c}</td></tr>`).join('')}
+    </tbody></table>`) };
+  const SPECIAL = { std: STD, kid: KID, b1map: B1M };
+  const STAGES3 = [
+    ['1. 현장 도착 · 검체 수거', ['auth2', 'preserve', 'refuse']],
+    ['2. 현장 조치', ['provisional', 'seal', 'seize', 'stop_fac', 'stop_use', 'worker', 'nature']],
+    ['3. 기록 확인', ['records']],
+    ['4. 시설별 기준', ['std', 'kid']],
+    ['5. 현장 확인 조사표 작성', ['b1map']],
+  ];
+  const ITEMS3 = STAGES3.flatMap(([h, ks]) => ks.map(k => ({ k, part: 'Ⅲ', stage: h, t: (SPECIAL[k] || it[k]).task, src: (SPECIAL[k] || it[k]).src || '' })));
+  ITEMS3.forEach((x, i) => { x.no = ITEMS.length + i + 1; });
+  const NO3 = k => ITEMS3.find(x => x.k === k).no;
+  document.getElementById('list3').innerHTML = STAGES3.map(([h, ks]) => `<h3 class="stage-h s3">${h}</h3>` + ks.map(k => `<section class="item s3" id="${k}" aria-label="자문 문항 ${NO3(k)}">${SPECIAL[k] ? SPECIAL[k].body() : HL(LawRef.html(k, true))}</section>`).join('')).join('');
+  ITEMS3.forEach(({ k, no }) => { const h = document.querySelector(`#${k} .law-head`); if (h) h.insertAdjacentHTML('afterbegin', `<span class="no">${no}</span>`); });
+  // 연결안 보기: 고른 안의 도식 + 적용 시 휴대폰 법령 창
+  const rowsOf = k => { const d = document.createElement('div'); d.innerHTML = LawRef.linkHTML(it[k], true); return [...d.querySelectorAll('.lnk-row')]; };
+  function phone(k, lines) {
+    const keys = [], seen = new Set();
+    const body = lines.map(l => (l.who ? `<div class="pv-who">${l.who}</div>` : '') + l.to.map(t => {
+      if (t === '?') return '<div class="pv-q">근거 조문 확인 필요</div>';
+      if (t.startsWith('G:')) return `<div class="law-text is-guide"><small>지침</small>${t.slice(2)}</div>`;
+      if (t.startsWith('T:')) return `<div class="law-text"><small>${t.slice(2)}</small></div>`;
+      if (A[t] && A[t].url && !keys.some(x => x[0] === A[t].url)) keys.push([A[t].url, A[t].h.replace(/\(.+$/, '').replace(/ [①-⑩].*$/, '')]);
+      if (seen.has(t)) return `<div class="pv-ref">${LawRef.lchip(t)} 위 조문과 같음</div>`;
+      seen.add(t); return LawRef.artHTML(t);
+    }).join('')).join('');
+    const links = keys.map(([u, nm]) => `<button class="btn btn-law" type="button" data-ext="${u}">${nm} 현행 확인</button>`).join('');
+    return `<div class="pv"><div class="pv-cap">적용 시 시스템 화면(휴대폰 법령 창)</div><div class="pv-phone"><div class="law-head" style="margin-bottom:10px"><span class="law-tag">법령</span><span class="law-title">${it[k].task}</span></div>`
+      + `${body}${links ? `<div class="law-links">${links}</div>` : ''}</div></div>`;
+  }
+  function view(k, pick) {
+    const box = document.querySelector(`#${k} .optv`), L = (it[k] || {}).link; if (!box || !L) return;
+    const rs = rowsOf(k);
+    if (L.length === 1) { box.innerHTML = `<div class="optsel"><div class="lnk">${rs[0].outerHTML}</div>${phone(k, L[0])}</div>`; return; }
+    const m = /^(\d+)안$/.exec(pick || ''), n = m ? +m[1] - 1 : -1;
+    if (n < 0 || !L[n]) { box.innerHTML = `<div class="lnk">${rs.map((r, i) => r.outerHTML.replace('class="lnk-row"', `class="lnk-row sel" data-row="${k}:${i}" title="${i + 1}안 보기"`)).join('')}</div>`; return; }
+    box.innerHTML = `<div class="optsel"><div class="lnk">${rs[n].outerHTML}</div>${phone(k, L[n])}</div>`;
+  }
+  document.addEventListener('click', e => { const x = e.target.closest('[data-ext]'); if (x && x.tagName !== 'A') window.open(x.dataset.ext, '_blank', 'noopener'); });
+  const linkify = root => root.querySelectorAll('[data-ext]:not(a)').forEach(el => { const a = document.createElement('a');
+    [...el.attributes].forEach(t => { if (t.name !== 'type' && t.name !== 'role') a.setAttribute(t.name, t.value); });
+    a.href = el.dataset.ext; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = el.innerHTML; el.replaceWith(a); });
+  linkify(document); new MutationObserver(() => linkify(document)).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', e => { const x = e.target.closest && e.target.closest('.lc-link'); if (x && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); x.click(); } });
+  addEventListener('beforeprint', () => { document.querySelectorAll('details.arts').forEach(d => { d.dataset.was = d.open ? '1' : ''; d.open = true; }); document.querySelectorAll('[data-ans]').forEach(t => { if (t.classList.contains('empty')) t.style.height = ''; }); });
+  addEventListener('afterprint', () => { document.querySelectorAll('details.arts').forEach(d => { d.open = d.dataset.was === '1'; }); document.querySelectorAll('[data-ans]').forEach(fit); });
+
+  // ===== 자문 의견: 선택(pick) + 활용 범위(use, Ⅲ만) + 의견. 이 PC 브라우저에 자동 저장, 인쇄·PDF로 보관 =====
+  const KEY = 'fp-law-review-answers:v5';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const ans = load();
+  const USE = ['지원단 시스템에 표시 가능', '표시하지 않는 것이 적절'];
+  const multi = k => !!(it[k] && it[k].link && it[k].link.length > 1);
+  const picksOf = k => multi(k) ? [...it[k].link.map((_, n) => `${n + 1}안`), '기타'] : ['적절함', '수정 필요'];
+  const fit = t => { t.classList.toggle('empty', !t.value.trim()); t.style.height = 'auto'; t.style.height = Math.max(64, t.scrollHeight + 2) + 'px'; };
+  const PH = (k, pick) => k === 'overall' ? '추가 의견' : multi(k) ? '예) 2안, 선택 이유 및 활용 범위에 대한 의견'
+    : pick === '적절함' ? '기타 의견(없으면 비워 두셔도 됩니다)' : pick === '수정 필요' ? '수정 사항 및 기타 의견' : '적절함: 기타 의견 / 수정 필요: 수정 사항 및 기타 의견';
+  const stamp = () => { const d = new Date(); return `${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  let tm;
+  const save = k => { clearTimeout(tm); tm = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(ans)); document.getElementById(`ans-${k}-s`).textContent = ans[k] ? '저장됨 ' + ans[k].at : ''; }
+    catch (err) { document.getElementById('ans-st').textContent = '이 브라우저에 저장하지 못했습니다. ‘인쇄 · PDF로 저장’으로 보관해 주세요.'; } }, 300); };
+  const pickHTML = (k, attr, list, cur, cls, lab) => `${lab ? `<p class="${cls ? 'use-l' : 'pick-l'}">${lab}</p>` : ''}<div class="pick${cls ? ' ' + cls : ''}" role="group" aria-label="${lab || '의견 선택'}">${list.map(v => `<button type="button" ${attr}="${k}" aria-pressed="${cur === v}">${v}</button>`).join('')}</div>`;
+  const ansHTML = k => { const a = ans[k] || {}; return `<div class="ans"><label for="ans-${k}">자문 의견</label><textarea id="ans-${k}" data-ans="${k}" placeholder="${PH(k, a.pick)}"></textarea><div class="saved" id="ans-${k}-s" aria-live="polite">${a.at ? '저장됨 ' + a.at : ''}</div></div>`; };
+  ITEMS.forEach(({ k }) => { const sec = document.getElementById(k), a = ans[k] || {}; sec.insertAdjacentHTML('beforeend', pickHTML(k, 'data-pick', picksOf(k), a.pick) + ansHTML(k)); });
+  ITEMS3.forEach(({ k }) => {
+    const sec = document.getElementById(k), q = sec.querySelector('.hold-box'), a = ans[k] || {};
+    if (multi(k)) { q.insertAdjacentHTML('afterend', pickHTML(k, 'data-pick', picksOf(k), a.pick, '', '① 연결안') + '<div class="optv"></div>'); }
+    else { if (it[k] && it[k].link) q.insertAdjacentHTML('afterend', '<div class="optv"></div>'); sec.insertAdjacentHTML('beforeend', pickHTML(k, 'data-pick', picksOf(k), a.pick, '', '① 해석의 타당성')); }
+    sec.insertAdjacentHTML('beforeend', pickHTML(k, 'data-use', USE, a.use, 'use', '② 활용 범위') + ansHTML(k));
+    view(k, a.pick);
+  });
+  document.getElementById('overall').insertAdjacentHTML('beforeend', ansHTML('overall'));
+  document.querySelectorAll('[data-ans]').forEach(t => { const a = ans[t.dataset.ans] || {}; t.value = a.text || ''; fit(t); });
+  function setPick(b, field) {
+    const k = b.getAttribute(field === 'pick' ? 'data-pick' : 'data-use'), on = b.getAttribute('aria-pressed') === 'true';
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    if (!on) b.setAttribute('aria-pressed', 'true');
+    ans[k] = { ...(ans[k] || {}), [field]: on ? '' : b.textContent, at: stamp() };
+    if (!ans[k].pick && !ans[k].use && !ans[k].text) delete ans[k];
+    if (field === 'pick') { view(k, on ? '' : b.textContent); document.getElementById('ans-' + k).placeholder = PH(k, on ? '' : b.textContent); }
+    save(k);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]'); if (b) return setPick(b, 'pick');
+    const u = e.target.closest('[data-use]'); if (u) return setPick(u, 'use');
+    const r = e.target.closest('[data-row]'); if (r && !e.target.closest('[data-ext]')) { const [k, i] = r.dataset.row.split(':'); document.querySelectorAll(`[data-pick="${k}"]`)[+i].click(); }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target.closest('[data-ans]'); if (!t) return; fit(t);
+    const k = t.dataset.ans;
+    ans[k] = { ...(ans[k] || {}), text: t.value, at: stamp() };
+    if (!ans[k].pick && !ans[k].use && !ans[k].text.trim()) delete ans[k];
+    save(k);
+  });
+</script>
+</body>
+</html>

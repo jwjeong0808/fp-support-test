@@ -86,7 +86,7 @@
     const com = Agents.common(o.meal).filter(x => SHORT[x[0]]);
     const sv = surveyOf();
     // 공통 검체: 이름 · 요령 한 줄 · 조사표 번호(체크하면 '반영')
-    const SUB = { '보존식': ['통째로 전량', '식단과 맞는지 확인', '144시간 지나도 폐기 금지'], '식품용수·음용수': ['미생물용 1L 이상', '수도꼭지 화염 멸균 후 채수'], '환경검체': ['칼·도마·행주', '종사자 손 도말'] };
+    const SUB = { '보존식': ['전량', '식단과 맞는지 확인', '144시간 지나도 폐기 금지'], '식품용수·음용수': ['미생물용 1L 이상', '수도꼭지 화염 멸균 후 채수'], '환경검체': ['칼·도마·행주', '종사자 손 도말'] };
     const commonHTML = `<div class="smp-box"><div class="smp-h"><h3>공통 검체</h3><span class="smp-sub">이상이 없어도 채취</span><span class="spacer"></span>${chips(com.map(x => x[2]).concat('p.59'))}</div>`
       + `<ul class="smp-rows">${com.map(x => { const [no, loc] = COMMAP[x[0]] || [], sp = v => String(v || '').split(/\s*[,，]\s*/).map(y => y.trim()).filter(Boolean);
           const on = no && sv[no] && sp(sv[no].loc).includes(loc), des = no && sv[no] && sp(sv[no].tgt).includes(loc);

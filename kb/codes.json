@@ -1,0 +1,1336 @@
+{
+ "file": "codes",
+ "title": "코드·분류(시설·용수·증상·장소)",
+ "sets": {
+  "FACILITIES": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.FAC.01",
+     "type": "code",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "집단급식소(학교)"
+    },
+    {
+     "id": "CODE.FAC.02",
+     "type": "code",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "집단급식소(학교 외)"
+    },
+    {
+     "id": "CODE.FAC.03",
+     "type": "code",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "식품접객업"
+    },
+    {
+     "id": "CODE.FAC.04",
+     "type": "code",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "가정집"
+    },
+    {
+     "id": "CODE.FAC.05",
+     "type": "code",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "기타"
+    }
+   ]
+  },
+  "BIZ_TYPES": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.BIZ.SCH",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "SCH",
+      "label": "학교",
+      "group": "집단급식소(학교)"
+     }
+    },
+    {
+     "id": "CODE.BIZ.IND",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "IND",
+      "label": "산업체",
+      "group": "집단급식소(학교 외)"
+     }
+    },
+    {
+     "id": "CODE.BIZ.KID",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "KID",
+      "label": "유치원·어린이집(집단급식소)",
+      "group": "집단급식소(학교 외)"
+     }
+    },
+    {
+     "id": "CODE.BIZ.WEL",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "WEL",
+      "label": "사회복지시설",
+      "group": "집단급식소(학교 외)"
+     }
+    },
+    {
+     "id": "CODE.BIZ.HOS",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "HOS",
+      "label": "병원",
+      "group": "집단급식소(학교 외)"
+     }
+    },
+    {
+     "id": "CODE.BIZ.ETC-G",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "ETC_G",
+      "label": "그 밖의 집단급식소",
+      "group": "집단급식소(학교 외)"
+     }
+    },
+    {
+     "id": "CODE.BIZ.RES",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "RES",
+      "label": "일반음식점",
+      "group": "식품접객업"
+     }
+    },
+    {
+     "id": "CODE.BIZ.HOME",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "HOME",
+      "label": "가정집",
+      "group": "가정집"
+     }
+    },
+    {
+     "id": "CODE.BIZ.LUN",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "LUN",
+      "label": "도시락·운반급식",
+      "group": "기타"
+     }
+    },
+    {
+     "id": "CODE.BIZ.KID2",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "KID2",
+      "label": "유치원·어린이집(집단급식소 아님)",
+      "group": "기타"
+     }
+    },
+    {
+     "id": "CODE.BIZ.EVT",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "EVT",
+      "label": "행사·야유회 등",
+      "group": "기타"
+     }
+    },
+    {
+     "id": "CODE.BIZ.UNK",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "UNK",
+      "label": "불명",
+      "group": "기타"
+     }
+    }
+   ]
+  },
+  "WATER": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.WATER.01",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "상수도"
+    },
+    {
+     "id": "CODE.WATER.02",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "지하수"
+    },
+    {
+     "id": "CODE.WATER.03",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "상수도+지하수"
+    },
+    {
+     "id": "CODE.WATER.04",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "기타"
+    }
+   ]
+  },
+  "SYMPTOMS": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.SYM.01",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "설사"
+    },
+    {
+     "id": "CODE.SYM.02",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "복통"
+    },
+    {
+     "id": "CODE.SYM.03",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "구토"
+    },
+    {
+     "id": "CODE.SYM.04",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "메스꺼움"
+    },
+    {
+     "id": "CODE.SYM.05",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "발열"
+    },
+    {
+     "id": "CODE.SYM.06",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "두통"
+    },
+    {
+     "id": "CODE.SYM.07",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "기타"
+    }
+   ]
+  },
+  "PLACE_KINDS": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.PLACE.01",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "발생 시설"
+    },
+    {
+     "id": "CODE.PLACE.02",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "조리 업소"
+    },
+    {
+     "id": "CODE.PLACE.03",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": "식재료 공급업소"
+    }
+   ]
+  },
+  "SIGUNGU": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.SG.01",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "수원시"
+    },
+    {
+     "id": "CODE.SG.02",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "성남시"
+    },
+    {
+     "id": "CODE.SG.03",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "의정부시"
+    },
+    {
+     "id": "CODE.SG.04",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "안양시"
+    },
+    {
+     "id": "CODE.SG.05",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "부천시"
+    },
+    {
+     "id": "CODE.SG.06",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "광명시"
+    },
+    {
+     "id": "CODE.SG.07",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "평택시"
+    },
+    {
+     "id": "CODE.SG.08",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "동두천시"
+    },
+    {
+     "id": "CODE.SG.09",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "안산시"
+    },
+    {
+     "id": "CODE.SG.10",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "고양시"
+    },
+    {
+     "id": "CODE.SG.11",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "과천시"
+    },
+    {
+     "id": "CODE.SG.12",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "구리시"
+    },
+    {
+     "id": "CODE.SG.13",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "남양주시"
+    },
+    {
+     "id": "CODE.SG.14",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "오산시"
+    },
+    {
+     "id": "CODE.SG.15",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "시흥시"
+    },
+    {
+     "id": "CODE.SG.16",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "군포시"
+    },
+    {
+     "id": "CODE.SG.17",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "의왕시"
+    },
+    {
+     "id": "CODE.SG.18",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "하남시"
+    },
+    {
+     "id": "CODE.SG.19",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "용인시"
+    },
+    {
+     "id": "CODE.SG.20",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "파주시"
+    },
+    {
+     "id": "CODE.SG.21",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "이천시"
+    },
+    {
+     "id": "CODE.SG.22",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "안성시"
+    },
+    {
+     "id": "CODE.SG.23",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "김포시"
+    },
+    {
+     "id": "CODE.SG.24",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "화성시"
+    },
+    {
+     "id": "CODE.SG.25",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "광주시"
+    },
+    {
+     "id": "CODE.SG.26",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "양주시"
+    },
+    {
+     "id": "CODE.SG.27",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "포천시"
+    },
+    {
+     "id": "CODE.SG.28",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "여주시"
+    },
+    {
+     "id": "CODE.SG.29",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "연천군"
+    },
+    {
+     "id": "CODE.SG.30",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "가평군"
+    },
+    {
+     "id": "CODE.SG.31",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "시군명 저장. 행정표준코드 연결은 나중에 [확인 필요: 행정구역 변경 반영]",
+     "value": "양평군"
+    },
+    {
+     "id": "CODE.SG.32",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "도 조사반",
+     "value": "경기도(도 조사반)"
+    }
+   ]
+  },
+  "FOOD_CAT": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.FOOD.GIMBAP",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "GIMBAP",
+      "n": "김밥·도시락·주먹밥",
+      "w": "김밥|도시락|주먹밥|유부초밥"
+     }
+    },
+    {
+     "id": "CODE.FOOD.RICE",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "RICE",
+      "n": "밥류",
+      "w": "밥|볶음밥|비빔밥|덮밥|죽"
+     }
+    },
+    {
+     "id": "CODE.FOOD.NOODLE",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "NOODLE",
+      "n": "면류",
+      "w": "면|국수|냉면|쫄면|라면|우동|짬뽕|짜장|파스타|스파게티"
+     }
+    },
+    {
+     "id": "CODE.FOOD.BAKERY",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "BAKERY",
+      "n": "빵·떡·과자·케이크",
+      "w": "빵|떡|과자|케이크|샌드위치|햄버거|피자|쿠키"
+     }
+    },
+    {
+     "id": "CODE.FOOD.MEAT",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "MEAT",
+      "n": "육류 조리",
+      "w": "고기|육|불고기|제육|돈가스|돈까스|갈비|닭|치킨|삼겹|수육|편육|보쌈|족발|햄|소시지|너겟|탕수육"
+     }
+    },
+    {
+     "id": "CODE.FOOD.EGG",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "EGG",
+      "n": "달걀·달걀 조리",
+      "w": "계란|달걀|지단|에그|오믈렛|스크램블"
+     }
+    },
+    {
+     "id": "CODE.FOOD.SEAFOOD",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "SEAFOOD",
+      "n": "생선회·어패류",
+      "w": "회|초밥|생선|굴|조개|홍합|오징어|새우|게|낙지|문어|전복|광어|연어|참치|고등어|멸치|어묵"
+     }
+    },
+    {
+     "id": "CODE.FOOD.VEG",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "VEG",
+      "n": "생채소·샐러드·무침·나물",
+      "w": "샐러드|무침|나물|겉절이|쌈|상추|채소|야채|숙주|콩나물|시금치|부추|깻잎|생채"
+     }
+    },
+    {
+     "id": "CODE.FOOD.KIMCHI",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "KIMCHI",
+      "n": "김치·절임·젓갈",
+      "w": "김치|깍두기|피클|장아찌|젓|절임|단무지"
+     }
+    },
+    {
+     "id": "CODE.FOOD.SOUP",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "SOUP",
+      "n": "국·탕·찌개",
+      "w": "국|탕|찌개|전골|스프|수프"
+     }
+    },
+    {
+     "id": "CODE.FOOD.DAIRY",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "DAIRY",
+      "n": "우유·유제품",
+      "w": "우유|요구르트|요거트|치즈|아이스크림|유제품"
+     }
+    },
+    {
+     "id": "CODE.FOOD.DRINK",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "DRINK",
+      "n": "음료·물",
+      "w": "음료|주스|물|커피|차|식혜|수정과"
+     }
+    },
+    {
+     "id": "CODE.FOOD.ETC",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "ETC",
+      "n": "기타",
+      "w": ""
+     }
+    },
+    {
+     "id": "CODE.FOOD.UNK",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "임시안(작업지시 B-3). w: 낱말 자동 연결(정규식, 앞 분류부터)",
+     "value": {
+      "code": "UNK",
+      "n": "불명",
+      "w": ""
+     }
+    }
+   ]
+  },
+  "SAMPLE_KIND": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "CODE.SAMPLE.PRESERVE",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "PRESERVE",
+      "n": "보존식"
+     }
+    },
+    {
+     "id": "CODE.SAMPLE.FOOD",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "FOOD",
+      "n": "식품"
+     }
+    },
+    {
+     "id": "CODE.SAMPLE.INGR",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "INGR",
+      "n": "식재료"
+     }
+    },
+    {
+     "id": "CODE.SAMPLE.CW",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "CW",
+      "n": "조리용수"
+     }
+    },
+    {
+     "id": "CODE.SAMPLE.DW",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "DW",
+      "n": "음용수"
+     }
+    },
+    {
+     "id": "CODE.SAMPLE.ENV",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "ENV",
+      "n": "환경검체"
+     }
+    },
+    {
+     "id": "CODE.SAMPLE.HUMAN",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "code": "HUMAN",
+      "n": "인체검체"
+     }
+    }
+   ]
+  },
+  "INSP_CLS_ITEM": {
+   "shape": "value",
+   "items": [
+    {
+     "id": "CODE.INSP.CLSITEM",
+     "type": "code",
+     "basis": "지원단 설정",
+     "source": [
+      {
+       "doc": "MFDS-INSP-SYN-2026",
+       "page": "",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "위반분류 → 현장 확인 조사표 항목(16일 기획안 3장 초안 + 12.7. 사용자 결정: 위생(보관)불량은 3-6·2-2, 위생관리불량은 4-1 제안). 표준화 자문 대상. 휴대폰 조사표에서만 표시",
+     "value": {
+      "비냉장보관": [
+       "2-1"
+      ],
+      "보존및유통기준": [
+       "2-2"
+      ],
+      "유통기한": [
+       "1-1",
+       "2-2"
+      ],
+      "위생(보관)불량": [
+       "3-6",
+       "2-2"
+      ],
+      "시설": [
+       "4-1",
+       "4-2"
+      ],
+      "위생관리불량": [
+       "4-1"
+      ],
+      "건강진단": [
+       "wk"
+      ],
+      "원료의구비요건": [
+       "1-1"
+      ],
+      "제조.가공기준": [
+       "3-1",
+       "3-2",
+       "3-3"
+      ],
+      "첨가물사용기준": [
+       "1-1"
+      ],
+      "성분규격": [
+       "1-1"
+      ],
+      "규격기준": [
+       "1-1"
+      ],
+      "자가품질관리": [
+       "1-1"
+      ],
+      "검사미필": [
+       "1-1"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

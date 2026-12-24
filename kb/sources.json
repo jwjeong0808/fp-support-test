@@ -1,0 +1,148 @@
+{
+ "file": "sources",
+ "title": "근거 문서 목록(판·시행일·인용은 지식 데이터 대화에서 채움)",
+ "docs": [
+  {
+   "doc": "MFDS-FP-GUIDE-2026",
+   "title": "식중독 표준업무 지침",
+   "org": "식품의약품안전처",
+   "edition": "2026",
+   "effective": "",
+   "file": "02_참고자료/1_핵심근거/2026년+식중독+표준업무+지침.pdf",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "MFDS-FS-MGMT-2026",
+   "title": "식품안전관리지침",
+   "org": "식품의약품안전처",
+   "edition": "2026",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "GFSPI-ENV-MANUAL-2024",
+   "title": "환경조사 결과보고서 작성매뉴얼",
+   "org": "경기도 식품안전정책지원단",
+   "edition": "2024",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-식품위생법시행규칙",
+   "title": "식품위생법 시행규칙",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-식품위생법시행령",
+   "title": "식품위생법 시행령",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-식품위생법",
+   "title": "식품위생법",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-감염병의예방및관리에관한법률",
+   "title": "감염병의 예방 및 관리에 관한 법률",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-감염병예방법",
+   "title": "감염병예방법",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-행정조사기본법",
+   "title": "행정조사기본법",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-식품안전기본법",
+   "title": "식품안전기본법",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-행정절차법",
+   "title": "행정절차법",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "LAW-식중독발생원인조사절차에관한규정",
+   "title": "식중독 발생원인 조사절차에 관한 규정",
+   "org": "",
+   "edition": "",
+   "effective": "",
+   "file": "",
+   "pageOffset": 0,
+   "license": ""
+  },
+  {
+   "doc": "GG-FP-STATS-2025",
+   "title": "경기도 식중독 발생 확정통계('15~'25)",
+   "org": "경기도",
+   "edition": "2025 확정",
+   "effective": "",
+   "file": "02_참고자료/2_보조근거/25년 확정_경기 식중독발생통계('15~'25).xlsx",
+   "pageOffset": 0,
+   "license": "",
+   "note": "원인시설명·발생번호는 시스템에 넣지 않음(집계만)"
+  },
+  {
+   "doc": "MFDS-INSP-SYN-2026",
+   "title": "식약처 점검실적·위반사항 통합정보(합성데이터)",
+   "org": "식품의약품안전처 데이터혁신기획팀",
+   "edition": "2026.9.23. 등록",
+   "effective": "",
+   "file": "02_참고자료/3_배경자료/식품의약품안전처_식품_점검실적_위반사항_통합정보(합성데이터)_20260829.csv",
+   "pageOffset": 0,
+   "license": "",
+   "note": "실제 자료의 통계적 특성(업종별 점검 결과·위반 유형 빈도·항목 간 연관성)을 유지한 합성데이터. 구성비는 경향으로만 쓰고 건수는 표시하지 않음. 사전 브리핑(B4)에만 사용"
+  }
+ ]
+}

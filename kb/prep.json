@@ -1,0 +1,808 @@
+{
+ "file": "prep",
+ "title": "출동 준비 목록·조사반 구성",
+ "sets": {
+  "GROUPS": {
+   "shape": "map",
+   "items": [
+    {
+     "id": "PREP.PLAN",
+     "type": "prep",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "plan",
+     "value": {
+      "title": "연락·조사 계획",
+      "places": false
+     }
+    },
+    {
+     "id": "PREP.ADMIN",
+     "type": "prep",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "admin",
+     "value": {
+      "title": "조사 장소·사전 확인 (행정시스템 내)",
+      "places": true
+     }
+    },
+    {
+     "id": "PREP.KIT",
+     "type": "prep",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "kit",
+     "value": {
+      "title": "준비물 (상시 비치품목)",
+      "places": false
+     }
+    }
+   ]
+  },
+  "ITEMS_plan": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "PREP.PLAN.PLAN",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "가.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "plan",
+      "label": "현장조사 계획 수립(출동 인원·역할·일정)",
+      "src": "p.51 가."
+     }
+    },
+    {
+     "id": "PREP.PLAN.PRESERVE",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "나.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "preserve",
+      "label": "현장 보존 지시(전화)",
+      "desc": "보관·사용 중인 식품 폐기·소독 금지, 보존식은 144시간이 지나도 보관",
+      "src": "p.51 나.",
+      "script": "phone"
+     }
+    },
+    {
+     "id": "PREP.PLAN.INFECT",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "36",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "infect",
+      "label": "감염부서(역학조사반)와 출동 일정·인체검체 채취 분담 공유",
+      "src": "p.36"
+     }
+    },
+    {
+     "id": "PREP.PLAN.ESTIMATE",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "49",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "estimate",
+      "label": "식약처 식중독원인추정시스템 분석·조회 결과 확인",
+      "src": "p.49"
+     }
+    }
+   ]
+  },
+  "ITEMS_admin": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "PREP.ADMIN.LOC",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "loc",
+      "label": "시설 위치·연락처·담당자",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.ADMIN.FOOD",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "food",
+      "label": "조리(생산)하는 식품",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.ADMIN.GW",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "gw",
+      "label": "지하수 사용 여부",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.ADMIN.LIC",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "lic",
+      "label": "영업허가(신고) 여부",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.ADMIN.HIST",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "hist",
+      "label": "식품위생법 위반 이력·식중독 발생 이력",
+      "src": "p.51 다."
+     }
+    }
+   ]
+  },
+  "ITEMS_kit": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "PREP.KIT.K0",
+     "type": "prep",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "LAW-식품위생법",
+       "page": "",
+       "loc": "제22조제3항",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k0",
+      "label": "식품위생감시원증(권한 증표)",
+      "src": "식품위생법 제22조제3항",
+      "law": true
+     }
+    },
+    {
+     "id": "PREP.KIT.RECEIPT",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "receipt",
+      "label": "수거증·수거봉투",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K1",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k1",
+      "label": "1회용 멸균봉지, 채수병(1L 5개)",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K2",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k2",
+      "label": "개인 보호 장비(위생장갑, 마스크, 위생복)",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K3",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k3",
+      "label": "멸균검체기구(swab 도구, 스푼, 집게 등)",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K4",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k4",
+      "label": "환경검체 측정용(세균) 배지 각 5개",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K5",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k5",
+      "label": "온도계(디지털 또는 탐침온도계)",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K6",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      },
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "61",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k6",
+      "label": "아이스박스(아이스팩 포함)",
+      "desc": "미생물 검체는 5±3℃를 유지해 24시간 이내 검사",
+      "src": "p.51 라.·p.61"
+     }
+    },
+    {
+     "id": "PREP.KIT.K7",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k7",
+      "label": "필기구(네임펜 등), 방수 라벨, 테이프",
+      "src": "p.51 라."
+     }
+    },
+    {
+     "id": "PREP.KIT.K8",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "id": "k8",
+      "label": "카메라(휴대폰), 계산기",
+      "src": "p.51 라."
+     }
+    }
+   ]
+  },
+  "HOT": {
+   "shape": "map",
+   "items": [
+    {
+     "id": "PREP.HOT.JOINT",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "47",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "joint",
+     "value": {
+      "id": "joint",
+      "why": "합동조사 대상",
+      "label": "지방식약청·시·도에 합동조사 연락",
+      "desc": "지방식약청이 합동 조사할 수 있도록 상황을 신속히 알림",
+      "src": "p.47·50"
+     }
+    },
+    {
+     "id": "PREP.HOT.EDU",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "50",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "edu",
+     "value": {
+      "id": "edu",
+      "why": "학교",
+      "label": "교육청(교육지원청) 급식 관련 부서에 알림",
+      "src": "p.50"
+     }
+    },
+    {
+     "id": "PREP.HOT.SUPPLY",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "supply",
+     "value": {
+      "id": "supply",
+      "why": "식재료 공급업소",
+      "label": "식재료 공급업소: 납품학교 현황 확인(행정시스템 내)",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.HOT.ADMIN2",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "admin2",
+     "value": {
+      "id": "admin2",
+      "why": "조사 장소 2곳",
+      "label": "추가 장소(조리 업소·식재료 공급업소)도 같은 사전 확인 항목 확인",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.HOT.X-GW",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "61",
+       "loc": "",
+       "quote": ""
+      },
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "37",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "x-gw",
+     "value": {
+      "id": "x-gw",
+      "why": "지하수 사용",
+      "label": "토치램프(수도꼭지 멸균)와 멸균 채수용기 여분",
+      "desc": "지하수를 식품용수로 쓰면 노로바이러스 검사 의뢰",
+      "src": "p.61·p.37"
+     }
+    },
+    {
+     "id": "PREP.HOT.X-EGG",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "58",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "x-egg",
+     "value": {
+      "id": "x-egg",
+      "why": "달걀 섭취",
+      "label": "30알 이상 수거할 봉투, 난각·포장지 사진 촬영",
+      "src": "p.58"
+     }
+    },
+    {
+     "id": "PREP.HOT.LUNCH",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "51",
+       "loc": "다.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "lunch",
+     "value": {
+      "id": "lunch",
+      "why": "도시락",
+      "label": "도시락 제공 현황 확인(행정시스템 내)",
+      "src": "p.51 다."
+     }
+    },
+    {
+     "id": "PREP.HOT.X-KID",
+     "type": "prep",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "58",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "key": "x-kid",
+     "value": {
+      "id": "x-kid",
+      "why": "어린이집",
+      "label": "화장실 손잡이·변기·정수기·장난감 등 환경검체용 swab 여분",
+      "src": "p.58"
+     }
+    }
+   ]
+  },
+  "TEAM": {
+   "shape": "value",
+   "items": [
+    {
+     "id": "PREP.TEAM",
+     "type": "team",
+     "basis": "지침",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "50",
+       "loc": "나.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "jointText": "식약처(지방식약청), 시·도 및 시·군·구 원인·역학조사반",
+      "localText": "시·군·구 원인·역학조사반",
+      "moreJoint": [
+       [
+        "다수 시설, 동일 식재료에 의한 확산 가능",
+        "식약처(본부, 지방식약청), 시·도 및 시·군·구 원인·역학조사반 (필요시 식약처(본부) 업무 지원)"
+       ]
+      ],
+      "moreLocal": [
+       [
+        "시·군·구 동시 발생시",
+        "시·도(총괄) 및 시·군·구 원인·역학조사반 (필요시, 지방식약청의 인력 및 신속 검사차량 지원)"
+       ],
+       [
+        "섭취자가 많은 음식점(김밥, 도시락, 뷔페 등)에서 10인 이상 발생 또는 입원환자가 5인 이상 발생하는 등 확산 위험이 있어 국민건강 상 중대한 상황이라고 인정되는 경우",
+        "시군구 위생·감염부서는 ① 식약처(043-719-2113) 및 관할 지방청에 즉시 유선 보고, ② 지방청은 식약처(식중독 예방 대응 전문관 등)의 지시를 받아 합동조사 등 실시"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

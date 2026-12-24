@@ -65,12 +65,14 @@
       B4.rows.forEach(x => add('B4', 'BR.INSP.' + x.k, { text: x.k })); }
     // B5 현장 중점 확인: 먼저 확인(처분 규정) + 후보 1·2와 관련된 조사표 확인점
     const meal = (() => { const bz = M.BIZ_TYPES.find(x => x.code === C.facility); return !bz || M.isMeal(bz); })();
-    const B5 = [{ id: 'WF.P01', t: '소비기한 경과 원료·완제품', note: '먼저 확인 · 조사표 1-1' }];
+    // 12.24. 추가: 확인 문구를 현장 화면(조사표 뒷면 문구)과 같게, 후보 관련 확인은 현장 환경조사 단계 이름도
+    const TAB = { 1: '오염된 원료(용수)', 2: '보관', 3: '작업(조리) 공정', 4: '주위 환경' };
+    const B5 = [{ id: 'WF.P01', t: '소비기한 경과 원료 또는 제품의 사용·보관', note: '먼저 확인 · 조사표 1-1' }];
     if (meal) B5.push({ id: 'WF.A17', t: '보존식 144시간 이상 보관(매회 1인분, 영하 18℃ 이하)', note: '먼저 확인 · 조사표 3-4' });
     B5.push({ id: 'WF.P03', t: '칼·도마 식품별 구분 사용', note: '먼저 확인 · 조사표 3-1' });
     const CK = (g.Agents && g.Agents.CHECK) || {};
     ranked.slice(0, 1).forEach(x => Object.entries(CK[x.a.k] || {}).filter(([k]) => k !== 'kbId').slice(0, 3).forEach(([no, t]) => {
-      if (!B5.some(y => y.t === t)) B5.push({ id: `AGENT.CHECK.${x.a.k}.${no}`, t, note: `${x.a.n} 후보 · 조사표 ${no}` }); }));
+      if (!B5.some(y => y.t === t)) B5.push({ id: `AGENT.CHECK.${x.a.k}.${no}`, t, note: `${x.a.n} 후보 · ${TAB[String(no)[0]] || '환경조사'} · 조사표 ${no}` }); }));
     B5.forEach(x => add('B5', x.id, { text: x.t }));
     // B6 특히 챙길 검체: 후보 1·2와 맞는 섭취식품 + 후보별 수거 대상(kb workflow AG_SAMPLES)
     const AGS = (KB.workflow || {}).AG_SAMPLES || [], B6 = new Map(), gw = /지하수/.test(C.water), kid = /^KID/.test(C.facility);
@@ -109,6 +111,9 @@
     // 12.18. 순위 번호와 1·2순위 강조(아래 현장 중점 확인·검체가 쓰는 후보가 보이게). '후보' 칩(회색)은 그대로 — 판단 아님
     const b3h = B.B3.length ? `<div class="br-rows">${B.B3.map((x, i) => `<div class="br-row ${i < 2 ? 'is-top' : 'is-low'}"><span class="rk is-cand">후보</span><span class="nm"><em class="ord">${i + 1}</em>${esc(x.a.n)}</span><span class="ds">${esc(span(x.a))}${x.fm.length ? ' · 섭취식품 ' + esc(x.fm.join(', ')) : ''}</span>${rb('AGENT.' + x.a.k)}</div>`).join('')}</div>`
       : lack('잠복기·증상·섭취식품을 넣으면 후보가 나옵니다.');
+    // 12.24. 검증 11: 잠복기가 긴(최장 72시간 넘음) 후보가 있으면 식단 조사 기간 7일 안내(지침 p.53 다.1)①: 최소 3일 전, 긴 잠복기 원인균 의심 시 7일 전까지)
+    const longInc = B.B3.filter(x => Math.max(...(x.a.inc || [[0, 0]]).map(r => r[1])) > 72);
+    const b3x = longInc.length ? `<p class="br-menu-d"><b>식단 조사 기간 7일</b> 잠복기가 긴 후보(${esc(longInc.map(x => x.a.n).join('·'))})가 있어 현장에서 7일 전 식단까지 확인합니다 <span class="small muted">지침 p.53 다.1)①</span></p>` : '';
     // B4: 위반분류 | 경기 전체 | (시군) — 한 줄에 한 분류
     const b4 = B.B4; let b4h;
     if (!b4.up) b4h = lack('이 시설은 점검자료 업종에 해당하지 않습니다(가정집·행사·불명 등).');
@@ -135,7 +140,7 @@
     return `<div class="br-top"><p class="br-note">참고 정보 · 원인 판단 아님</p>${RATE_ON ? `<span class="br-count">평가 ${rated}/${n}</span>` : ''}</div>`
       + `<div class="br-main"><h4 class="br-main-h">이번 사건 · 출동 전에 볼 것</h4>`   // 12.18. B1~B4를 한 카드로(참고 묶음과 구분)
       + sec('B1', '사건 조건', '', `<div class="br-cond">${condChips}</div>`)
-      + sec('B3', '원인물질 후보', '', b3h, chip('지침', 'p.63~64'))
+      + sec('B3', '원인물질 후보', '', b3h + b3x, chip('지침', 'p.63~64'))
       + sec('B5', '현장 중점 확인', '', b5h)
       + sec('B6', '특히 챙길 검체', '', b6h, chip('지침', 'p.58~64')) + `</div>`
       + `<div class="br-ref"><h4 class="br-ref-h">참고 · 같은 시설 유형의 도내 자료</h4>`

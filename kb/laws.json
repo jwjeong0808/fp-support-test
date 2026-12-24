@@ -1,0 +1,1311 @@
+{
+ "file": "laws",
+ "title": "관계 법령·안내 문구",
+ "sets": {
+  "BASIS": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.BASIS.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "2",
+       "loc": "제1장 2. 나.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "출입·검사·수거 등",
+      "ref": "식품위생법 제22조",
+      "src": "지침 p.2 제1장 2. 나.",
+      "why": "서류 제출 요구, 출입·검사·수거",
+      "url": "https://www.law.go.kr/법령/식품위생법/제22조"
+     }
+    },
+    {
+     "id": "LAW.BASIS.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "2",
+       "loc": "제1장 2. 라.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "식중독에 관한 조사 보고",
+      "ref": "식품위생법 제86조",
+      "src": "지침 p.2 제1장 2. 라.",
+      "why": "시장·군수·구청장의 원인조사와 보고",
+      "url": "https://www.law.go.kr/법령/식품위생법/제86조"
+     }
+    },
+    {
+     "id": "LAW.BASIS.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "3",
+       "loc": "제1장 2. 마.",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "식중독 발생원인 조사절차에 관한 규정",
+      "ref": "식약처 고시",
+      "src": "지침 p.3 제1장 2. 마.",
+      "why": "원인시설 조사절차의 세부사항",
+      "url": "https://www.law.go.kr/행정규칙/식중독발생원인조사절차에관한규정"
+     }
+    },
+    {
+     "id": "LAW.BASIS.04",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "3",
+       "loc": "제1장 2. 라. ※",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "출입·검사·수거",
+      "ref": "축산물 위생관리법 제19조",
+      "src": "지침 p.3 제1장 2. 라. ※",
+      "why": "축산물 섭취로 의심신고가 접수된 경우. 영업장 출입·검사·수거(제1항), 미검사품 등 조사를 위한 식품접객업소·집단급식소 출입·검사·수거(제2항)",
+      "url": "https://www.law.go.kr/법령/축산물위생관리법/제19조"
+     }
+    }
+   ]
+  },
+  "FIELD": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.FIELD.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "52",
+       "loc": "※",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "식중독 발생 시 현장 보존",
+      "ref": "식품위생법 제88조제2항제10호",
+      "src": "지침 p.52 ※",
+      "why": "집단급식소: 역학조사 완료 때까지 식품 보존, 원인규명 방해 금지",
+      "url": "https://www.law.go.kr/법령/식품위생법/제88조"
+     }
+    },
+    {
+     "id": "LAW.FIELD.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "52",
+       "loc": "※※",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "원인조사 거부·방해·기피",
+      "ref": "식품위생법 제97조제10호",
+      "src": "지침 p.52 ※※",
+      "why": "3년 이하의 징역 또는 3천만원 이하의 벌금",
+      "url": "https://www.law.go.kr/법령/식품위생법/제97조"
+     }
+    },
+    {
+     "id": "LAW.FIELD.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "5",
+       "loc": "[그림1]",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "검사 완료 전까지 의심 식품 제조·판매 등 잠정 금지",
+      "ref": "식품위생법 제17조",
+      "src": "지침 p.5 [그림1]",
+      "why": "지침 절차도에 연결된 조문",
+      "url": "https://www.law.go.kr/법령/식품위생법/제17조"
+     }
+    }
+   ]
+  },
+  "COMMON": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.COMMON.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "53",
+       "loc": "다.4)",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "식품등의 위생적인 취급에 관한 기준",
+      "ref": "식품위생법 시행규칙 제2조 [별표 1]",
+      "src": "지침 p.53 다.4)",
+      "why": "모든 시설",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0001&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    },
+    {
+     "id": "LAW.COMMON.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "11",
+       "loc": "",
+       "quote": ""
+      },
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "53",
+       "loc": "다.4) ①",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "먹는물의 수질기준",
+      "ref": "먹는물 수질기준 및 검사 등에 관한 규칙 제2조 [별표 1]",
+      "src": "지침 p.11, p.53 다.4) ①",
+      "why": "식품용수 확인",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EB%A8%B9%EB%8A%94%EB%AC%BC%20%EC%88%98%EC%A7%88%EA%B8%B0%EC%A4%80%20%EB%B0%8F%20%EA%B2%80%EC%82%AC%20%EB%93%B1%EC%97%90%20%EA%B4%80%ED%95%9C%20%EA%B7%9C%EC%B9%99&bylNo=0001&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    }
+   ]
+  },
+  "MEAL": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.MEAL.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "160~161",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "집단급식소 설치·운영자 준수사항",
+      "ref": "식품위생법 제88조제2항",
+      "src": "지침 부록 p.160~161",
+      "why": "보존식 144시간 이상(제2호), 소비기한(제7호), 지하수 수질검사(제8호), 현장 보존(제10호) 등",
+      "url": "https://www.law.go.kr/법령/식품위생법/제88조"
+     }
+    },
+    {
+     "id": "LAW.MEAL.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "MFDS-FP-GUIDE-2026",
+       "page": "165",
+       "loc": "",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "t": "보존식 보관",
+      "ref": "식품위생법 시행규칙 제95조제1항·제2항",
+      "src": "지침 부록 p.165",
+      "why": "매회 1인분 영하 18도 이하 보관",
+      "url": "https://www.law.go.kr/법령/식품위생법시행규칙/제95조"
+     }
+    }
+   ]
+  },
+  "UPJONG": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.UPJONG.01",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "1",
+      "n": "식품제조·가공업",
+      "ho": "제1호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.02",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "2",
+      "n": "즉석판매제조·가공업",
+      "ho": "제2호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.03",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "3",
+      "n": "식품첨가물제조업",
+      "ho": "제3호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.04",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "4",
+      "n": "식품운반업",
+      "ho": "제4호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.05",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "5",
+      "n": "식품소분·판매업",
+      "ho": "제5호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.06",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "6",
+      "n": "식품보존업",
+      "ho": "제6호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.07",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "7",
+      "n": "용기·포장류제조업",
+      "ho": "제7호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.08",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "8a",
+      "n": "식품접객업(휴게음식점·일반음식점·제과점)",
+      "ho": "제8호 가목(공통시설기준), 나목 1)"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.09",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "8b",
+      "n": "식품접객업(단란주점)",
+      "ho": "제8호 가목(공통시설기준), 나목 2)"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.10",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "8c",
+      "n": "식품접객업(유흥주점)",
+      "ho": "제8호 가목(공통시설기준), 나목 3)"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.11",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "9",
+      "n": "위탁급식영업",
+      "ho": "제9호"
+     }
+    },
+    {
+     "id": "LAW.UPJONG.12",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "",
+      "by": ""
+     },
+     "note": "",
+     "value": {
+      "k": "10",
+      "n": "공유주방 운영업",
+      "ho": "제10호"
+     }
+    }
+   ]
+  },
+  "NOTICE": {
+   "shape": "value",
+   "items": [
+    {
+     "id": "LAW.NOTICE",
+     "type": "notice",
+     "basis": "자문",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": "수록한 법령은 업무 편의를 위해 인용한 것으로 법적 효력이 없으며, 최종 판단은 반드시 최신 법령 등을 기준으로 하여 주시기 바랍니다."
+    }
+   ]
+  },
+  "PROC": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.PROC.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "LAW-식품위생법",
+       "page": "",
+       "loc": "제22조제3항",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "권한 증표(식품위생감시원증)와 조사 서류 제시",
+      "ref": "식품위생법 제22조제3항",
+      "src": null,
+      "why": "출입·검사·수거·열람 전에 증표와, 조사기간·범위·담당자·관계 법령 등을 적은 서류를 관계인에게 보여 줌. 집단급식소에도 준용(법 제88조제3항)",
+      "url": "https://www.law.go.kr/법령/식품위생법/제22조"
+     }
+    },
+    {
+     "id": "LAW.PROC.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "LAW-식품위생법시행령",
+       "page": "",
+       "loc": "제13조의2",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "조사 서류에 적을 사항",
+      "ref": "식품위생법 시행령 제13조의2",
+      "src": null,
+      "why": "조사목적, 조사기간·대상, 조사 범위·내용, 조사담당자 성명·소속, 제출자료 목록, 조사 관계 법령 등",
+      "url": "https://www.law.go.kr/법령/식품위생법시행령/제13조의2"
+     }
+    },
+    {
+     "id": "LAW.PROC.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "LAW-행정조사기본법",
+       "page": "",
+       "loc": "제11조",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "해 뜨기 전·해 진 뒤의 현장조사",
+      "ref": "행정조사기본법 제11조",
+      "src": null,
+      "why": "원칙적으로 할 수 없음. 영업자가 동의한 경우, 영업(업무)시간 중인 경우, 낮에 하면 증거인멸 등으로 조사 목적을 이룰 수 없는 경우에는 할 수 있음(제2항 각 호). 식중독이라는 이유만으로 예외가 되지 않음. 동의를 받았으면 기록해 둠",
+      "url": "https://www.law.go.kr/법령/행정조사기본법/제11조"
+     }
+    }
+   ]
+  },
+  "PROC_WARN": {
+   "shape": "value",
+   "items": [
+    {
+     "id": "LAW.PROC_WARN",
+     "type": "notice",
+     "basis": "자문",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": "증표·서류를 보여 주지 않는 등 절차에 하자가 있으면 이후 처분이 무효가 되거나 소송에서 질 수 있습니다."
+    }
+   ]
+  },
+  "REFUSE": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.REFUSE.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "LAW-식품위생법",
+       "page": "",
+       "loc": "제97조제2호",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "출입·검사·수거·압류·폐기 거부·방해·기피",
+      "ref": "식품위생법 제97조제2호",
+      "src": null,
+      "why": "3년 이하의 징역 또는 3천만원 이하의 벌금(제22조제1항, 제72조제1항·제2항)",
+      "url": "https://www.law.go.kr/법령/식품위생법/제97조"
+     }
+    },
+    {
+     "id": "LAW.REFUSE.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [
+      {
+       "doc": "LAW-식품위생법시행규칙",
+       "page": "",
+       "loc": "제89조 [별표 23]",
+       "quote": ""
+      }
+     ],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "출입·검사·수거 거부 시 영업자 행정처분",
+      "ref": "식품위생법 시행규칙 제89조 [별표 23]",
+      "src": null,
+      "why": "영업정지 1차 1개월 · 2차 2개월 · 3차 3개월(업종별 개별기준)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0023&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    }
+   ]
+  },
+  "PENALTY": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.PENALTY.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "보존식 144시간 이상 미보관",
+      "viol": "식품위생법 제88조제2항제2호",
+      "fine": [
+       400,
+       600,
+       800
+      ],
+      "by": "시행령 [별표 2] 2. 퍼. 2)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0002&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "keep"
+     }
+    },
+    {
+     "id": "LAW.PENALTY.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "현장 훼손(역학조사 완료 전 폐기·소독 등)",
+      "viol": "식품위생법 제88조제2항제10호",
+      "fine": [
+       500,
+       750,
+       1000
+      ],
+      "by": "시행령 [별표 2] 2. 퍼. 10)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0002&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "scene"
+     }
+    },
+    {
+     "id": "LAW.PENALTY.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "소비기한 경과 원재료·완제품 보관·사용",
+      "viol": "식품위생법 제88조제2항제7호",
+      "fine": [
+       300,
+       400,
+       500
+      ],
+      "by": "시행령 [별표 2] 2. 퍼. 7)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0002&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "date"
+     }
+    },
+    {
+     "id": "LAW.PENALTY.04",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "칼·도마 구분 미사용, 기구·음식기 세척·살균 미흡",
+      "viol": "식품위생법 제3조, 시행규칙 [별표 1] 제7호",
+      "fine": [
+       50,
+       100,
+       150
+      ],
+      "by": "시행규칙 [별표 27] 1. 아.",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0027&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "knife"
+     }
+    },
+    {
+     "id": "LAW.PENALTY.05",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "t": "검수 등 위생관리 점검 기록 미작성·미보관(3개월)",
+      "viol": "시행규칙 [별표 24] 제3호(법 제88조제2항제11호)",
+      "fine": [
+       50,
+       100,
+       150
+      ],
+      "by": "시행규칙 [별표 27] 2. 다.",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0027&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "record"
+     }
+    },
+    {
+     "id": "LAW.PENALTY.06",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅱ-3 추가 의견. [별표 27] 2.나.(2023.5.19.)로 확인",
+     "value": {
+      "t": "지하수 등 수질검사 미실시",
+      "viol": "시행규칙 [별표 24] 제4호(법 제88조제2항제8호)",
+      "fine": [
+       100,
+       200,
+       300
+      ],
+      "by": "시행규칙 [별표 27] 2. 나.",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0027&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "water"
+     }
+    },
+    {
+     "id": "LAW.PENALTY.07",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅳ 종합 의견. 시행령 [별표 2] 2.커.2)로 확인",
+     "value": {
+      "t": "식중독 환자·의심자를 발견하고 보고하지 않음(설치·운영자)",
+      "viol": "식품위생법 제86조제1항",
+      "fine": [
+       500,
+       750,
+       1000
+      ],
+      "by": "시행령 [별표 2] 2. 커. 2)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&bylNo=0002&bylBrNo=00&bylCls=BE&bylEfYdYn=Y",
+      "key": "report"
+     }
+    }
+   ]
+  },
+  "PEN_NOTE": {
+   "shape": "value",
+   "items": [
+    {
+     "id": "LAW.PEN_NOTE",
+     "type": "notice",
+     "basis": "자문",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": "직영 집단급식소 기준입니다. 위탁급식영업자에게 위탁한 집단급식소는 위탁급식영업자가 행정처분 대상입니다(칼·도마 기준 제외). 행정처분(영업정지 등)까지 보여 줄지는 시군 의견 수렴 후 정합니다."
+    }
+   ]
+  },
+  "ACTS": {
+   "shape": "map",
+   "items": [
+    {
+     "id": "LAW.ACTS.STOP",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-16·결과보고 3(급식 중단 성격·재개). 학교 재개는 제5차 개정 학교급식 위생관리 지침서 p.114(총괄대책반)·p.184(가정통신문 예시)로 확인",
+     "key": "stop",
+     "value": {
+      "nat": "cmd",
+      "b": "지침은 ‘권고’로 적고 있으나 따르지 않으면 처분·고발 대상이 될 수 있습니다. 영업자가 스스로 중단하면 행정처분 경감 사유입니다([별표 23] Ⅰ. 일반기준 15. 사.). 급식 재개: 학교는 식중독 대책반이 학교운영위원회를 소집·논의해 재개 여부를 정하고, 보건당국과 협의해 재발 요인이 없으면 재개합니다(학교급식 위생관리 지침서 p.114·184). 영업소는 재개 시점의 법정 기준이 없습니다."
+     }
+    },
+    {
+     "id": "LAW.ACTS.PROVISIONAL",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-10(3안·시군 직접 가능·의견청취 생략). 과태료는 시행령(2026.8.18.) [별표 2] 2.퍼.9)로 확인",
+     "key": "provisional",
+     "value": {
+      "nat": "cmd",
+      "b": "근거: 식중독 발생원인 조사절차에 관한 규정 제10조제2항, 식품안전기본법 제16조, 식품위생법 제15조. 국민건강에 심각한 피해를 끼칠 것으로 판단되면 이해관계인 의견청취 없이 조치할 수 있습니다(식품안전기본법 제16조제3항 단서). 일시적으로 금지된 식품을 사용·조리한 집단급식소는 과태료 300·400·500만원(시행령 [별표 2] 2. 퍼. 9))."
+     }
+    },
+    {
+     "id": "LAW.ACTS.SEIZE",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-12(2안·의심 단계 압류 가능·적합 시 해제)",
+     "key": "seize",
+     "value": {
+      "nat": "cmd",
+      "b": "근거: 식품위생법 제72조(집단급식소는 제88조제3항 준용). 검사 결과가 나오기 전 의심 단계에서도 압류할 수 있고, 검사 결과 적합하면 해제합니다. 압류·폐기를 거부·방해하면 제97조제2호 벌칙, 영업자는 영업정지 1개월(1차)입니다."
+     }
+    },
+    {
+     "id": "LAW.ACTS.STOP-USE",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-14(3안·명령). 과태료는 시행령 [별표 2] 2.처.로 확인",
+     "key": "stop_use",
+     "value": {
+      "nat": "cmd",
+      "b": "근거: 식품위생법 제71조(시정명령)·제74조(시설 개수명령), 집단급식소는 제88조제3항 준용. 따르지 않으면 행정처분·과태료 대상입니다(제74조제1항 명령 위반 과태료 200·300·400만원, 시행령 [별표 2] 2. 처.)."
+     }
+    },
+    {
+     "id": "LAW.ACTS.WORKER",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-15",
+     "key": "worker",
+     "value": {
+      "nat": "adv",
+      "b": "강제할 근거가 없는 권고입니다. 설사(노로바이러스 의심)나 손 등에 화농성 상처(황색포도상구균)가 있는 종사자는 집으로 보내기보다 조리에서 빼고 청소 등 조리 외 업무에 배치하도록 권고합니다(노동권 침해 소지). 건강진단 결과 질병이 확인되면 식품위생법 제40조에 따라 종사할 수 없습니다."
+     }
+    },
+    {
+     "id": "LAW.ACTS.STOP-FAC",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "결과보고 3(교차오염 주의 표시). 의견서 Ⅲ-13은 1안(그 밖 업소 제71조) 선택 — 회의에서 처벌 규정 없음으로 정리",
+     "key": "stop_fac",
+     "value": {
+      "nat": "warn",
+      "b": "교차오염 확인을 위한 사용 중지는 따르지 않을 때 처벌할 규정이 없습니다. 집단급식소의 현장 보존 의무는 식품위생법 제88조제2항제10호입니다."
+     }
+    },
+    {
+     "id": "LAW.ACTS.SEAL",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-11(표시하지 않음)·결과보고 3(식약처 확인 필요)",
+     "key": "seal",
+     "value": {
+      "nat": "none",
+      "b": "지하수 수질검사는 영업자(적합 판정 후 사용)와 집단급식소(검사를 받아야 함) 규정이 달라 식약처 확인이 필요합니다. 확인 전까지 법령 근거를 표시하지 않습니다."
+     }
+    }
+   ]
+  },
+  "CONFIRMED": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.CONFIRMED.01",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "k": "mfg",
+      "t": "식품제조·가공업소 · 식품판매업소",
+      "v": "영업허가·등록 취소 또는 영업소 폐쇄와 해당 제품 폐기",
+      "by": "[별표 23] Ⅰ. 14. 가·나 → Ⅱ. 1·2. 제1호 다목"
+     }
+    },
+    {
+     "id": "LAW.CONFIRMED.02",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "k": "rest",
+      "t": "식품접객업소(위탁급식영업 포함)",
+      "v": "영업정지 1차 1개월 · 2차 3개월 · 3차 영업허가 취소 또는 영업소 폐쇄(해당 음식물 폐기)",
+      "by": "[별표 23] Ⅰ. 14. 다 → Ⅱ. 3. 제1호 다목 2)"
+     }
+    },
+    {
+     "id": "LAW.CONFIRMED.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": {
+      "k": "meal",
+      "t": "집단급식소(직영)",
+      "v": "과태료 500·750·1,000만원",
+      "by": "시행령 [별표 2] 2. 퍼. 1)"
+     }
+    }
+   ]
+  },
+  "CONF_NOTE": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.CONF_NOTE.01",
+     "type": "law",
+     "basis": "지침",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": "위탁 운영 집단급식소에서 식중독이 나면 위탁급식영업자가 처분 대상이고, 시설기준은 설치·운영자 책임입니다."
+    },
+    {
+     "id": "LAW.CONF_NOTE.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": "식중독과 무관한 수거검사에서 식중독균이 나온 것은 법 제7조제4항(기준·규격) 위반으로 따로 봅니다."
+    },
+    {
+     "id": "LAW.CONF_NOTE.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "",
+     "value": "법 제3조([별표 1] 위생적 취급 기준)는 ‘누구든지’ 적용되므로 1회 50명 미만 급식시설도 대상입니다."
+    }
+   ]
+  },
+  "ACT_NOTE": {
+   "shape": "value",
+   "items": [
+    {
+     "id": "LAW.ACT-NOTE",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-16 1안(처분)·표시 가능. 행정절차법(2023.3.24.) 제21조④1호·⑥, 제24조②로 확인",
+     "value": "명령으로 하는 현장 조치는 처분입니다. 긴급하면 사전 통지 없이(행정절차법 제21조제4항제1호) 말·전화·문자 등으로 할 수 있고, 당사자가 요청하면 지체 없이 문서로 줍니다(제24조제2항). 사전 통지를 하지 않았으면 그 사유를 알립니다(제21조제6항, 신속한 처분이 필요하면 처분 후)."
+    }
+   ]
+  },
+  "MEAL_MORE": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.MEAL-MORE.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-18(적절함·표시 가능)",
+     "value": {
+      "t": "집단급식소 설치·운영자 준수사항",
+      "ref": "식품위생법 시행규칙 제95조 [별표 24]",
+      "src": null,
+      "why": "위생관리 점검 기록(제3호), 지하수 등 수질검사(제4호) 등",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0024&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    },
+    {
+     "id": "LAW.MEAL-MORE.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-18(적절함·표시 가능)",
+     "value": {
+      "t": "집단급식소 시설기준",
+      "ref": "식품위생법 시행규칙 제96조 [별표 25]",
+      "src": null,
+      "why": "집단급식소의 시설기준(영업 시설기준 제36조는 준용되지 않음)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0025&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    },
+    {
+     "id": "LAW.MEAL-MORE.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-18(적절함·표시 가능)",
+     "value": {
+      "t": "집단급식소 급식안전관리 기준",
+      "ref": "식약처 고시 제2023-32호",
+      "src": null,
+      "why": "위생관리 점검표·식재료 검수일지 기록, 3개월 보관(제5조·제7조)",
+      "url": "https://www.law.go.kr/행정규칙/집단급식소급식안전관리기준"
+     }
+    }
+   ]
+  },
+  "SCH_MORE": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.SCH-MORE.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-18(적절함·표시 가능). 시행규칙 사본 2021.6.30. — 현행 확인 필요",
+     "value": {
+      "t": "학교급식 위생·안전관리기준",
+      "ref": "학교급식법 시행규칙 제6조 [별표 4]",
+      "src": null,
+      "why": "학교(관리 기관: 교육감)",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%ED%95%99%EA%B5%90%EA%B8%89%EC%8B%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0004&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    }
+   ]
+  },
+  "WITAK_MORE": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.WITAK-MORE.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-18(적절함·표시 가능). [별표 17](2026.9.1.) 제8호 사·카·하목으로 확인",
+     "value": {
+      "t": "위탁급식영업자 준수사항",
+      "ref": "식품위생법 시행규칙 제57조 [별표 17] 제8호",
+      "src": null,
+      "why": "보존식 보관(사목), 식중독 발생 시 현장 보존(카목), 검수 기록(하목) 등",
+      "url": "https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&bylNo=0017&bylBrNo=00&bylCls=BE&bylEfYdYn=Y"
+     }
+    }
+   ]
+  },
+  "KID_LAW": {
+   "shape": "list",
+   "items": [
+    {
+     "id": "LAW.KID-LAW.01",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-19(적절함·표시 가능). 다른 기관 소관 — 위반 의심 시 관리 기관 통보 참고용",
+     "value": {
+      "t": "어린이집 급식·위생관리",
+      "ref": "영유아보육법 제33조·제33조의4, 시행규칙 제34조·제34조의3 [별표 8] 제3호",
+      "src": null,
+      "why": "관리 기관: 시장·군수·구청장(보육 부서)",
+      "url": "https://www.law.go.kr/법령/영유아보육법/제33조"
+     }
+    },
+    {
+     "id": "LAW.KID-LAW.02",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-19(적절함·표시 가능). 다른 기관 소관 — 위반 의심 시 관리 기관 통보 참고용",
+     "value": {
+      "t": "유치원 급식(1회 50명 이상)",
+      "ref": "학교급식법 제4조제1호, 시행규칙 제6조 [별표 4]",
+      "src": null,
+      "why": "학교급식 대상 · 관리 기관: 교육감",
+      "url": "https://www.law.go.kr/법령/학교급식법/제4조"
+     }
+    },
+    {
+     "id": "LAW.KID-LAW.03",
+     "type": "law",
+     "basis": "법령",
+     "source": [],
+     "status": "사용",
+     "reviewed": {
+      "date": "2026-12-02",
+      "by": "법령 자문(강용모)"
+     },
+     "note": "자문 의견서 Ⅲ-19(적절함·표시 가능). 다른 기관 소관 — 위반 의심 시 관리 기관 통보 참고용",
+     "value": {
+      "t": "원아 50명 미만 사립유치원 급식",
+      "ref": "유아교육법 제17조제3항·제4항, 시행규칙 제3조 [별표 1]",
+      "src": null,
+      "why": "학교급식 대상 제외(학교급식법 시행령 제2조의2) · 관리 기관: 교육감",
+      "url": "https://www.law.go.kr/법령/유아교육법/제17조"
+     }
+    }
+   ]
+  }
+ }
+}
