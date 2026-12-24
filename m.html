@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>if (window.parent !== window) document.documentElement.classList.add('m-embed');   // 12.22. PC 메뉴 '2 현장조사' 본문 안에 열림: 화면 폭에 맞춰 넓힘</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4E8C">
+<title>휴대폰 도우미 · 현장 업무 순서</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/redesign.css">
+<style>
+  .g-note { margin: 0 14px 6px; padding: 8px 10px; border-left: 3px solid #9CA3AF; background: #F7F7F8; border-radius: 6px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+  .g-note b { color: var(--ink); }
+  .ref-ck { margin: 0 14px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .ref-ck > summary { padding: 10px 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .ref-ck > summary { display: flex; align-items: center; gap: 8px; list-style: none; }
+  .ref-ck > summary::-webkit-details-marker { display: none; }
+  .ref-ck > summary::before { content: ''; flex: none; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
+  .ref-ck[open] > summary::before { transform: rotate(90deg); }
+  .ref-ck > summary .ck-src { margin-left: auto; flex: none; }
+  .ref-ck > summary small { font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+  .ref-ck .ck-g { padding: 4px 12px 8px; }
+  .ref-ck .ck-h { margin: 6px 0 2px; font-size: 13.5px; font-weight: 800; color: var(--brand); }
+  .ref-ck label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 14.5px; line-height: 1.5; }
+  .ref-ck label input { margin-top: 4px; flex: none; width: 18px; height: 18px; }
+  .ref-ck .ck-sub { padding-left: 26px; font-size: 13.5px; color: var(--ink-2); }
+  .ref-ck .ck-foot { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+  .act-sub { margin: 0; padding: 10px 14px 4px; font-size: 14px; font-weight: 800; color: var(--ink-2); border-top: 1px solid var(--line-2); }
+  .act-sub .muted { font-weight: 400; font-size: 13px; }
+  #ax-top { scroll-margin-top: 96px; }
+  .ret-bar { position: sticky; top: 62px; z-index: 4; box-shadow: 0 4px 8px rgba(20,40,80,.08); display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #E8F0FC; border: 1px solid #B9CFF3; font-size: 14.5px; }
+  /* 현장 안내 묶음(기록 확인·제공 메뉴 확인·현장 조치): 기본 접힘, 머리줄을 누르면 펼침 */
+  .m-sec.folded > :not(.m-sec-h) { display: none; }
+  .fold-btn { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: 600 13.5px var(--font); color: var(--ink-2); cursor: pointer; }
+  .fold-btn .fsum { color: var(--brand); }
+  .m-sec-h h2, .m-group-h h2, .fold-btn, .m-sec-h .src { white-space: nowrap; }
+  .fold-btn, .m-sec-h .src { flex-shrink: 0; }
+  .m-sec-h .fold-btn .fsum:empty { display: none; }
+  @media (max-width: 380px) { .m-group .m-sec-h { gap: 6px; padding-left: 12px; padding-right: 10px; } .m-group .m-sec-h .src { padding: 0 6px; font-size: 12px; } .fold-btn { padding: 0 8px; } }
+  .m-main { border: 2px solid var(--brand); }
+  .m-main-tag { font-size: 12.5px; font-weight: 700; color: var(--brand); background: #E8F0FC; border-radius: 999px; padding: 2px 8px; }
+  .m-main-b { padding: 0 14px 14px; }
+  .m-main-go { display: flex; justify-content: space-between; align-items: center; text-decoration: none; }
+  .m-main-cnt { font-size: 14px; font-weight: 700; background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px 10px; }
+  .m-main-bar { height: 6px; background: var(--line-2); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .m-main-bar i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+  .m-group { border: 1px dashed var(--line); border-radius: var(--r-l); padding: 10px 10px 0; margin-bottom: 12px; background: #F7F9FC; }
+  .m-group-h { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 2px 4px 10px; }
+  .m-group-h h2 { font-size: 16px; font-weight: 800; color: var(--ink-2); }
+  .m-group-d { font-size: 12.5px; color: var(--ink-3); }
+  .m-group .m-sec-h h2 { font-size: 16px; }
+  .m-group .m-sec { margin-bottom: 10px; }
+  .place-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .place-bar a { flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); text-decoration: none; font-size: 14px; }
+  .place-bar a[aria-current="true"] { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  .ax-card { margin: 8px 12px 14px; border: 1.5px solid #F0D3A8; border-radius: 12px; overflow: hidden; background: #fff; }
+  .ax-card-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 10px 12px; background: #FFF4E5; color: #7A3E00; font-size: 16px; }
+  .ax-card-h span { font-size: 13px; color: #9A6A3A; }
+  .ax-card .cause-cand { margin: 8px 12px 0; }
+  .ax-step { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 12px 4px; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .ax-step small { font-weight: 400; font-size: 12.5px; color: var(--ink-3); }
+  .ax-step-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #7A3E00; color: #fff; font-size: 12px; flex: none; }
+  .ax-acts-list { counter-reset: axn; }
+  .ax-card .m-item { margin-left: 12px; border-left: 3px solid #F0D3A8; }
+  .ax-act .m-item-t::before { counter-increment: axn; content: counter(axn) ". "; color: #7A3E00; font-weight: 800; }
+  .ax-biz { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .cause-cand { margin: 6px 16px 4px; padding: 8px 12px; border-radius: 10px; border: 1px dashed #C7CCD4; background: #F7F8FA; color: #8A94A3; font-size: 13px; line-height: 1.6; }
+  .cause-cand b { color: #6B7280; }
+  .sheet-biz .biz-k { margin: 0; font-size: 14px; color: var(--ink-3); }
+  .sheet-biz .biz-h { font-size: 22px; margin: 4px 0 12px; }
+  .sheet-biz .biz-list { margin: 0; padding-left: 24px; font-size: 19px; line-height: 1.6; }
+  .sheet-biz .biz-list li + li { margin-top: 10px; }
+  .sheet-biz .biz-src { margin: 14px 0 0; font-size: 12px; color: var(--ink-3); }
+  .rec-none { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; border-radius: 8px; border: 1px dashed #C7CCD4; background: #F7F8FA; color: #6B7280; font-size: 13px; }
+</style>
+</head>
+<body class="m-body rd-m">
+<div class="m-app">
+
+  <header class="m-top">
+    <button class="back" aria-label="이전 단계">‹</button>
+    <div>
+      <h1 id="m-h1">현장 도착</h1>
+      <div class="sub" id="m-sub">사건 #2026-0613 · 장소 ① 발생 시설 · 6 / 8단계</div>
+    </div>
+    <span class="spacer"></span>
+    <button class="top-law" type="button" id="cam-top" aria-label="현장 사진 찍기">사진</button>
+    <button class="top-law" data-sheet="s-laws">관계 법령</button>
+  </header>
+  <nav class="phase-bar" id="phase-bar" aria-label="업무 단계"></nav>
+  <nav class="sub-bar" id="sub-bar" aria-label="세부 단계" hidden></nav><!-- 12.22. 한 업무 단계 안의 세부 단계(환경조사: 먼저 확인 → … → 조사표 확인). 동그라미 대신 글자 줄 -->
+  <button class="ag-bar" id="ag-bar" type="button" data-agopen="ag-help" hidden></button>
+  
+  <nav class="place-bar" id="place-bar" aria-label="조사 장소"></nav>
+  <main class="m-content">
+    <div class="step-p" data-step="arrive" data-phase="1" data-title="현장 도착" hidden>
+<!-- 도착 즉시(12.8. 제목 변경, 12.4. 법령 자문 1 반영): 증표 제시 → 보존식 확인 순서 -->
+    <section class="m-sec arrive" id="arrive">
+      <div class="m-sec-h"><h2>도착 즉시</h2><span class="spacer"></span><button class="chip chip-law" type="button" data-sheet="s-laws"><i>법령</i><span>조사 절차</span></button></div>
+      <ol class="arrive-ol">
+        <li><b>식품위생감시원증 제시, 방문 목적 알림</b><span>조사 서류(출입·검사·수거 등 안내)도 함께 제시</span>
+          <div class="m-choice" data-key="arr1"><button>제시함</button><button class="is-neg">못 함</button></div></li>
+        <li><b id="arr2-t">보존식 확인</b><span>폐기·소독 등 현장 훼손이 있었는지 먼저 확인</span>
+          <div class="m-choice" data-key="arr2"><button>보관 중</button><button class="is-alert">미보관·훼손</button></div></li>
+      </ol>
+      <div class="note note-warn arrive-warn"><span class="note-icon">!</span><div>증표·서류를 보여 주지 않는 등 절차에 하자가 있으면 이후 처분이 무효가 되거나 소송에서 질 수 있습니다. 해 뜨기 전·해 진 뒤에는 영업자 동의를 받아 조사합니다.</div></div>
+    </section>
+    </div>
+    <div class="step-p" data-step="rec" data-phase="2" data-title="시설·기록 확인" hidden>
+<!-- 기록 확인 -->
+    <section class="m-sec">
+      <div class="m-sec-h"><h2>시설 현황·기록 확인</h2><span class="spacer"></span><button class="src" data-sheet="s-record">지침 p.52</button></div>
+      <div class="g-note" data-rec="meal"><b>시설 현황 파악</b> 운영방식(직영·위탁·운반), 배식방법, 급식인원, 영양사·종사자 수<br><b>위탁이면</b> 같은 업체가 운영하는 다른 급식소의 유증상자 확인 <span class="chip chip-guide"><i>지침</i><span>p.52 가.1)</span></span></div>
+      <div class="m-item" data-rec="all"><div class="m-item-t">식재료 계약·납품내역</div>
+        <div class="m-choice" data-key="rec1"><button>확인</button><button class="is-neg">없음</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+      <div class="m-item" data-rec="meal"><div class="m-item-t">검수조서(검수일지) <small>조사표 1-2 원료 입고관리와 연결</small></div>
+        <div class="m-choice" data-key="rec2"><button>확인</button><button class="is-neg">없음</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+      <div class="m-item" data-rec="meal"><div class="m-item-t">식재료 관리일지</div>
+        <div class="m-choice" data-key="rec3"><button>확인</button><button class="is-neg">없음</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+      <div class="m-item" data-rec="all"><div class="m-item-t">위생교육 이수 기록</div>
+        <div class="m-choice" data-key="rec4"><button>확인</button><button class="is-neg">없음</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+      <div class="m-item" data-rec="school"><div class="m-item-t">HACCP 모니터링 일지 <small>학교</small></div>
+        <div class="m-choice" data-key="rec5"><button>확인</button><button class="is-neg">없음</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+      <div class="m-item" data-rec="rest"><div class="m-item-t">거래명세서·영수증 <small>검수 기록 의무가 없는 업소</small></div>
+        <div class="m-choice" data-key="rec6"><button>확인</button><button class="is-neg">없음</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+      <div class="m-item" data-rec="all"><div class="m-item-t">공급업체 판매기록 확인 <small>같은 제품의 다른 시설 납품 내역</small></div><div class="chips"><button class="chip chip-guide" data-sheet="s-action"><i>지침</i><span>p.55 라.3)</span></button></div>
+        <div class="m-choice" data-key="rec7"><button>확인</button><button class="is-neg">추후 확인</button><button class="is-neg">해당 없음</button></div><div class="rec-none" hidden></div></div>
+    </section>
+    </div>
+
+
+    <div class="step-p" data-step="menu" data-phase="2" data-title="제공 메뉴" hidden>
+<!-- 메뉴 확인(12.8. ② 기록조사로 옮김: 식단표·섭취식품은 기록에서 확인 → ③ 환경조사 전에 원인물질 후보를 바로잡음) -->
+    <section class="m-sec">
+      <div class="m-sec-h"><h2>제공 메뉴 확인</h2><span class="spacer"></span><button class="src" data-sheet="s-menu">지침 p.53</button></div>
+      <div class="m-item"><div class="m-item-t">확인한 식단 <small>끼니마다 한 줄 · 원인물질 후보와 PC 보고서 '섭취음식물'에 반영</small></div>
+        <textarea class="free menu-ta" id="ci-menu" rows="4" placeholder="6/12 중식: 쌀밥, 된장국, 계란말이&#10;6/11 석식: 김밥, 어묵국"></textarea></div>
+      <div class="m-item"><div class="m-item-t">확인한 기간 <small>최소 3일 전 식단부터, 잠복기가 긴 원인균이 의심되면 7일 전까지</small></div>
+        <div class="m-choice" data-key="menu"><button>3일</button><button>7일</button><button>그 외</button></div></div>
+      <div class="m-item"><div class="m-item-t">식단표 외 간식·배달음식</div>
+        <div class="m-choice" data-key="snack"><button class="is-neg">없음</button><button>있음</button></div></div>
+
+    <div class="g-note g-row" data-rec="school"><span><b>학교</b> 1일 급식 횟수(2·3식), 배식 형태(식당·교실), 기숙사 학교 여부</span><span class="chip chip-guide"><i>지침</i><span>p.57 그림9</span></span></div><div class="g-note g-row" data-rec="res"><span><b>음식점</b> 유증상자들이 공통으로 먹은 식품, 최근 주문량이 평소보다 많았는지</span><span class="chip chip-guide"><i>지침</i><span>p.57 그림9</span></span></div><div class="g-note g-row" data-rec="event"><span><b>행사·축제</b> 조리·운반·제공·섭취까지 시간, 메뉴별 조리·보관·포장·운반 방법, 같은 메뉴를 제공한 장소와 의심 사례</span><span class="chip chip-guide"><i>지침</i><span>p.57 그림9</span></span></div></section>
+    <section class="m-sec" id="ci-sec"><div class="m-item" style="border-top:0">
+        <details class="ci-det" id="ci-det"><summary>사건 정보 확인·수정</summary>
+      <div class="ci-box" id="ci-box">
+        <div class="ci-f"><span>섭취식품</span><div class="food-list" id="ci-foods"></div></div>
+        <label class="ci-f"><span>용수</span><select id="ci-water"><option value="">모름</option><option>상수도</option><option>지하수</option><option>상수도+지하수</option><option>기타</option></select></label>
+        <label class="ci-f"><span>공통 섭취 일시</span><input type="datetime-local" id="ci-ma"></label>
+        <label class="ci-f"><span>최초 증상 일시</span><input type="datetime-local" id="ci-fs"></label>
+        <div class="ci-f"><span>주요 증상</span><div class="ci-sym" id="ci-sym"><button type="button" data-sym="설사">설사</button><button type="button" data-sym="복통">복통</button><button type="button" data-sym="구토">구토</button><button type="button" data-sym="메스꺼움">메스꺼움</button><button type="button" data-sym="발열">발열</button><button type="button" data-sym="두통">두통</button><button type="button" data-sym="기타">기타</button></div></div>
+        </div>
+        </details>
+    </div></section>
+    </div>
+    <div class="step-p" data-step="wfP" data-phase="3" data-title="먼저 확인" hidden>
+<!-- 12.7. 자문 결과: 처분 규정이 있고 바로 확인되는 항목(소비기한·보존식 등)을 환경조사 맨 위로 -->
+      <div id="wf-P"></div>
+    </div>
+    <div class="step-p" data-step="wfA" data-phase="3" data-title="식재료 조사" hidden>
+<section class="m-sec"><div class="m-sec-h"><h2>작업 흐름</h2><span class="spacer"></span><span class="src">지침 p.53 다.3)</span></div><div class="m-item" style="border-top:0"><div class="m-item-t">조리가 끝나 현장을 볼 수 없음 <small>관리자 진술로 조사표 작성 + 작업 흐름도(증상 시점부터 72시간 이상)</small></div><div class="m-choice" data-key="iv4"><button>해당</button><button class="is-neg">아님</button></div></div></section>
+      <div id="wf-A"></div>
+    </div>
+    <div class="step-p" data-step="wfB" data-phase="3" data-title="용수·환경검체 조사" hidden>
+      <div id="wf-B"></div>
+    </div>
+    <div class="step-p" data-step="worker" data-phase="3" data-title="시설·사람 조사" hidden>
+<section class="m-sec"><div class="m-sec-h"><h2>종사자 조사</h2><span class="spacer"></span><span class="src">지침 p.53 나.2)</span></div><div class="m-item"><div class="m-item-t">건강진단 유무, 최근 1주일 건강상태 <small>설사·구토·복통·발열 등 증상(그림9 포함)</small></div><div class="m-choice" data-key="wk1"><button>이상 없음</button><button class="is-alert">문제 있음</button></div></div><div class="m-item"><div class="m-item-t">손 상처·화농·여드름, 감기 등 유행성 질환 <small><b>손에 상처가 있으면 종사자 손 검체 채취</b></small></div><div class="m-choice" data-key="wk2"><button>이상 없음</button><button class="is-alert">문제 있음</button></div></div><div class="m-item"><div class="m-item-t">국내외 여행 경력 <small>최근 1개월 안 감염병 유행지역</small></div><div class="m-choice" data-key="wk3"><button>이상 없음</button><button class="is-alert">문제 있음</button></div></div><div class="m-item"><div class="m-item-t">개인위생 의식, 작업복 등 착용·청결</div><div class="m-choice" data-key="wk4"><button>이상 없음</button><button class="is-alert">문제 있음</button></div></div><div class="m-item"><div class="m-item-t">감염자(설사 등 증상자) 조리 종사 <small>지침 p.85 나.6)</small></div><div class="m-choice" data-key="wk6"><button>이상 없음</button><button class="is-alert">문제 있음</button></div></div><div class="m-item"><div class="m-item-t">최근 신규 투입 종사자 <small>지침 p.57 그림9(음식점)</small></div><div class="m-choice" data-key="wk7"><button class="is-neg">없음</button><button>있음</button></div></div><div class="m-item"><div class="m-item-t">종사자 인체검체 채취·증상 조사 <small><b>보건소 역학조사반 협조</b></small></div><div class="m-choice" data-key="wk5"><button>함</button><button class="is-neg">안 함</button></div></div></section>
+      <div id="wf-C"></div>
+    </div>
+    <div class="step-p" data-step="extra" data-phase="3" data-title="학교·어린이집 추가" hidden>
+<section class="m-sec" id="add-sch" hidden>
+      <div class="m-sec-h"><h2>학교 추가 조사</h2><span class="spacer"></span><button class="src" data-sheet="s-add">지침 p.55 마.</button></div>
+      <p class="m-sec-d" data-demo hidden>예시 화면이라 함께 보입니다. 실제로는 시설상세가 학교일 때만 나옵니다.</p>
+      <div class="m-item"><div class="m-item-t">평소 결석·조퇴자, 보건실 방문자 <small>시험·신경성 복통·설사 등</small></div>
+        <div class="m-choice" data-key="sch1"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">독감·감기 유증상자 발생 여부 <small>열·복통·설사가 식중독과 비슷함</small></div>
+        <div class="m-choice" data-key="sch2"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">가정 내 형제·자매 같은 증상</div>
+        <div class="m-choice" data-key="sch3"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">급식 외 사람 간 접촉 전파 <small>노로바이러스: 집중 발생 학년·반, 1~3일 전 증상자, 방과 후 수업·학원</small></div>
+        <div class="m-choice" data-key="sch4"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">소규모 발생 시 1~3일 전 배달음식·특정음식 섭취</div>
+        <div class="m-choice" data-key="sch5"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">교내 생활용수(샤워·양치·청소)로 지하수 사용</div>
+        <div class="m-choice" data-key="sch6"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">1:1 대면 설문·면담 진행 <small>집합조사·전화 설문은 지양</small></div>
+        <div class="m-choice" data-key="sch7"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+    </section><section class="m-sec" id="add-kid" hidden>
+      <div class="m-sec-h"><h2>어린이집·유치원 추가 조사</h2><span class="spacer"></span><button class="src" data-sheet="s-add">지침 p.55 바.</button></div>
+      <p class="m-sec-d" data-demo hidden>예시 화면이라 함께 보입니다. 실제로는 시설상세가 어린이집·유치원일 때만 나옵니다.</p>
+      <div class="m-item"><div class="m-item-t">환아 가족(형제·자매 등) 같은 증상</div>
+        <div class="m-choice" data-key="kid1"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">반별 환아 발생 현황과 반별 화장실 위치</div>
+        <div class="m-choice" data-key="kid2"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+      <div class="m-item"><div class="m-item-t">집단 내 특정 음식 섭취 여부</div>
+        <div class="m-choice" data-key="kid3"><button>확인함</button><button class="is-neg">해당 없음</button></div></div>
+    </section>
+    </div>
+    <div class="step-p" data-step="survey" data-phase="3" data-title="조사표 확인" hidden>
+<section class="m-sec m-main">
+      <div class="m-sec-h"><h2>현장 확인 조사표</h2><span class="spacer"></span><span class="src">지침 p.53 다.4)</span></div>
+      <div class="m-main-b">
+        <div id="wf-sum"></div>
+        <a class="btn btn-primary btn-lg btn-block m-main-go" href="m-survey.html" id="go-survey">조사표 항목 순서로 보기·고치기 <span class="m-main-cnt" id="survey-cnt">0 / 15 입력함</span></a>
+        <div class="m-main-bar" aria-hidden="true"><i id="survey-bar"></i></div>
+        <div class="sv-grid" id="sv-grid"></div>
+      </div>
+    </section>
+    </div>
+    <div class="step-p" data-step="sample" data-phase="4" data-title="검체 수거" hidden>
+<!-- 검체 수거(12.8.): 원인물질 후보 → 공통 검체(보존식·용수·환경) → 수거할 것(사건 정보·후보·환경조사, 종류별 체크) → 수거증. 이전: 특히 챙길 검체(접음, 빠뜨린 것 확인) -->
+    <section class="m-sec" id="cand-sec">
+      <div class="m-sec-h"><h2>원인물질 후보</h2></div>
+      <div class="m-item" style="border-top:0"><div id="ag-cand"></div>
+</div>
+    </section>
+    <section class="m-sec" id="ag-common-sec"><div class="m-item" style="border-top:0"><div id="ag-common"></div></div></section>
+    <section class="m-sec" id="smp-sec">
+      <div class="m-item" style="border-top:0"><div class="smp-box"><div class="smp-h"><h3>수거할 것</h3><span class="smp-sub">사건 정보·원인물질 후보·환경조사에 맞춘 목록</span><span class="spacer"></span><span class="chip chip-guide"><i>지침</i><span>p.58~62</span></span></div><div id="smp-guide"></div><div id="smp-list"></div></div></div>
+      <div class="m-item"><div class="m-item-t">수거증 발급</div>
+        <div class="m-choice" data-key="receipt"><button>발급함</button><button class="is-neg">안 함</button></div>
+        <p class="ag-strong">채취한 검체는 지체 없이 보건환경연구원 등에 의뢰</p></div>
+    </section>
+    </div>
+    <div class="step-p" data-step="act" data-phase="5" data-title="현장 조치" hidden>
+<!-- 현장 조치 -->
+    <section class="m-sec">
+      <div class="m-sec-h"><h2>현장 조치</h2><span class="spacer"></span><button class="src" data-sheet="s-action">지침 p.55</button></div>
+      <p class="act-sub">공통 조치 <span class="muted">지침 p.55 라.</span></p>
+      <div class="m-item"><div class="m-item-t">급식·영업 중단 권고 <span data-nat="stop"></span></div><div class="chips"><button class="chip chip-guide" data-sheet="s-action"><i>지침</i><span>p.55 라.1)</span></button></div>
+        <div class="m-choice" data-key="act1"><button class="is-alert">함</button><button class="is-neg">안 함</button></div></div>
+      <div class="m-item"><div class="m-item-t">의심식품 잠정판매금지 <span data-nat="provisional"></span></div><div class="chips"><button class="chip chip-guide" data-sheet="s-action"><i>지침</i><span>p.55 라.4)</span></button></div>
+        <div class="m-choice" data-key="act4"><button class="is-alert">함</button><button class="is-neg">안 함</button></div></div>
+      <p class="act-note" id="act-note"></p><!-- 12.23. 현장 조치 처분 방식(행정절차법), kb laws ACT_NOTE -->
+      <div id="ax-acts"></div>
+      <button class="m-link is-script" data-sheet="s-refuse"><span class="script-tag">응대 문구</span> 조사를 거부·방해할 때</button>
+      <button class="m-link is-script" data-sheet="s-script"><span class="script-tag">응대 문구</span> 상황별 영업자 응대</button>
+      <button class="m-link" type="button" data-doc="docs/guide-p87-88-norovirus.pdf">노로바이러스 의심 시: 감염자 관리·소독·구토물 처리 <span class="small muted">지침 p.87~88</span></button>
+    </section>
+    <!-- 12.8. ⑥ 기록 보내기 단계 삭제(서버 구축 후에는 입력이 바로 모임). '다른 곳에서 할 일'은 현장 조치 아래로 -->
+    <div class="next" style="margin-bottom:12px">
+      <div class="next-h"><b>다른 곳에서 할 일</b></div>
+      <ol class="next-list">
+        <li><div><span class="next-top"><span class="next-who">식약처 시스템</span><button class="chip chip-guide" data-sheet="s-alert"><i>지침</i><span>p.65·68</span></button></span><b>동일 식재료 동시다발 확인·조기경보 전파</b><small>식중독보고관리시스템</small></div></li>
+        <li><div><span class="next-top"><span class="next-who">언론 제공</span><span class="chip chip-guide"><i>지침</i><span>p.65 가.6)</span></span></span><b>반드시 사전협의</b><small>원인·역학조사 내용</small></div></li>
+      </ol></div>
+    </div>
+    <div class="m-org"><img src="img/logo-gg.png" alt="경기도"><span>식중독 대응 통합 지원시스템</span><span>경기도 식품안전과 · 경기도식품안전정책지원단</span></div>
+    <p class="m-disc" id="m-disc"></p>
+  </main>
+
+  <div class="m-bottom">
+    <button class="btn btn-lg" id="btn-prev">이전</button>
+    <button class="btn btn-primary btn-lg" id="btn-next">다음</button>
+  </div>
+</div>
+
+<!-- 원문·문구 시트 -->
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="sheet" id="s-record" role="dialog" aria-label="원문"><div class="grab"></div>
+  <h3>식중독 표준업무 지침 p.52</h3>
+  <p class="small muted">4. 식중독 현장조사 › 가. 현장 시설 조사 및 기록 확인</p>
+  <blockquote>② 식재료 종류별 계약 및 납품내역, 검수조서, 식재료 관리 일지, 교육일지 등 확인<br>* 학교의 경우 HACCP 모니터링 일지 점검</blockquote>
+  <button class="btn btn-block" data-pdf="52">PDF 해당 쪽 열기</button>
+</div>
+<div class="sheet" id="s-menu" role="dialog" aria-label="원문"><div class="grab"></div>
+  <h3>식중독 표준업무 지침 p.53</h3>
+  <p class="small muted">다. 식재료, 보존식 및 섭취식품 등에 대한 조사</p>
+  <blockquote>1) 제공 메뉴 확인<br>① 최소 3일전 식단부터 조사하고, 필요 시(긴 잠복기의 식중독 원인균 의심) 7일 전까지 조사<br>② 식단표 외 추가 간식 등 제공여부 조사</blockquote>
+  <blockquote>3) 조리 작업이 완료되어 현장을 관찰할 수 없을 때, 관리자(종사자) 의견을 청취해 상기 항목을 기초로 현장 시뮬레이션 실시<br>① 증상이 나타난 시점으로부터 72시간 이상까지(필요시 1주일까지) 조사 대상자가 섭취한 전체 식품의 조리 과정을 확인하고 작업 흐름도 작성</blockquote>
+  <button class="btn btn-block" data-pdf="53">PDF 해당 쪽 열기</button>
+</div>
+<div class="sheet" id="s-laws" role="dialog" aria-label="관계 법령"><div class="grab"></div>
+  <div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0">관계 법령</h3></div>
+  <div id="law-list"></div>
+  <div class="law-notice" style="margin-top:12px"><div>조문 제목은 식품위생법(2026. 10. 8.)·시행규칙(2026. 9. 1.) 사본과 대조했습니다. 법령이 개정되었을 수 있으니 <b>현행 조문은 국가법령정보센터에서 확인</b>하세요.</div></div>
+</div>
+<div class="sheet" id="s-add" role="dialog" aria-label="원문"><div class="grab"></div>
+  <h3>식중독 표준업무 지침 p.55</h3>
+  <blockquote>마. 학교급식소 식중독 현장조사 시 다음과 같은 사항을 추가 조사하여야 한다.<br>1) 평상시 결석·조퇴자, 보건실 방문자(시험, 신경성 등으로 복통·설사) 확인<br>2) 독감·감기 유증상자(식중독 증세와 유사: 열·복통·설사) 발생 여부<br>3) 가정에서 같은 증상을 나타내는 형제·자매 등 발생 여부<br>4) 급식 섭취 이외의 사람 간 접촉에 의한 전파여부(노로바이러스 등)<br>5) 소규모 발생 시 1~3일 전 배달음식·특정음식 등 섭취 여부<br>6) 교내 생활용수(샤워·양치·청소 등)로 지하수 사용 여부<br>7) 1:1 대면 설문·면담조사 진행(집합조사, 전화 설문조사 지양)</blockquote>
+  <blockquote>바. 어린이집·유치원 식중독 현장 조사 시 다음과 같은 사항을 추가 조사하여야 한다.<br>1) 환아 중 동일 증상을 나타내는 가족(형제·자매 등)에 대한 조사<br>2) 반별 환아의 발생 현황 및 반별 사용 화장실 위치<br>3) 집단 내 특정 음식 섭취 여부</blockquote>
+  <button class="btn btn-block" data-pdf="55">PDF 해당 쪽 열기</button>
+</div>
+<div class="sheet" id="s-action" role="dialog" aria-label="원문"><div class="grab"></div>
+  <h3>식중독 표준업무 지침 p.55</h3>
+  <p class="small muted">라. 조치사항</p>
+  <blockquote>1) 급식/영업중단 권고 — 유증상자 확산방지를 위해 재발요인이 없다고 판단될 때까지 급식/영업 중단 권고<br>
+  2) 현장 보관 식재료 수거검사 — 보존식 외에 … 추정 원인 식재료(계란, 육류, 김치 등) 1건 이상 수거하여 검사<br>
+  3) 식자재 공급업체 판매기록 확인 — 타 시설에 동일제품 납품한 내역 파악<br>
+  4) 의심식품 잠정판매금지</blockquote>
+  <button class="btn btn-block" data-pdf="55">PDF 해당 쪽 열기</button>
+</div>
+<div class="sheet" id="s-refuse" role="dialog" aria-label="거부 시 응대 문구"><div class="grab"></div>
+  <div class="script-h" data-fb="SCRIPT.REFUSE"><span class="script-tag">응대 문구</span><h3 style="margin:0">조사를 거부·방해할 때</h3></div>
+  <div class="script">
+    <p>식중독이 발생하면 보관하거나 사용 중인 식품은 역학조사가 끝날 때까지 버리거나 소독하지 말고 그대로 보존해야 합니다.</p>
+    <p>출입·검사·수거나 식중독 원인조사를 거부하거나 방해하면 3년 이하의 징역 또는 3천만원 이하의 벌금을 받을 수 있고, 영업자는 영업정지(1차 1개월) 처분을 받을 수 있습니다. 조사에 협조해 주십시오.</p>
+  </div>
+  <div class="basis"><b>근거</b><button class="chip chip-law" data-sheet="s-law88"><i>법령</i><span>식품위생법 제88조</span></button><button class="chip chip-law" data-sheet="s-law97"><i>법령</i><span>식품위생법 제97조</span></button><button class="chip chip-law" type="button" data-sheet="s-laws"><i>법령</i><span>[별표 23]</span></button><button class="chip chip-guide" data-sheet="s-record"><i>지침</i><span>p.52 ※</span></button></div>
+  <p class="small muted" style="margin-top:10px">먼저 감시원증과 조사 서류를 보여 주었는지 확인하고, 거부·방해 내용은 시간 순서대로 기록해 둡니다.</p>
+</div>
+<div class="sheet" id="s-script" role="dialog" aria-label="응대 문구"><div class="grab"></div>
+  <div class="script-h" data-fb="SCRIPT.SITE"><span class="script-tag">응대 문구</span><h3 style="margin:0">상황별 영업자 응대</h3></div>
+  <details open><summary class="m-link is-script" style="list-style:none">현장 보존을 요청할 때</summary>
+    <div class="script" style="margin:6px 0 12px">조사반이 확인할 때까지 남은 음식과 식재료, 보존식은 버리거나 소독하지 마시고 그대로 두십시오.</div>
+    <div class="basis" style="margin:-4px 0 12px"><b>근거</b><button class="src" data-sheet="s-record">지침 p.51·52</button></div>
+  </details>
+  <details><summary class="m-link is-script" style="list-style:none">서류 제출을 요청할 때</summary>
+    <div class="script" style="margin:6px 0 12px">식품위생감시원증(권한을 표시하는 증표)과 조사 서류를 먼저 보여 드리겠습니다. 식중독 원인 조사를 위해 식재료 납품내역(거래명세서), 검수일지, 식단표 등 관련 서류를 보여 주시거나 사본을 제출해 주십시오. </div>
+    <div class="basis" style="margin:-4px 0 12px"><b>근거</b><button class="chip chip-law" type="button" data-sheet="s-laws"><i>법령</i><span>관계 법령</span></button><button class="src" data-sheet="s-record">지침 p.52</button></div>
+  </details>
+  <details><summary class="m-link is-script" style="list-style:none">검체 채취를 설명할 때</summary>
+    <div class="script" style="margin:6px 0 12px">식중독 원인을 찾기 위해 보존식과 남은 음식, 조리기구 등에서 검사에 필요한 최소량을 무상으로 수거합니다. 수거한 검체는 수거증을 드리고 보건환경연구원에 검사를 의뢰합니다.</div>
+  </details>
+  <details><summary class="m-link is-script" style="list-style:none">급식 중단을 권고할 때</summary>
+    <div class="script" style="margin:6px 0 12px">환자가 더 생기지 않도록, 원인이 확인되고 재발 요인이 없다고 판단될 때까지 급식(영업)을 중단해 주실 것을 권고드립니다. 급식이 필요하면 도시락 등 대체급식을 준비해 주십시오.</div>
+    <div class="basis" style="margin:-4px 0 12px"><b>근거</b><button class="src" data-sheet="s-action">지침 p.55 라.1)</button><button class="qhelp" type="button" aria-label="설명 보기" data-help="지침은 권고로 적고 있습니다(p.55 라.1). 따르지 않으면 처분·고발 대상이 될 수 있고, 영업자가 스스로 중단하면 행정처분 경감 사유입니다(식품위생법 시행규칙 [별표 23] Ⅰ. 일반기준 15. 사.). 처분 여부는 원인조사 뒤 판단합니다.">?</button></div>
+  </details>
+</div>
+<div class="sheet" id="s-law88" role="dialog" aria-label="법령 조문"><div class="grab"></div>
+  <div class="law-head"><span class="law-tag">법령</span><span class="law-title">식품위생법 제88조 제2항 제10호</span></div>
+  <div class="law-meta">법률 제21525호 · 2026. 10. 8. 시행본 기준 · 집단급식소 설치·운영자 준수사항</div>
+  <div class="law-text"><small>제88조(집단급식소) ② 집단급식소를 설치·운영하는 자는 … 다음 각 호의 사항을 지켜야 한다.</small>
+    10. <span class="hl">식중독 발생 시 보관 또는 사용 중인 식품은 역학조사가 완료될 때까지 폐기하거나 소독 등으로 현장을 훼손하여서는 아니 되고 원상태로 보존하여야 하며</span>, 식중독 원인규명을 위한 행위를 방해하지 말 것</div>
+<div class="law-notice"><div>위 발췌는 <b>2026. 10. 8. 시행본 기준</b> 사본입니다. 법령이 개정되었을 수 있으니 <b>현행 조문은 국가법령정보센터에서 확인</b>하세요.</div></div>
+  <div class="apply"><b>적용</b><span class="ok-pill">집단급식소</span><span class="no-pill" id="law88-res">일반음식점 등</span></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-law" style="flex:1" data-ext="https://www.law.go.kr/법령/식품위생법/제88조">현행 조문 확인</button><button class="btn" style="flex:1" data-pdf="52">관련 지침 p.52</button></div>
+</div>
+<div class="sheet" id="s-law97" role="dialog" aria-label="법령 조문"><div class="grab"></div>
+  <div class="law-head"><span class="law-tag">법령</span><span class="law-title">식품위생법 제97조 제2호·제10호</span></div>
+  <div class="law-meta">법률 제21525호 · 2026. 10. 8. 시행본 기준 · 벌칙</div>
+  <div class="law-text"><small>제97조(벌칙) 다음 각 호의 어느 하나에 해당하는 자는 3년 이하의 징역 또는 3천만원 이하의 벌금에 처한다.</small>
+    2. <span class="hl">제22조제1항</span>(제22조의3에 따라 비대면으로 실시하는 경우와 제88조에서 준용하는 경우를 포함한다) 또는 <span class="hl">제72조제1항ㆍ제2항</span>(제88조에서 준용하는 경우를 포함한다)<span class="hl">에 따른 검사ㆍ출입ㆍ수거ㆍ압류ㆍ폐기를 거부ㆍ방해 또는 기피한 자</span><br>…<br>
+    10. <span class="hl">제86조제2항ㆍ제3항에 따른 식중독 원인조사를 거부ㆍ방해 또는 기피한 자</span></div>
+<div class="law-notice"><div>위 발췌는 <b>2026. 10. 8. 시행본 기준</b> 사본입니다. 법령이 개정되었을 수 있으니 <b>현행 조문은 국가법령정보센터에서 확인</b>하세요.</div></div>
+  <div class="apply"><b>적용</b><span class="ok-pill">모든 업태</span></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-law" style="flex:1" data-ext="https://www.law.go.kr/법령/식품위생법/제97조">현행 조문 확인</button></div>
+</div>
+<div class="sheet" id="s-alert" role="dialog" aria-label="원문"><div class="grab"></div>
+  <h3>조기경보는 식약처 시스템에서</h3>
+  <p>이 도우미는 조기경보를 보내지 않습니다. 동일 식재료 동시다발 여부 확인과 전파는 식약처 식중독보고관리시스템에서 진행합니다.</p>
+  <button class="btn btn-block" data-pdf="65" style="margin-top:12px">지침 p.65 열기</button>
+</div>
+<div class="sheet sheet-biz" id="s-biz" role="dialog" aria-label="영업자 안내"><div class="grab"></div><div id="biz-body"></div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1" type="button" id="biz-copy">문구 복사</button><button class="btn" style="flex:1" type="button" data-doc="docs/guide-p87-88-norovirus.pdf">노로바이러스 관리(p.87~88)</button></div></div>
+</div>
+<div class="sheet" id="s-lref" role="dialog" aria-label="법령 후보 조문"><div class="grab"></div><div id="lref-body"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/kb.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/usage.js"></script>
+<script src="js/case.js"></script>
+<script src="js/record.js"></script>
+<script src="js/appx.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/agent-ui.js"></script>
+<script src="js/workflow.js"></script>
+<script src="js/law-refs.js"></script>
+<script src="js/causes.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/help.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/laws.js"></script>
+<script>
+// PC에서 넘겨준 사건 조건(주소 # 뒤)을 읽는다 — 업소명·경위는 들어 있지 않다
+(function () {
+  const q = new URLSearchParams(location.hash.slice(1)); if (!q.get('c')) return;
+  const biz = CaseModel.BIZ_TYPES.find(b => b.code === q.get('b'));
+  document.getElementById('m-sub').textContent = `${biz ? biz.label : '시설 미정'}${q.get('w') ? ' · ' + q.get('w') : ''}`;
+})();
+// 시설별 추가 조사: 사건 조건이 있으면 그 시설만, 없으면(예시 화면) 둘 다 보여 준다
+(function () {
+  const q = new URLSearchParams(location.hash.slice(1)), b = q.get('b');
+  const demo = !q.get('c');
+  const pl1 = (+q.get('pl') || 1) === 1;   // 시설별 추가 조사는 발생 시설(장소 ①)에서만
+  document.getElementById('add-sch').hidden = !pl1 || !(demo || b === 'SCH');
+  document.getElementById('add-kid').hidden = !pl1 || !(demo || /^KID/.test(b || ''));
+  document.querySelectorAll('[data-demo]').forEach(p => p.hidden = !demo);
+})();
+// 원인물질 후보·검체 채취(js/agents.js): PC가 넘긴 사건 조건(s 증상, h 잠복기 시간, t 발생 월, f 섭취식품, w 용수, b 시설)
+// 원인물질 후보·챙길 검체: js/agent-ui.js(① 공통 검체, ② 요약 줄 → 도움말 창)
+const caseInfo = AgentUI.caseInfo;
+function renderAgent() { return AgentUI.render().top; }
+// 현장 기록 저장: 사건·장소별로 이 휴대폰에만(record.js)
+const HQ = new URLSearchParams(location.hash.slice(1)), CASE = HQ.get('c') || '', PLACE = +HQ.get('pl') || 1;
+const tut = () => {};   // 12.8. 연습 모드 삭제(호출 자리는 남겨 둠)
+// 조사 장소: PC가 넘겨준 장소 종류 목록(p). 장소마다 기록을 따로 저장한다
+const KINDS = (HQ.get('p') || '발생 시설').split(',').filter(Boolean), KIND = KINDS[PLACE - 1] || '발생 시설';
+const NO = n => '①②③④⑤⑥⑦⑧⑨'[n - 1] || String(n);
+(function () {
+  const el = document.getElementById('place-bar');
+  if (KINDS.length < 2) { el.hidden = true; return; }
+  // 장소별 QR(12.7. 작업 H)로 열었으므로 지금 장소를 크게, 다른 장소로 바꾸기는 접어 둠
+  el.innerHTML = `<span class="place-now">장소 ${NO(PLACE)} ${KIND}</span><details class="place-sw"><summary>다른 장소로 바꾸기</summary><div class="place-sw-l">`
+    + KINDS.map((k, i) => { const q = new URLSearchParams(location.hash.slice(1)); q.set('pl', i + 1); q.delete('go');
+    return `<a href="m.html#${q}" aria-current="${i + 1 === PLACE}">장소 ${NO(i + 1)} ${k}</a>`; }).join('') + '</div></details>';
+  el.addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() => location.reload(), 0); });
+})();
+document.getElementById('m-sub').textContent = document.getElementById('m-sub').textContent.replace(/장소 ① 발생 시설/, `장소 ${NO(PLACE)} ${KIND}`);
+if (CASE) { const bz = CaseModel.BIZ_TYPES.find(x => x.code === HQ.get('b'));
+  document.getElementById('m-sub').textContent = `${bz ? bz.label : '시설 미정'} · 장소 ${NO(PLACE)} ${KIND}`; }
+const rec = () => FpRecord.load(CASE, PLACE) || {};
+let _ur = null; const USE = Usage(() => CASE ? (_ur = rec()) : null, () => FpRecord.save(CASE, PLACE, _ur));   // 이용 지표(작업 C), 수정 시각은 안 바꿈
+// ② 기록조사 제공 메뉴 단계 '사건 정보 확인·수정': 고친 칸만 기록(info)에 저장 → 원인물질 후보 다시 계산
+const ciOut = () => {};   // 후보는 검체 수거 단계 위 칸(#ag-cand)에 바로 나옴
+function ciFill() { const I = caseInfo(), dl = t => (t || '').replace(' ', 'T').slice(0, 16);
+  document.getElementById('ci-menu').value = (I.menu || []).join('\n');
+  ciFoods(I.foods); document.getElementById('ci-water').value = I.water || '';
+  document.getElementById('ci-ma').value = dl(I.ma); document.getElementById('ci-fs').value = dl(I.fs);
+  document.querySelectorAll('#ci-sym [data-sym]').forEach(b => b.setAttribute('aria-pressed', I.sym.includes(b.dataset.sym))); }
+function ciSave(k, v) { if (!CASE) { toast('예시 화면은 저장하지 않습니다'); return; } setTimeout(() => window.Workflow && Workflow.render(), 0); const r = rec(); r.info = r.info || {}; r.info[k] = v; r.updatedAt = new Date().toISOString(); FpRecord.save(CASE, PLACE, r); unsent(); ciOut(renderAgent()); }
+document.getElementById('ci-menu').addEventListener('change', e => ciSave('menu', e.target.value.split('\n').map(x => x.trim()).filter(Boolean)));
+// 섭취식품: 한 칸에 하나(12.7.). 마지막에 늘 빈 칸, 쉼표로 붙여 넣으면 칸으로 나눔
+const ciFoodRow = t => `<span class="food-row"><input class="food-in" value="${String(t).replace(/"/g, '&quot;')}" placeholder="${t ? '' : '식품 이름'}" aria-label="섭취식품" autocomplete="off"><button type="button" class="food-x" data-food-x${t ? '' : ' hidden'}>삭제</button></span>`;
+function ciFoods(v) { document.getElementById('ci-foods').innerHTML = [...v, ''].map(ciFoodRow).join(''); }
+const ciFoodsVal = () => [...document.querySelectorAll('#ci-foods .food-in')].flatMap(i => i.value.split(/[,，、]/)).map(x => x.trim()).filter(Boolean);
+document.getElementById('ci-foods').addEventListener('input', e => { const i = e.target.closest('.food-in'); if (!i) return; const L = [...document.querySelectorAll('#ci-foods .food-in')];
+  i.closest('.food-row').querySelector('.food-x').hidden = !i.value.trim();
+  if (i === L[L.length - 1] && i.value.trim()) document.getElementById('ci-foods').insertAdjacentHTML('beforeend', ciFoodRow('')); });
+document.getElementById('ci-foods').addEventListener('change', () => { const v = ciFoodsVal(); ciSave('foods', v); if ([...document.querySelectorAll('#ci-foods .food-in')].some(i => /[,，、]/.test(i.value))) ciFoods(v); });
+document.getElementById('ci-foods').addEventListener('click', e => { const x = e.target.closest('[data-food-x]'); if (!x) return; x.closest('.food-row').remove(); ciSave('foods', ciFoodsVal()); });
+document.getElementById('ci-foods').addEventListener('keydown', e => { const i = e.target.closest('.food-in'); if (!i || e.key !== 'Enter') return; e.preventDefault();
+  const L = [...document.querySelectorAll('#ci-foods .food-in')], n = L[L.indexOf(i) + 1]; if (n) n.focus(); });
+document.getElementById('ci-water').addEventListener('change', e => ciSave('water', e.target.value));
+document.getElementById('ci-ma').addEventListener('change', e => ciSave('ma', e.target.value.replace('T', ' ')));
+document.getElementById('ci-fs').addEventListener('change', e => ciSave('fs', e.target.value.replace('T', ' ')));
+document.getElementById('ci-sym').addEventListener('click', e => { const b = e.target.closest('[data-sym]'); if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  ciSave('sym', [...document.querySelectorAll('#ci-sym [aria-pressed="true"]')].map(x => x.dataset.sym)); });
+ciFill(); AgentUI.mount();
+// ③ 환경조사 업무 순서 3묶음(12.7.): 답으로 조사표 자동 작성
+Workflow.mount({ rec, toast, tut,
+  save: r => { if (!CASE) { toast('예시 화면은 저장하지 않습니다'); return; } FpRecord.save(CASE, PLACE, r); unsent(); },
+  fac: () => { const bz = CaseModel.BIZ_TYPES.find(x => x.code === HQ.get('b')); return { meal: !bz || CaseModel.isMeal(bz), witak: HQ.get('m') === '위탁' }; },
+  foods: () => { try { const o = AgentUI.build().o; return ((o.foods || []).length ? o.foods : (o.menuFoods || [])).slice(0, 4); } catch (e) { return []; } } });
+document.querySelector('#ci-det summary').addEventListener('click', () => { document.getElementById('ci-det').dataset.touched = '1'; });
+// 보존식(집단급식소)과 보관 식품(그 외) 문구
+if (!(typeof CaseModel !== 'undefined' && CaseModel.isMeal(CaseModel.BIZ_TYPES.find(b => b.code === HQ.get('b'))))) { document.getElementById('arr2-t').textContent = '보관 식품·남은 음식 확인'; const bs = document.querySelectorAll('[data-key="arr2"] button'); bs[0].textContent = '있음'; bs[1].textContent = '소진·폐기'; }
+document.getElementById('go-survey').href = 'm-survey.html' + location.hash;
+(function () {
+  const sv = rec().survey || {}, n = Object.values(sv).filter(v => v && v.ox && v.score).length;
+  document.getElementById('survey-cnt').textContent = `${n} / 15 입력함`; document.getElementById('survey-bar').style.width = (n / 15 * 100) + '%';
+})();
+// 기록 확인: 시설 종류에 맞는 서류만 묻고, '없음'이면 근거와 할 일을 회색 한 줄 + ?로
+(function () {
+  const bz = CaseModel.BIZ_TYPES.find(x => x.code === HQ.get('b')), grp = bz ? bz.group : '';
+  const school = bz && (bz.code === 'SCH'), meal = bz && CaseModel.isMeal(bz), witak = HQ.get('m') === '위탁';
+  const show = sc => !bz || sc === 'all' || (sc === 'meal' && meal) || (sc === 'school' && school) || (sc === 'rest' && !meal) || (sc === 'res' && bz.code === 'RES') || (sc === 'event' && bz.code === 'EVT');
+  document.querySelectorAll('[data-rec]').forEach(el => { el.hidden = !show(el.dataset.rec); });
+  const q = t => `<button class="qhelp" type="button" aria-label="설명 보기" data-help="${t}">?</button>`;
+  const NOTE = {
+    rec2: () => meal || school ? ['검수일지·거래명세표 확인', '없음을 고르면 조사표 1-2에 ‘검수 기록 없음’으로 자동으로 들어갑니다. 거래명세서 제출을 요구하며(식품위생법 제22조), 공급업체 판매기록을 확인합니다(지침 p.55 라.3). '
+      + (meal && !witak ? '직영 집단급식소가 검수 등 점검 기록을 작성·보관하지 않으면 시행규칙 [별표 24] 제3호 위반으로 과태료 50·100·150만원(1·2·3차, [별표 27] 2. 다.) 대상입니다. ' : '')
+      + '조치는 원인조사 뒤 판단합니다.'] : null,
+    rec3: () => meal ? ['위생관리 점검표·관리 기록 확인', '없으면 조사표에 적고, 조치는 원인조사 뒤 판단합니다.'] : null,
+    rec1: () => ['거래명세서·영수증 제출 요구, 공급업체 판매기록 확인', '식품위생법 제22조(서류 제출 요구), 지침 p.55 라.3).'],
+    rec4: () => ['위생교육 이수 여부 확인', '이수증 등으로 확인합니다. 조치는 원인조사 뒤 판단합니다.'],
+    rec5: () => ['학교 HACCP 모니터링 일지 점검', '지침 p.52는 학교인 경우 HACCP 모니터링 일지를 점검하도록 합니다.'],
+    rec6: () => ['공급업체 쪽에서 확인', '공급업체 판매기록을 확인합니다(지침 p.55 라.3).'],
+  };
+  const upd = g => { const it = g.closest('.m-item'), box = it.querySelector('.rec-none'), on = g.querySelector('[aria-pressed="true"]'); if (!box) return;
+    const n = NOTE[g.dataset.key] && NOTE[g.dataset.key]();
+    box.hidden = !(on && on.textContent.trim() === '없음' && n);
+    if (!box.hidden) box.innerHTML = `<span>없을 때: ${n[0]}</span>${q(n[1])}`; };
+  document.querySelectorAll('[data-key^="rec"]').forEach(g => { g.addEventListener('click', () => setTimeout(() => upd(g), 0)); setTimeout(() => upd(g), 0); });
+})();
+// 관계 법령: 지침이 인용·수록한 법령만(js/laws.js). 현장 확인 기준([별표 1]·[별표 14] 등)은 조사표 화면의 관계 법령에서 봄
+document.getElementById('law-list').innerHTML = `<p class="law-grp">조사 절차 <span class="small muted">현장 도착 때</span></p><div class="note note-warn" style="margin:6px 0"><span class="note-icon">!</span><div>${LAWS.PROC_WARN}</div></div>` + LAWS.PROC.map(LAWS.item).join('')
+  + `<p class="law-grp">현장 조사 때</p>` + LAWS.FIELD.map(LAWS.item).join('')
+  + `<p class="law-grp">거부·방해할 때</p>` + LAWS.REFUSE.map(LAWS.item).join('')
+  + `<p class="law-grp">조사 근거</p>` + LAWS.BASIS.map(LAWS.item).join('')
+  + `<p class="small" style="margin:12px 0 0;color:var(--ink-3)">시설별 현장 확인 기준(위생적 취급 기준, 업종별 시설기준 등)과 집단급식소 위반 시 과태료는 현장 확인 조사표 화면의 ‘관계 법령’에서 봅니다.</p>` + LAWS.notice();
+document.getElementById('m-disc').textContent = LAWS.NOTICE;
+{ const v = document.createElement('p'); v.className = 'ver-line'; v.id = 'ver-line'; v.textContent = CaseModel.verText(); document.getElementById('m-disc').after(v); }
+// 현장 조치 성격 표시(명령·권고·주의): data-nat 자리에 붙임
+document.querySelectorAll('[data-nat]').forEach(el => { el.outerHTML = LAWS.natTag(el.dataset.nat); });
+{ const an = document.getElementById('act-note'); if (an) an.textContent = KB.laws.ACT_NOTE || ''; }
+// 기준이탈 유형별 조치(제3장 Ⅲ): 조사표에서 O로 고른 원인인자의 유형만, 공통 조치와 겹치는 것은 빼고
+(function () {
+  const sv = rec().survey || {}, by = {};
+  Object.entries(sv).forEach(([no, v]) => { if (v && v.ox === 'O') (by[APPX.typeOf(no)] = by[APPX.typeOf(no)] || []).push(no); });
+  const ORDER = ['water', 'ingr', 'fac'], ks = ORDER.filter(k => by[k]);
+  const el = document.getElementById('ax-acts');
+  el.innerHTML = `<p class="act-sub" id="ax-top">기준이탈 유형별 조치 <span class="muted">조사표 O 항목 · 제3장 Ⅲ</span></p>` + (ks.length ? ks.map(k => {
+    const a = APPX.T[k], off = a.field.officer.filter(x => !x.dup);
+    const cs = Causes.collect(Object.entries(sv).filter(([no, v]) => v && Array.isArray(v.obs)).map(([no, v]) => [no, v.obs])).filter(c => c.type === k);
+    return `<div class="ax-card" id="ax-card-${k}">
+      <div class="ax-card-h" data-fb="ACT.${k.toUpperCase()}"><strong>${a.name}</strong><span>기준이탈 ${by[k].join(', ')} · 제3장 Ⅲ ${a.page}</span></div>`
+      + (cs.length ? `<p class="cause-cand"><b>추정 원인 후보</b> ${cs.map(c => `${c.text.replace(/^.+? - /, '')}(${c.nos.join(', ')})`).join(', ')}</p>` : '')
+      + `<p class="ax-step"><span class="ax-step-n">1</span>담당 공무원 현장 조치</p><div class="ax-acts-list">`
+      + off.map((x, i) => `<div class="m-item ax-act"><div class="m-item-t">${x.t}${x.src ? ` <small>지침 ${x.src} 요약표</small>` : ''}${x.hold ? ' <span class="tag tag-hold">확인 중</span>' : ''}${x.nat ? ' ' + LAWS.natTag(x.nat) : ''}</div>${x.law ? `<div class="chips">${LawRef.chip(x.law)}</div>` : ''}
+          <div class="m-choice" data-key="ax-${k}-${i}"><button class="is-alert">함</button><button class="is-neg">안 함</button></div></div>`).join('')
+      + `</div><p class="ax-step"><span class="ax-step-n">2</span>영업자에게 안내</p>
+        <div class="m-item ax-biz-item"><div class="m-item-t sr-only">영업자 안내(${a.name})</div>
+          <ul class="ax-biz">${a.field.biz.map(t => `<li>${t}</li>`).join('')}</ul>
+          <button class="btn btn-s" type="button" data-biz="${k}" style="margin:8px 0">영업자에게 보여 주기</button>
+          <div class="m-choice" data-key="axb-${k}"><button class="is-alert">안내함</button><button class="is-neg">안 함</button></div></div>
+    </div>`;
+  }).join('') : '<div class="m-item"><p class="small muted" style="margin:0">기준이탈(O) 항목이 없습니다. 조사표에서 O를 고르면 조치가 나옵니다.</p></div>');
+})();
+// 선택 버튼: 같은 묶음에서 하나만 선택, 다시 누르면 해제. 고른 값은 바로 저장
+document.querySelectorAll('.m-choice').forEach((g, gi) => {
+  const sec = g.closest('section'), h = sec && sec.querySelector('h2');
+  const t = g.closest('.m-item') && g.closest('.m-item').querySelector('.m-item-t');
+  const key = g.dataset.key || `${sec && sec.id ? sec.id : 'sec'}-${gi}`;
+  const label = `${h ? h.textContent.trim() : ''} · ${t ? (t.childNodes[0].textContent || '').trim() : ''}`;
+  const prev = (rec().checks || {})[key];
+  g.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', String(!!prev && prev.v === b.textContent.trim()));
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      if (!on) b.setAttribute('aria-pressed', 'true');
+      const r = rec(); r.checks = r.checks || {};
+      if (on) delete r.checks[key]; else r.checks[key] = { label, v: b.textContent.trim() };
+      r.updatedAt = new Date().toISOString();
+      const linked = key === 'rec2' && window.Workflow; if (linked) Workflow.derive(r);   // 검수조서 → 조사표 1-2(12.7.)
+      toast(!FpRecord.save(CASE, PLACE, r) ? '저장하지 못했습니다' : linked && !on ? (b.textContent.trim() === '없음' ? '조사표 1-2 기준이탈(O) · 검수 기록 없음' : '조사표 1-2에 반영') : '이 휴대폰에 저장됨'); unsent(); if (linked) Workflow.render(); if (!on) tut({ ev: 'check' });
+    });
+  });
+});
+// 시트 열기·닫기
+const bg = document.getElementById('sheet-bg');
+function closeSheets() { document.querySelectorAll('.sheet.open').forEach(s => s.classList.remove('open')); bg.classList.remove('open'); }
+document.querySelectorAll('[data-sheet]').forEach(b => b.addEventListener('click', () => {
+  closeSheets(); document.getElementById(b.dataset.sheet).classList.add('open'); bg.classList.add('open');
+}));
+bg.addEventListener('click', closeSheets);
+document.querySelectorAll('[data-ext]').forEach(b => b.addEventListener('click', () => window.open(b.dataset.ext, '_blank', 'noopener')));
+// 영업자에게 보여 주기: 지침 제3장 Ⅲ 영업자 현장 조치를 큰 글씨로(휴대폰을 건네 보여 주거나 문구 복사)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-biz]');
+  if (b) { const a = APPX.T[b.dataset.biz];
+    document.getElementById('biz-body').innerHTML = `<p class="biz-k">영업자께서 지금 해 주셔야 할 일</p><h3 class="biz-h">${a.name}이 의심됩니다</h3><ol class="biz-list">${a.field.biz.map(t => `<li>${t}</li>`).join('')}</ol><p class="biz-src">출처: 식품의약품안전처 식중독 표준업무 지침 제3장 Ⅲ ${a.page} · 원인이 확정된 것은 아닙니다.</p>`;
+    closeSheets(); document.getElementById('s-biz').classList.add('open'); bg.classList.add('open'); return; }
+  const d = e.target.closest('[data-doc]'); if (d) { window.open(d.dataset.doc, '_blank', 'noopener'); return; }
+  if (e.target.closest('#biz-copy')) { const t = document.getElementById('biz-body').innerText.trim();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('영업자 안내 문구를 복사했습니다'), () => toast('복사하지 못했습니다. 글을 길게 눌러 복사하세요')); }
+});
+// 보류 법령: 후보 조문 시트(js/law-refs.js)
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-lref]');
+  if (c) { document.getElementById('lref-body').innerHTML = LawRef.html(c.dataset.lref); closeSheets(); document.getElementById('s-lref').classList.add('open'); bg.classList.add('open'); return; }
+  const x = e.target.closest('#lref-body [data-ext]'); if (x) window.open(x.dataset.ext, '_blank', 'noopener');
+});
+// [data-pdf] 단추는 js/refs.js가 지침 PDF 해당 쪽으로 엶(12.7.)
+// 사진: 카메라로 찍은 파일을 바로 다운로드로 저장, 시스템에는 남기지 않음
+document.getElementById('cam-top').addEventListener('click', () => Photo.take(CASE, '현장', name => toast('다운로드에 저장: ' + name)));
+function unsent() { /* 12.8. ⑥ 보내기 삭제: 보내지 않은 기록 표시 없음 */ }
+unsent();
+// 조사표에서 '현장 조치 보기'로 왔으면 입력하던 조사표 항목으로 돌아가기
+if (HQ.get('go') === 'act' && HQ.get('from')) {
+  const from = HQ.get('from'), q = new URLSearchParams(location.hash.slice(1)); q.delete('go'); q.delete('from'); q.set('i', from);
+  const back = () => { location.href = 'm-survey.html#' + q.toString(); };
+  const bar = document.createElement('div'); bar.className = 'ret-bar';
+  bar.innerHTML = `<span>조사표 <b>${from}</b> 입력 중</span><button class="btn btn-s btn-primary" type="button">조사표로 돌아가기</button>`;
+  bar.querySelector('button').addEventListener('click', back);
+  document.querySelector('.m-content').prepend(bar); bar.style.top = document.querySelector('.m-top').offsetHeight + 'px';
+  document.getElementById('ax-top').style.scrollMarginTop = '150px';
+  document.querySelector('.m-top .back').addEventListener('click', back);
+  window.RET_SURVEY = { from, back };
+}
+
+// ===== 업무 순서 단계: ① 현장 도착 → ② 기록조사 → ③ 환경조사 → ④ 검체수거 → ⑤ 현장 조치 (12.8. ⑥ 보내기 삭제, 지침 p.52~62)
+const PHASES = ['현장 도착', '기록조사', '환경조사', '검체수거', '현장 조치'], CIRC = '①②③④⑤';   // 12.8. ⑥ 보내기 삭제
+const STEP_EL = [...document.querySelectorAll('.step-p')];
+const stepOn = el => el.dataset.step !== 'extra' || [...el.querySelectorAll('section')].some(x => !x.hidden);
+const STEPS = STEP_EL.filter(stepOn);
+STEP_EL.filter(el => !stepOn(el)).forEach(el => el.remove());
+const SKEY = `fp-step:${CASE || 'demo'}:${PLACE}`;
+let stepI = 0;
+function goStep(i, noScroll) {
+  stepI = Math.max(0, Math.min(STEPS.length - 1, i));
+  const cur = STEPS[stepI], ph = +cur.dataset.phase; USE.step(cur.dataset.step);
+  STEPS.forEach((el, k) => { el.hidden = k !== stepI; });
+  const inPh = STEPS.filter(el => +el.dataset.phase === ph), n = inPh.indexOf(cur) + 1;
+  document.getElementById('phase-bar').innerHTML = PHASES.map((t, k) => `<button type="button" data-phase-go="${k + 1}" class="${k + 1 === ph ? 'on' : k + 1 < ph ? 'done' : ''}" aria-current="${k + 1 === ph}"><b>${CIRC[k]}</b><span>${t}</span></button>`).join(''); unsent();
+  document.getElementById('m-h1').textContent = cur.dataset.title;
+  const subBase = document.getElementById('m-sub').dataset.base || document.getElementById('m-sub').textContent;
+  document.getElementById('m-sub').dataset.base = subBase;
+  document.getElementById('m-sub').textContent = `${inPh.length > 1 ? `${PHASES[ph - 1]} ${n}/${inPh.length} · ` : ''}${KINDS.length < 2 ? subBase.replace(/ · 장소 ① 발생 시설$/, '') : subBase}`;   // 장소가 2곳 이상이면 팀마다 자기 장소가 보이게(12.7.)
+  const last = stepI === STEPS.length - 1, nx = STEPS[stepI + 1];
+  const prevB = document.getElementById('btn-prev');
+  const EMB0 = stepI === 0 && window.parent !== window && !window.RET_SURVEY;   // 12.22. 본문 안에서 열린 첫 단계: 이전 = 출동 준비
+  prevB.disabled = stepI === 0 && !window.RET_SURVEY && !EMB0; prevB.textContent = window.RET_SURVEY && cur.dataset.step === 'act' ? '‹ 조사표 ' + RET_SURVEY.from : EMB0 ? '‹ 출동 준비' : '이전';
+  document.getElementById('btn-next').textContent = nx ? `다음 · ${nx.dataset.title}` : '현장 조사 마치기';
+  { const sb = document.getElementById('sub-bar'); sb.hidden = inPh.length < 2;   // 12.22. 세부 단계 줄: 지난 단계 ✓, 지금 단계 밑줄
+    sb.innerHTML = inPh.length < 2 ? '' : `<span class="sb-n">${n}/${inPh.length}</span>` + inPh.map((el, k) => `<button type="button" data-goto-step="${el.dataset.step}" class="${k + 1 === n ? 'on' : k + 1 < n ? 'done' : ''}"${k + 1 === n ? ' aria-current="step"' : ''}><i aria-hidden="true">${k + 1 < n ? '✓' : k + 1}</i>${el.dataset.title}</button>`).join('');
+    const on = sb.querySelector('.on'); if (on) sb.scrollLeft = Math.max(0, on.offsetLeft - 60); }
+  document.getElementById('ag-bar').hidden = ph !== 3; if (window.pinBars) pinBars();
+  if (cur.dataset.step === 'survey') svGrid();
+  if (cur.dataset.step === 'sample') { smpList(); AgentUI.render(); }
+  try { sessionStorage.setItem(SKEY, cur.dataset.step); } catch (e) { /* 무시 */ }
+  if (window.parent !== window) try { parent.postMessage({ fp: 'phase', ph }, '*'); } catch (e) { /* 무시 */ }   // 12.22. PC 본문 위 동그라미 단계에 표시
+  if (!noScroll) scrollTo(0, 0);
+}
+const stepIdx = id => STEPS.findIndex(el => el.dataset.step === id);
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (stepI < STEPS.length - 1) { goStep(stepI + 1); return; }
+  // 12.8. 마지막 단계: 기록은 이 기기에 이미 저장됨 → PC 보고서에서 불러옴(서버 구축 후에는 서버에 바로 모임)
+  if (window.parent !== window) { try { parent.postMessage({ fp: 'phone-done' }, '*'); } catch (e) { /* 무시 */ } }
+  toast(CASE ? (window.parent !== window ? '현장 조사를 마쳤습니다' : '현장 조사를 마쳤습니다. 기록은 저장되어 있습니다 · PC 보고서에서 확인하세요') : '예시 화면은 저장하지 않습니다');
+});
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (window.RET_SURVEY && STEPS[stepI].dataset.step === 'act') { RET_SURVEY.back(); return; }
+  if (stepI === 0 && window.parent !== window) { try { parent.postMessage({ fp: 'phone-back' }, '*'); } catch (e) { /* 무시 */ } return; }
+  goStep(stepI - 1);
+});
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-phase-go]'); if (p) { goStep(STEPS.findIndex(el => +el.dataset.phase === +p.dataset.phaseGo)); return; }
+  const g = e.target.closest('[data-goto-step]'); if (g) goStep(stepIdx(g.dataset.gotoStep));
+});
+addEventListener('message', e => { if (e.source === parent && e.data && e.data.fp === 'go-phase') goStep(STEPS.findIndex(el => +el.dataset.phase === +e.data.ph)); });   // 12.22. 바깥 동그라미 단계를 누르면 그 단계로
+document.querySelector('.m-top .back').addEventListener('click', () => { if (window.RET_SURVEY) return; if (stepI > 0) goStep(stepI - 1); else if (window.parent !== window) { try { parent.postMessage({ fp: 'phone-back' }, '*'); } catch (e) { /* 무시 */ } } });
+// 조사표 15개 현황: 누르면 그 항목으로
+const SV_NOS = ['1-1','1-2','1-3','2-1','2-2','3-1','3-2','3-3','3-4','3-5','3-6','3-7','4-1','4-2','5'];
+const SV_AREA = { '1': '①원료', '2': '②보관', '3': '③공정', '4': '④환경', '5': '기타' };
+const SV_NAME = { '1-1': '원료 구입', '1-2': '입고관리', '1-3': '용수', '2-1': '냉장·냉동', '2-2': '일반보관', '3-1': '전처리', '3-2': '해동', '3-3': '가열', '3-4': '보존·배식', '3-5': '위해물질', '3-6': '용기·배관', '3-7': '세척·소독', '4-1': '작업장', '4-2': '부대시설', '5': '기타' };
+const svHref = no => { const q = new URLSearchParams(location.hash.slice(1)); q.delete('go'); q.delete('from'); q.set('i', no); return 'm-survey.html#' + q.toString(); };
+// ④ 조사표 채취 대상: 조사표에서 '채취할 것'을 적은 항목, 추정율 25% 이상·기준이탈 항목(지침 p.58 나.). 줄에는 채취할 것만 보여 줌
+// ④ 조사표 채취 대상(12.7. 2차): 조사표에서 적은 '채취할 것'을 하나씩 모아 보여 줌(한 줄 = 채취할 것 하나)
+//  - 공통 검체와 이름이 같은 것(3-4 보존식, 1-3 조리용수, 3-1 칼·도마)은 위 공통 검체 줄에 '조사표 지정'으로 합침
+//  - 기준이탈(O)·추정율 25% 이상인데 채취할 것을 적지 않은 항목은 입력 칸
+// ④ 수거할 것(12.8.): 조사표 항목명이 아니라 사건 정보에 맞춘 수거 체크리스트
+//   출처 = 환경조사에서 지정한 채취할 것(tgt) + 원인물질 후보 관련(Workflow.candSamples) + 섭취식품·식단(조리식품·원재료)
+//   종류별로 묶고, 체크하면 연결된 조사표 항목의 채취할 것·채취 위치에 넣음(저장 형식 그대로)
+const PK_KIND = [['조리식품', ['3-3', '3-4']], ['식재료', ['1-1', '1-2', '2-1', '2-2', '3-2']], ['용수', ['1-3']], ['기구·환경', ['3-1', '3-5', '3-6', '3-7', '4-1', '4-2', '5']]];
+// 종류는 이름으로 먼저 가르고(냉장고 손잡이·행주는 기구·환경), 모르면 조사표 항목으로
+const PK_WATER = /^(음용수|조리용수|식품용수|지하수 원수)$/;   // 공통 검체 '식품용수·음용수'와 같은 것 → 공통 줄에 합침
+const PK_HUMAN = /종사자|인체|분변|구토물/;   // 사람 검체 → 역학조사반 협조
+const pkKind = x => PK_HUMAN.test(x.t) ? '역학조사반 협조' : /지하수|용수|음용수|저수조|수족관 물/.test(x.t) ? '용수'
+  : /정수기|수도꼭지|손잡이|도마|칼|행주|가위|집게|식기|용기|변기|세면대|문고리|손$|장갑|앞치마|배수구|바닥|스펀지|수세미/.test(x.t) ? '기구·환경'
+  : /원재료|양념|향신료|생채소|나물|달걀|계란 \d|식육|생닭|어패류/.test(x.t) ? '식재료'
+  : (PK_KIND.find(([, nos]) => nos.includes(x.no)) || ['기구·환경'])[0];
+function pickItems() {
+  const sv = (rec().survey) || {}, m = new Map();
+  let o = {}, comShown = []; try { const B = AgentUI.build(); o = B.o; comShown = B.comShown || []; } catch (e) {}
+  const comNames = comShown.map(x => x[1]), foods0 = ((o.foods || []).length ? o.foods : (o.menuFoods || []));
+  const add = (t, no, tag) => { if (!t || comNames.includes(t) || PK_WATER.test(t) || (o.meal && tag !== '환경조사' && foods0.includes(t))) return;   // 집단급식소의 먹은 조리식품은 보존식으로 수거
+    const k = no + '|' + t, x = m.get(k);
+    if (x) { if (!x.tags.includes(tag)) x.tags.push(tag); } else m.set(k, { t, no, tags: [tag] }); };
+  if (window.Workflow && Workflow.candSamples) ['A', 'B', 'C'].forEach(b => Workflow.candSamples(b).forEach(x => add(x.t, x.item, '후보 ' + x.who.join('·'))));
+  const foods = ((o.foods || []).length ? o.foods : (o.menuFoods || [])).slice(0, 6);
+  foods.forEach(f => { if (!o.meal) add(f, '3-4', '섭취식품'); add(f + ' 원재료', '1-1', '섭취식품'); });   // 집단급식소의 조리식품은 보존식으로 수거
+  // 식단 메뉴 중 후보와 관련된 식품(섭취식품에 없는 것)
+  if ((o.foods || []).length) { let t2 = []; try { t2 = AgentUI.build().t2; } catch (e) {}
+    (o.menuFoods || []).filter(f => !o.foods.includes(f)).forEach(f => { const ns = t2.filter(x => x.a.food.some(w => f.includes(w))).map(x => x.a.n); if (!ns.length) return;
+      if (!o.meal) add(f, '3-4', '식단 · 후보 ' + ns.join('·')); add(f + ' 원재료', '1-1', '식단 · 후보 ' + ns.join('·')); }); }
+  Object.keys(SV_NAME).forEach(no => { const x = sv[no]; if (!x) return;
+    tgtL(x).forEach(t => add(t, no, '환경조사'));
+    locL(x).filter(l => !(x.fromCom || []).includes(l) && !comShown.some(([cn, cl]) => cn === no && cl === l) && !m.has(no + '|' + l)).forEach(t => add(t, no, '직접 입력')); });
+  return [...m.values()];
+}
+function smpList() {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const sv = (rec().survey) || {}, rt = x => x && x.ox && x.score ? (x.ox === 'O' ? 2 : 1) * x.score / 8 * 100 : null;
+  const items = pickItems(), on = x => locL(sv[x.no] || {}).includes(x.t);
+  const tagH = t => `<span class="pk-tag${/후보/.test(t) ? ' is-cand' : t === '환경조사' ? ' is-env' : ''}">${esc(t)}</span>`;
+  // 12.8. 먼저 수거 = 후보 1순위 관련 + 섭취식품·식단 + 환경조사에서 직접 정한 것 / 그 밖은 종류별(펼친 채) / 사람 검체는 역학조사반 협조
+  let top1 = ''; try { const t2 = AgentUI.build().t2; top1 = t2[0] ? t2[0].a.n : ''; } catch (e) {}
+  const human = items.filter(x => pkKind(x) === '역학조사반 협조'), rest0 = items.filter(x => !human.includes(x));
+  const isFirst = x => x.tags.some(t => t === '섭취식품' || t === '환경조사' || /^식단/.test(t) || (top1 && /후보/.test(t) && t.includes(top1)));
+  const first = rest0.filter(isFirst), rest = rest0.filter(x => !isFirst(x));
+  const rowH = x => `<li><label class="smp-row${on(x) ? ' on' : ''}"><input type="checkbox" data-tgt-no="${x.no}" data-tgt-name="${esc(x.t)}"${on(x) ? ' checked' : ''}>`
+    + `<span class="smp-main"><b>${esc(x.t)}</b><span class="pk-tags">${x.tags.map(tagH).join('')}</span></span></label></li>`;
+  const cnt = L => `<span>${L.filter(on).length} / ${L.length}</span>`;
+  const kinds = L => PK_KIND.map(([k]) => { const M = L.filter(x => pkKind(x) === k); return M.length ? `<p class="pk-h">${k}${cnt(M)}</p><ul class="smp-rows">${M.map(rowH).join('')}</ul>` : ''; }).join('');
+  const grp = (first.length ? `<div class="pk-first"><p class="pk-h">먼저 수거 <small>${esc([top1 ? '후보 1순위 ' + top1 : '', '섭취식품'].filter(Boolean).join(' · '))}</small>${cnt(first)}</p><ul class="smp-rows">${first.map(rowH).join('')}</ul></div>` : '')
+    + (rest.length ? `<details class="pk-rest" open><summary>그 밖의 수거 대상 <span>${rest.length}</span></summary>${kinds(rest)}</details>` : '')
+    + (human.length ? `<div class="pk-human"><p class="pk-h">역학조사반 협조 <small>보건소 역학조사반과 함께 채취</small>${cnt(human)}</p><ul class="smp-rows">${human.map(rowH).join('')}</ul></div>` : '');
+  // 기준이탈·추정율 25% 이상인데 수거할 것을 안 정한 항목: 입력칸만
+  const need = Object.keys(SV_NAME).filter(no => { const x = sv[no]; return x && !tgtL(x).length && (x.ox === 'O' || rt(x) >= 25) && !items.some(y => y.no === no && on(y)); });
+  const needH = need.length ? `<p class="pk-h">더 정할 것</p><ul class="smp-rows">${need.map(no => { const x = sv[no];
+    return `<li><div class="smp-row smp-row-in"><span class="smp-main"><b>${SV_NAME[no]} <em>${x.ox === 'O' ? '기준이탈' : '추정율 25% 이상'}</em></b><small>무엇을 수거할지 적으세요</small><input class="free" data-loc-no="${no}" placeholder="예: 남은 김밥"></span></div></li>`; }).join('')}</ul>` : '';
+  document.getElementById('smp-list').innerHTML = grp + needH || '<p class="small muted" style="margin:0">사건 정보(섭취식품·식단)나 환경조사에서 정한 수거 대상이 없습니다. 아래 칸에 직접 적거나 ③ 환경조사에서 고르세요.</p>';
+}
+const splitL = v => String(v || '').split(/\s*[,，]\s*/).map(y => y.trim()).filter(Boolean);
+const tgtL = x => splitL(x.tgt), locL = x => splitL(x.loc);
+function smpSave(no, f) { if (!CASE) { toast('예시 화면은 저장하지 않습니다'); smpList(); return; } const r = rec(); r.survey = r.survey || {}; const x = r.survey[no] = r.survey[no] || {}; f(x); r.updatedAt = new Date().toISOString(); FpRecord.save(CASE, PLACE, r); unsent();
+  const v = Object.values(r.survey); tut({ ev: 'survey', n: v.filter(y => y && y.ox && y.score).length, s: v.filter(y => y && y.sample === 'Y').length }); }
+// 채취 위치(loc)에 넣고 빼기. 비면 검체 채취 표시도 지움
+const locPut = (x, add, del) => { const p = locL(x).filter(y => !del.includes(y)); add.forEach(y => { if (!p.includes(y)) p.push(y); }); x.loc = p.join(', '); if (p.length) x.sample = 'Y'; else delete x.sample; };
+document.addEventListener('change', e => {
+  const t = e.target.closest('[data-tgt-no]');
+  if (t) { const no = t.dataset.tgtNo, n = t.dataset.tgtName;
+    smpSave(no, x => { if (t.checked) locPut(x, [n], []); else locPut(x, [], [n]); });
+    toast(t.checked ? `${n} 수거` : `${n} 수거 표시를 지웠습니다`); smpList(); AgentUI.render(); return; }
+  const i = e.target.closest('[data-loc-no]');
+  if (i) { const v = splitL(i.value); if (!v.length) return; const no = i.dataset.locNo;
+    smpSave(no, x => { x.tgt = [...new Set([...tgtL(x), ...v])].join(', '); locPut(x, v, []); });   // ④에서 적으면 바로 채취로
+    toast(`${v.join(', ')} 채취 · 조사표 ${no} 검체 채취 O`); smpList(); AgentUI.render(); return; }
+  if (e.target.matches('[data-com-no]')) setTimeout(() => { smpList(); const v = Object.values(rec().survey || {}); tut({ ev: 'survey', n: v.filter(y => y && y.ox && y.score).length, s: v.filter(y => y && y.sample === 'Y').length }); }, 0);
+});
+function svGrid() {
+  const sv = rec().survey || {}; let area = '';
+  document.getElementById('sv-grid').innerHTML = SV_NOS.map(no => { const v = sv[no] || {}, a = no.split('-')[0];
+    const h = a !== area ? `<span class="sv-area">${SV_AREA[a]}</span>` : ''; area = a;
+    return h + `<a class="sv-c ${v.ox && v.score ? (v.ox === 'O' ? 'o' : 'x') : ''}" href="${svHref(no)}"><b>${no}</b><em>${SV_NAME[no]}</em>${v.ox ? `<small>${v.ox}${v.score || ''}</small>` : ''}</a>`; }).join('');
+  const n = SV_NOS.filter(no => sv[no] && sv[no].ox && sv[no].score).length;
+  document.getElementById('go-survey').firstChild.textContent = n ? (n < 15 ? '이어서 확인하기 ' : '조사표 다시 보기 ') : '1-1부터 확인하기 ';
+  const nx = SV_NOS.find(no => !(sv[no] && sv[no].ox && sv[no].score));
+  document.getElementById('go-survey').href = svHref(nx || '1-1');
+}
+// 마무리 요약
+// 처음 단계: 주소의 go(act·sample·send·survey 등) > 이 휴대폰에 기억한 단계 > 처음
+(function () {
+  const goMap = { agent: 'sample', send: 'act' };   // 12.8. ⑥ 보내기 삭제: 예전 주소는 현장 조치로   // 12.7. 검체 수거 단계(④) 다시 둠: 예전 '원인물질 후보' 주소도 여기로
+  let id = HQ.get('go') ? (goMap[HQ.get('go')] || HQ.get('go')) : null;
+  if (!id) try { id = sessionStorage.getItem(SKEY); } catch (e) { /* 무시 */ }
+  const i = id ? stepIdx(id) : 0; goStep(i < 0 ? 0 : i, true);
+  // 단계 띠는 머리줄 바로 아래에 붙고, 돌아가기 막대는 그 아래에 붙음
+  window.pinBars = () => { const h = document.querySelector('.m-top').offsetHeight, pb = document.getElementById('phase-bar');
+    const sb = document.getElementById('sub-bar'), sh = sb && !sb.hidden ? sb.offsetHeight : 0; if (sb) sb.style.top = (h + pb.offsetHeight) + 'px';
+    pb.style.top = h + 'px'; document.getElementById('ag-bar').style.top = (h + pb.offsetHeight + sh) + 'px'; const rb = document.querySelector('.ret-bar'); if (rb) rb.style.top = (h + pb.offsetHeight + sh) + 'px'; };
+  pinBars(); addEventListener('resize', pinBars);
+  // 조사표 기준이탈(O)에서 '현장 조치 보기'로 왔으면 기준이탈 유형별 조치 위치로(머리줄·단계 띠·돌아가기 막대에 가리지 않게)
+  if (HQ.get('go') === 'act' && HQ.get('from')) setTimeout(() => {
+    const ax = document.getElementById('ax-card-' + APPX.typeOf(HQ.get('from'))) || document.getElementById('ax-top'), top = document.querySelector('.m-top').offsetHeight + document.getElementById('phase-bar').offsetHeight + ((document.querySelector('.ret-bar') || {}).offsetHeight || 0) + 12;
+    scrollTo(0, ax.getBoundingClientRect().top + scrollY - top);
+  }, 60);
+})();
+let tt; function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1400); }
+</script>
+<!-- 12.7. 프로토타입: 의견·업무 질문(feedback.js)은 빼 둠 -->
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출동 전 · 식중독 대응 통합 지원시스템</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/redesign.css">
+<style>
+  .panel[hidden] { display: none; }
+  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px 14px; font-size: var(--fs-m); }
+  .kv dt { color: var(--ink-2); }
+  .kv dd { margin: 0; }
+  .drop { border: 2px dashed #A9BCD6; border-radius: var(--r-l); background: #F8FBFF; padding: 22px; display: flex; align-items: center; gap: 16px; }
+  .drop.is-on { border-color: var(--brand); background: var(--brand-soft); }
+  .steps { list-style: none; display: flex; gap: 8px; margin: 0 0 14px; padding: 0; flex-wrap: wrap; }
+  .steps li { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--line-2); color: var(--ink-3); font-weight: 700; font-size: 14px; }
+  .steps li b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; font-size: 12px; }
+  .steps li.cur { background: var(--brand); color: #fff; } .steps li.cur b { color: var(--brand); }
+  .steps li.done { background: #E3F4EA; color: var(--ok); } .steps li.done b { background: var(--ok); color: #fff; }
+  .step-h { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; margin: 6px 0 12px; scroll-margin-top: 70px; }
+  .step-h b { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; background: var(--brand); color: #fff; font-size: 13px; }
+  .steps li { cursor: pointer; }
+  .flow { border: 1px solid var(--line); border-radius: var(--r-l); background: #fff; margin-bottom: 16px; scroll-margin-top: 70px; }
+  .flow-h { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line-2); flex-wrap: wrap; }
+  .flow-h h2 { font-size: 18px; font-weight: 800; margin: 0; }
+  .flow-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--line-2); color: var(--ink-2); font-weight: 800; }
+  .flow-st { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--line-2); color: var(--ink-3); }
+  .flow-b { padding: 16px 18px; }
+  .flow.is-cur { border: 2px solid var(--brand); box-shadow: 0 4px 16px rgba(30, 70, 140, .12); }
+  .flow.is-cur .flow-n { background: var(--brand); color: #fff; } .flow.is-cur .flow-st { background: var(--brand); color: #fff; }
+  .flow.is-done .flow-n { background: var(--ok); color: #fff; } .flow.is-done .flow-st { background: #E3F4EA; color: var(--ok); }
+  .flow.is-wait { background: #FAFBFC; border-style: dashed; }
+  .flow-draft { display: inline-flex; align-items: center; gap: 4px; }
+  .drop-big { padding: 34px 28px; border-width: 3px; }
+  .flow-done { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-radius: 10px; background: #EEF8F2; border: 1px solid #BFE3CC; font-size: 15px; }
+  .flow-done + .drop, .drop + .flow-done { margin-top: 12px; }
+  #fs-1, #st-1 { display: none !important; }
+  .flow-h .demo-pick { width: auto !important; margin-left: auto; }   /* 12.18. 출동 전 '시험용 사건'처럼 머리줄 오른쪽 */   /* 12.18. 불러오기 단계 삭제(자동 반영) */
+  #fs-3 .flow-b > .demo-flag { margin-top: 0; }
+  .ax-field { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; background: #F7F9FC; border: 1px solid var(--line-2); }
+  .ax-field h4, .ax-field h5 { margin: 0 0 6px; }
+  .act-list { list-style: none; margin: 0; padding: 0; }
+  .act-list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line-2); font-size: 14px; }
+  .act-list li:first-child { border-top: 0; }
+  .act-v { white-space: nowrap; font-weight: 700; font-size: 13px; padding: 1px 8px; border-radius: 999px; }
+  .act-v.yes { background: #E3F4EA; color: var(--ok); } .act-v.no { background: var(--line-2); color: var(--ink-2); } .act-v.none { color: var(--ink-3); font-weight: 400; }
+  .v-todo { display: inline-block; background: #FFF1B8; border: 1.5px solid #E0B000; color: #5C4300; font-weight: 700; border-radius: 6px; padding: 1px 8px; }
+  #rep-tbl tr:has(> td > .v-todo) > th, #rep-tbl tr:has(.samp-note .v-todo) > th { background: #FFF6D6; box-shadow: inset 4px 0 0 #E0B000; }
+  .hdr-help { display: inline-flex; align-items: center; gap: 6px; }
+  .hdr-q { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 12px; font-weight: 800; }
+  /* 12.24. 시험 서버 로그인 창 */
+  .srv-login { width: min(420px, 92vw); border: 0; border-radius: 14px; padding: 22px; }
+  .srv-login::backdrop { background: rgba(15, 23, 42, .55); }
+  .srv-f h2 { margin: 0 0 6px; font-size: 19px; } .srv-f label { display: grid; gap: 4px; margin-top: 12px; font-size: 14px; font-weight: 600; }
+  .srv-f input { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .srv-err { min-height: 1.4em; color: #b42318; font-size: 14px; margin: 8px 0 0; }
+  .srv-act { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }
+  /* 12.23. 도움말 탭 세 개 */
+  .help-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .help-top h2 { margin: 0; font-size: 20px; }
+  .help-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .help-tabs button { flex: 1 1 0; padding: 9px 6px; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: 15px; color: var(--muted, #666); cursor: pointer; word-break: keep-all; }
+  .help-tabs button[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); font-weight: 700; }
+  .help-pane { font-size: 15px; line-height: 1.65; word-break: keep-all; min-height: 300px; }
+  .help-lead { margin: 0 0 12px; }
+  .help-dl { margin: 0; display: grid; grid-template-columns: 7.5em 1fr; gap: 8px 12px; }
+  .help-dl dt { font-weight: 700; } .help-dl dd { margin: 0; }
+  .help-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .help-fh { display: flex; align-items: center; gap: 8px; }
+  .help-n { width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; }
+  .help-sub { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 4px 32px; }
+  .help-sub span { font-size: 13px; padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); }
+  .help-sub span + span::before { content: '›'; margin-right: 6px; opacity: .5; }
+  .help-flow p { margin: 0 0 0 32px; }
+  .help-tips { list-style: none; margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: #f6f7f9; display: grid; gap: 4px; font-size: 14px; }
+  .help-tips li { display: grid; grid-template-columns: 6em 1fr; gap: 8px; }
+  .help-warn { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+  .help-warn b { margin-right: 2px; }
+  @media (max-width: 520px) { .help-dl { grid-template-columns: 1fr; gap: 2px; } .help-dl dd { margin-bottom: 8px; } .help-sub, .help-flow p { margin-left: 0; } }
+  .help-mail { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--brand-soft); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .help-mail a { font-weight: 700; }
+  #case-menu .case-row { display: flex; align-items: center; gap: 4px; }
+  #case-menu .case-row > [data-id] { flex: 1; }
+  #case-menu .case-del { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; padding: 0; color: var(--ink-3); }
+  #case-menu .case-del:hover { background: var(--danger-bg); color: var(--danger); }
+  .pin { width: 120px; letter-spacing: 8px; text-align: center; height: 40px; border: 1px solid var(--line); border-radius: var(--r-m); }
+  .chipv { cursor: pointer; }
+  .chipv:hover { outline: 2px solid #9DBBF0; }
+  td input.cell { width: 100%; border: 1px dashed #E0A458; background: #fff; border-radius: 4px; padding: 3px 6px; color: var(--manual); }
+  .mismatch { color: var(--danger); font-weight: 700; }
+  .tbl tr.is-edit td { background: #FFFBEA; vertical-align: middle; }
+  .tbl td.act { white-space: nowrap; text-align: right; }
+  #survey td:nth-child(5) { white-space: nowrap; }
+  .tbl td.act .btn + .btn { margin-left: 4px; }
+  .cell-in { width: 100%; border: 1px solid #E0A458; border-radius: 6px; padding: 4px 6px; background: #fff; font-size: 13px; }
+  .seg-s button { min-height: 30px; padding: 0 10px; }
+  select.cell-in[data-ed="score"] { min-width: 60px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--fs-s); color: var(--ink-2); }
+  .side h3 { font-size: 15px; margin-bottom: 8px; }
+  aside.side { position: sticky; top: 16px; }
+  .dl { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line-2); }
+  .dl:first-of-type { border-top: 0; }
+  .dl .t { flex: 1; }
+  .dl .t b { display: block; font-size: 15px; }
+  .dl .t span { font-size: 12px; color: var(--ink-3); }
+  .ax-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .ax-col { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .ax-col h4 { font-size: 14px; margin: 0 0 6px; }
+  .ax-col h5 { font-size: 12px; color: var(--ink-3); margin: 8px 0 2px; font-weight: 700; }
+  .ax-col ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+  .ax-type { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .ax-type:first-of-type { border-top: 0; padding-top: 0; }
+  .place-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .place-tabs button { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; cursor: pointer; }
+  .place-tabs button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  .place-tabs .st { font-size: 12px; margin-left: 6px; opacity: .8; }
+  .copybox { background: #F7F9FC; border: 1px solid var(--line-2); border-radius: var(--r-m); padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+  .todo li { margin: 4px 0; }
+  .steps { counter-reset: s; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 18px; border-top: 1px solid var(--line-2); }
+  .step:first-child { border-top: 0; }
+  .step::before { counter-increment: s; content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .step h3 { font-size: 16px; margin-bottom: 8px; }
+  .step[data-sub] { grid-template-columns: 1fr; border-top: 0; } .step[data-sub]::before { display: none; }   /* 12.7. 서브탭: 번호는 탭에 */
+  .form-h { margin: 6px 0 -4px; padding-top: 10px; border-top: 1px solid var(--line-2); font-size: 14px; font-weight: 800; color: var(--brand); }
+  .form-h:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  .form-h .small { font-weight: 400; margin-left: 6px; }
+  .form .lb-row { display: flex; align-items: center; gap: 4px; }
+  .pre-row { border: 1px dashed #C9D6EA; border-radius: 10px; padding: 8px 12px 12px; background: #F7FAFE; }
+  .pre-h { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+  .place { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; }
+  .place .no { width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-weight: 800; }
+  .qr { width: 132px; height: 132px; background:
+      repeating-linear-gradient(90deg, #1A2230 0 6px, transparent 6px 12px),
+      repeating-linear-gradient(0deg, #1A2230 0 6px, transparent 6px 12px); opacity: .85; border: 8px solid #fff; outline: 1px solid var(--line); }
+  .form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
+  .form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  .form label.wide, .form .wide { grid-column: 1 / -1; }
+  .form .span2 { grid-column: span 2; }
+  .more { border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; background: #FAFBFD; }
+  .more summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+  .form input, .form select, .form textarea { font-weight: 400; font-size: 15px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: #fff; min-height: 38px; }
+  .form label.is-auto input, .form label.is-auto select, .form label.is-auto textarea, .form label.is-auto .checks { border-color: #9DBBF0; background: var(--auto-bg); color: var(--auto); }
+  .form label.is-missing::after { content: "필수 항목"; align-self: flex-start; font-size: 11px; color: var(--manual); background: var(--manual-bg); border-radius: 999px; padding: 0 8px; }
+  .form label.is-missing input, .form label.is-missing select { border: 1px dashed #E0A458; }
+  .food-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .food-row { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .form .food-row input { border: 0; width: 130px; padding: 7px 8px; background: transparent; }
+  .food-row .food-x { border: 0; background: none; font: 600 12px var(--font); color: var(--ink-3); padding: 0 8px; cursor: pointer; }
+  .food-row .food-x:hover { color: var(--danger, #B42318); }
+  .form label.is-missing .food-row { border: 1px dashed #E0A458; }
+  .form label.is-auto .food-row { border-color: #9DBBF0; background: var(--auto-bg); }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font-weight: 400; color: var(--ink); }
+  .form .chk { display: inline-flex; flex-direction: row; align-items: center; gap: 4px; font-size: 14px; font-weight: 400; color: var(--ink); }
+  .chk input { accent-color: var(--brand); width: 16px; height: 16px; }
+  .case-wrap { position: relative; }
+  #case-menu { display: none; position: absolute; top: 44px; left: 0; min-width: 320px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: 6px; z-index: 30; }
+  #case-menu.open { display: block; }
+  #case-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  #case-menu button:hover, #case-menu button.on { background: var(--brand-soft); }
+  #case-menu hr { border: 0; border-top: 1px solid var(--line-2); margin: 4px 0; }
+  .prep { margin-top: 12px; display: grid; gap: 12px; }
+  .prep-g { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .prep-g > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #F7F9FC; cursor: pointer; font-weight: 700; font-size: 14px; }
+  .prep-g > summary::-webkit-details-marker { display: none; }
+  .prep-g .cnt { margin-left: auto; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .prep-g .cnt.done { color: var(--ok); }
+  .prep-g .items { padding: 4px 12px 10px; }
+  .prep-i { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line-2); font-size: 14px; }
+  .prep-i:first-child { border-top: 0; }
+  .prep-i input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); flex: none; }
+  .prep-i .t { flex: 1; }
+  .pii-note { font-size: 12.5px; font-weight: 700; color: #8A3B12; background: #FDF0E6; border: 1px solid #F3CDB0; border-radius: 999px; padding: 2px 10px; }
+  .more-note { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+  .video-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 2px 2px; border-top: 1px dashed var(--line); margin-top: 6px; }
+  .prep-i .d { display: block; font-size: 12px; color: var(--ink-3); }
+  .prep-i.is-done .lb { color: var(--ink-3); }
+  .prep-total { font-size: 13px; color: var(--ink-2); background: var(--line-2); border-radius: 999px; padding: 2px 10px; font-weight: 700; }
+  .prep-total.done { background: var(--ok-bg); color: var(--ok); }
+  .samp-ed { width: 100%; border-collapse: collapse; margin: 2px 0 6px; font-size: 13px; }
+  .samp-ed th, .samp-ed td { border: 1px solid #DCE3EC; padding: 5px 6px; vertical-align: top; text-align: left; }
+  .samp-ed thead th { background: #F1F4F8; font-weight: 700; }
+  .samp-ed tbody th { width: 70px; white-space: nowrap; background: #FAFBFD; }
+  .samp-ed td:nth-child(2) { width: 33%; } .samp-ed td:nth-child(3) { width: 31%; }
+  .samp-ed .cell-in { width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; border: 1px solid #CBD3DE; border-radius: 6px; padding: 4px 6px; background: #fff; }
+  .samp-ed .cell-in:disabled { background: #F4F6F9; }
+  .samp-ed textarea.cell-in { resize: vertical; }
+  .samp-ed tr.is-off th { color: var(--ink-3, #8A97A8); }
+  .samp-ed .preset { display: flex; gap: 4px; margin-top: 4px; }
+  .samp-ed .preset button { font: inherit; font-size: 12px; white-space: nowrap; padding: 2px 8px; border: 1px solid #CBD3DE; border-radius: 6px; background: #fff; cursor: pointer; }
+  .tag-ed { display: inline-block; margin-top: 3px; font-size: 11px; color: #B5532A; }
+  .samp-note { margin: 4px 0 0; }
+  .cause-cand { margin-top: 8px; padding: 8px 12px; border-radius: 8px; border: 1px dashed #C7CCD4; background: #F7F8FA; color: #8A94A3; font-size: 13px; line-height: 1.6; }
+  .samp-warn { margin: 4px 0; padding: 6px 10px; border-radius: 6px; background: #FDF1E7; color: #8A3B12; font-size: 13px; }
+  .sample-pick { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .save-state { font-size: 12px; color: #CFE0F5; }
+  .locked-wrap { position: relative; }
+  .lock-veil { position: absolute; inset: 0; background: rgba(244,246,249,.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; border-radius: 12px; z-index: 2; padding: 20px; }
+  .locked-wrap:not(.is-locked) > .lock-veil { display: none; }
+  .demo-flag { background: #F3EEFF; color: var(--later); font-size: 12px; padding: 6px 12px; border-radius: 8px; margin-bottom: 12px; }
+  dialog { border: 0; border-radius: 14px; padding: 22px; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(15,23,42,.45); }
+</style>
+</head>
+<body class="rd-pc hp">
+<a class="skip" href="#main">본문 바로가기</a>
+<!-- 12.22. 홈페이지 탑재형(사용자 결정): 지원단 홈페이지에 로그인 회원 메뉴 '식중독 대응 지원'을 새로 만들고 그 본문 칸에 이 시스템을 넣음(현황 > 식품안심업소처럼 끼워 넣기, 경기도정보처럼 로그인해야 열림).
+     아래 hp-* 머리줄·제목·바닥글은 시연용 틀. 구축 때 홈페이지의 것으로 바꾸고, rd-shell부터 넣으면 됨 -->
+<header class="hp-head" aria-label="지원단 홈페이지 머리줄(시연용 틀)">
+  <div class="hp-in">
+    <span class="hp-logo"><img src="img/logo-gg.png" alt="">경기도식품안전정책지원단</span>
+    <nav class="hp-gnb" aria-label="홈페이지 메뉴(시연용)"><span>소개</span><span>알림</span><span>정보</span><span>현황</span><span>참여</span><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>식중독 대응</span></nav>
+    <div class="hp-etc"><span class="hp-user" title="로그인 계정의 소속(시연)">승인 회원</span><span>LOGOUT</span><span>MYPAGE</span></div>
+  </div>
+</header>
+<section class="hp-visual" aria-label="쪽 제목">
+  <div class="hp-in">
+    <h2>식중독 대응</h2>
+    <ol class="hp-lnb"><li><svg viewBox="0 0 24 24" aria-label="홈"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></li><li>식중독 대응</li><li>식중독 대응 지원</li></ol>
+  </div>
+</section>
+<div class="rd-shell" id="rd-shell">
+
+<div class="rd-center">
+<header class="pc-header">
+  <div class="in">
+    <span class="org-logo"><img src="img/logo-gg.png" alt="경기도"></span>
+    <span class="pc-brand"><h1 class="pc-logo">식중독 대응 통합 지원시스템</h1><span class="pc-sub">경기도 식품안전과 · 경기도식품안전정책지원단</span></span>
+    <div class="case-wrap">
+      <button class="case-switch" id="case-btn"><span id="case-name">사건</span> ▾ <small id="case-count"></small></button>
+      <div id="case-menu"></div>
+    </div>
+    <span class="save-state" id="save-state" role="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <label class="sg-pick" title="새 사건에 넣습니다">소속 <select id="sg-sel"><option value="">시군 선택</option></select></label>
+    <button class="rd-ai-btn" type="button" id="ai-toggle" aria-pressed="true" aria-controls="ai-panel"><svg class="ai-fab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>AI 질의응답</span></button>
+    <button class="btn btn-ghost btn-s hdr-help" type="button" id="btn-help" aria-haspopup="dialog"><span class="hdr-q" aria-hidden="true">?</span>도움말</button>
+    <button class="btn btn-ghost btn-s hdr-my" type="button" id="btn-my" aria-pressed="false" title="사건 조회"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>마이페이지</button>
+  </div>
+</header>
+<aside class="rd-side" id="rd-nav" aria-label="업무 메뉴">
+  <div class="rd-brand"><img src="img/logo-gg.png" alt="경기도"><span>식중독 대응<br>통합 지원시스템</span></div>
+  <nav class="rd-nav" aria-label="업무 단계">
+    <div class="rd-grp">
+      <button class="pc-tab" role="tab" data-tab="p1" aria-selected="true"><b>1</b>출동 전</button>
+    </div>
+    <div class="rd-grp">
+      <button class="pc-tab" role="tab" data-tab="p2" aria-selected="false"><b>2</b>현장조사</button>
+    </div>
+    <div class="rd-grp">
+      <button class="pc-tab" role="tab" data-tab="p3" aria-selected="false"><b>3</b>보고서</button>
+    </div>
+  </nav>
+</aside>
+<aside class="draft-bar" aria-label="초안 안내" hidden><div class="in">자동으로 만든 내용은 초안입니다. 담당자가 확인한 뒤 사용하세요. <button class="qhelp" type="button" aria-label="설명 보기" data-help="업소명·개인정보는 입력하지 않습니다.">?</button></div></aside>
+
+<main class="pc-main" id="main" tabindex="-1">
+<!-- ============ ① 출동 전 ============ -->
+<section class="panel" id="p1">
+  <!-- 12.22. 출동 전 세부 단계: 메뉴에서 빼고 본문 위 동그라미 단계(사이버범죄 신고시스템 신고하기 단계 표시 참고) -->
+  <nav class="stepper" id="sub-tabs" role="tablist" aria-label="출동 전 단계">
+    <button type="button" role="tab" data-sub-go="info" aria-selected="true"><b>01</b><span>사건 정보</span></button>
+    <button type="button" role="tab" data-sub-go="brief" aria-selected="false"><b>02</b><span>사전 브리핑</span><span class="sub-badge" id="brief-badge"></span></button>
+    <button type="button" role="tab" data-sub-go="prep" aria-selected="false"><b>03</b><span>출동 준비</span><span class="sub-badge" id="prep-badge"></span></button>
+  </nav>
+  <!-- 12.18. 시작 화면 대신 처음 열면 사건 조회(출동 전). 사건이 없을 때 출동 전 세부 단계를 누르면 이 칸이 보임 -->
+  <div id="nocase" class="card card-b" style="text-align:center;padding:48px" hidden>
+    <h2 style="font-size:20px;margin-bottom:18px" id="start-h">사건이 없습니다</h2>
+    <!-- 12.8. 새 사건 단추 하나만 가운데(설명 카드·AI 안내 문구 삭제). 12.18. '새 사건 만들기' → '새 사건 접수' -->
+    <button class="btn btn-primary btn-lg start-new" type="button" data-act="new">새 사건 접수</button>
+  </div>
+
+  <div id="work" class="grid-2" hidden>
+    <div class="card steps">
+      <!-- 12.7. 출동 전 서브탭: 사건 정보 → 사전 브리핑 → 출동 준비 (한 번에 한 화면) -->
+      <!-- 1. 사건 정보 -->
+      <div class="step" data-sub="info"><div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <h3 style="margin:0">사건 정보 <button class="qhelp" type="button" aria-label="설명 보기" data-help="신고를 받으면 아는 만큼 바로 입력합니다. 보고관리시스템을 쓰지 못하고 급히 출동해도 이 칸만으로 출동 준비와 휴대폰 현장 화면이 만들어집니다. 업소명·공급업소·신고자·보고자는 적지 않습니다.">?</button></h3>
+          <span class="pii-note">개인정보·민감정보를 입력하지 않음</span>
+          <span class="spacer"></span>
+          <span class="sample-pick"><span class="small muted">시연용</span> <button class="btn btn-s" data-sample="RES">음식점</button><button class="btn btn-s" data-sample="IND">산업체 급식소</button><button class="btn btn-s" data-sample="SCH">학교 급식소</button></span>
+        </div>
+        <div class="form fv2" id="form">
+          <!-- 12.18. 사건 정보: 번호 붙은 묶음 + 왼쪽 항목명·오른쪽 칸(첨부 화면 방식). 시설 유형을 먼저(고른 유형에 따라 급식 정보가 나옴) -->
+          <section class="fsec">
+            <h4 class="form-h fsec-h"><span class="fsec-n">1</span>발생 시설<i class="req" aria-hidden="true">*</i></h4>
+            <div class="fac-tiles" id="fac-tiles" role="radiogroup" aria-label="시설 종류"></div>
+            <label class="fac-sel">시설 종류<select id="facility"></select></label>
+            <div class="frow"><div class="frow-h">시설상세<i class="req" aria-hidden="true">*</i></div><div class="frow-b">
+              <label class="solo"><span class="lb-row">시설상세 <button class="qhelp" type="button" aria-label="설명 보기" data-help="시설상세 보기는 임시 목록입니다. 보고시스템의 실제 보기는 시군 담당자 설문으로 확인한 뒤 바꿉니다.">?</button></span><select data-f="bizType"></select></label>
+              <label id="upjong-l" hidden><span class="lb-row">업종 <button class="qhelp" type="button" aria-label="설명 보기" data-help="영업소이면 영업신고증·허가증의 업종을 고르세요. 현장의 관계 법령 창에 식품위생법 시행규칙 [별표 14] 중 그 업종 부분만 보여 줍니다(지침 p.53 다.4). 모르면 비워 두고 현장에서 고릅니다.">?</button></span><select data-f="upjong"></select></label>
+            </div></div>
+            <div class="frow pre-row" id="step-pre"><div class="frow-h pre-h">급식 정보 <button class="chip chip-guide" type="button" data-toast="지침 p.51 다. 업종별 사전 정보"><i>지침</i><span>p.51 다.</span></button></div><div class="frow-b">
+              <div class="form">
+                <label>급식방법<span class="seg" id="mealType"><button type="button" data-v="직영">직영</button><button type="button" data-v="위탁">위탁</button><button type="button" data-v="운반">운반</button></span></label>
+                <label>1회 급식인원<input data-p="servings" type="number" min="0"></label>
+                <label>조리종사자 수<input data-p="cooks" type="number" min="0"></label>
+              </div>
+            </div></div>
+            <div class="frow"><div class="frow-h">용수<i class="req" aria-hidden="true">*</i></div><div class="frow-b">
+              <label class="solo"><span class="lt">용수</span><select data-f="water"></select></label>
+            </div></div>
+          </section>
+
+          <section class="fsec">
+            <h4 class="form-h fsec-h"><span class="fsec-n">2</span>발생 개요</h4>
+            <div class="frow"><div class="frow-h">발생·신고 일시<i class="req" aria-hidden="true">*</i></div><div class="frow-b c3">
+              <label>최초 증상 일시<input data-f="firstSymptomAt" type="datetime-local"></label>
+              <label>최초 신고 일시<input data-f="reportedAt" type="datetime-local"></label>
+              <label>현장조사 일시<input data-f="investigatedAt" type="datetime-local"></label>
+            </div></div>
+            <div class="frow"><div class="frow-h">발생 규모</div><div class="frow-b c3">
+              <label>총 섭취자수(명)<input data-f="consumers" type="number" min="0"></label>
+              <label>환자수(명)<input data-f="patients" type="number" min="0"></label>
+              <label>사망자수(명)<input data-f="deaths" type="number" min="0"></label>
+            </div></div>
+          </section>
+
+          <section class="fsec">
+            <h4 class="form-h fsec-h"><span class="fsec-n">3</span>섭취·증상</h4>
+            <div class="frow"><div class="frow-h">주요증상<i class="req" aria-hidden="true">*</i></div><div class="frow-b">
+              <label class="solo"><span class="lt">주요증상</span><span class="checks" data-f="symptoms"></span></label>
+            </div></div>
+            <div class="frow"><div class="frow-h">섭취식품<i class="req" aria-hidden="true">*</i></div><div class="frow-b">
+              <label class="solo"><span class="lb-row">섭취식품</span><span class="food-list" data-f="foods"></span></label>
+            </div></div>
+            <div class="frow"><div class="frow-h">공통 섭취 일시</div><div class="frow-b">
+              <label class="solo"><span class="lb-row">공통 섭취 일시(의심 식사) <button class="qhelp" type="button" aria-label="설명 보기" data-help="환자들이 함께 먹은 의심 식사의 일시입니다. 최초 증상 일시와의 차이로 잠복기를 구해 휴대폰의 ‘원인물질 후보’를 좁힙니다. 휴대폰에는 일시가 아니라 잠복기(시간)만 넘깁니다.">?</button></span><input data-f="mealAt" type="datetime-local"><span class="small muted" id="incub-v"></span></label>
+            </div></div>
+            <div class="frow"><div class="frow-h">식단</div><div class="frow-b">
+              <label class="solo"><span class="lt">식단</span><textarea data-f="menu" rows="3" autocomplete="off" placeholder="6/12(목) 중식: 쌀밥, 된장국, 계란말이"></textarea></label>
+            </div></div>
+          </section>
+
+          <section class="fsec">
+            <h4 class="form-h fsec-h"><span class="fsec-n">4</span>발생상황 및 경위</h4>
+            <div class="frow frow-full"><div class="frow-b">
+              <label class="solo"><span class="lt">발생상황 및 경위</span><textarea data-f="narrative" rows="4" autocomplete="off" placeholder="신고 내용 요약(업소명·개인정보는 적지 않음)"></textarea></label>
+            </div></div>
+          </section>
+        </div>
+        <div class="sub-next step-nav"><span class="spacer"></span><button type="button" class="btn btn-save" data-tmp-save>임시 저장</button><button type="button" class="btn btn-primary" data-sub-go="brief">사전 브리핑 →</button></div>
+      </div></div>
+
+      <!-- 2. 사전 브리핑(12.7.) -->
+      <div class="step" data-sub="brief" hidden><div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h3 style="margin:0">사전 브리핑</h3></div>
+        <div id="brief" class="brief"></div>
+        <p class="small muted" style="margin:var(--sp-4) 0 0">원인균 추정·조기경보는 식약처 시스템에서 <button class="qhelp" type="button" aria-label="설명 보기" data-help="원인균 추정은 식약처 식중독원인추정시스템을, 조기경보 전파는 식약처 식중독보고관리시스템을 이용하세요(지침 p.49·65·68).">?</button></p>
+        <div class="sub-next step-nav"><button type="button" class="btn" data-sub-go="info">← 이전 단계</button><span class="spacer"></span><button type="button" class="btn btn-save" data-tmp-save>임시 저장</button><button type="button" class="btn btn-primary" data-sub-go="prep">출동 준비 →</button></div>
+      </div></div>
+
+      <!-- 4. 출동 준비 -->
+      <div class="step" data-sub="prep" hidden><div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><h3 style="margin:0">출동 준비</h3><span class="prep-total" id="prep-total"></span></div>
+        <div id="team"></div>
+        <div id="prep" class="prep"></div>
+        <details class="more prep-law" id="prep-law">
+          <summary>출동 전에 볼 관계 법령</summary>
+          <div id="prep-law-list"></div>
+        </details>
+        <p class="go-miss" id="go-miss" hidden></p>
+        <div class="sub-next step-nav"><button type="button" class="btn" data-sub-go="brief">← 이전 단계</button><span class="spacer"></span><button type="button" class="btn btn-save" data-tmp-save>임시 저장</button><a class="btn btn-primary go-open" href="#" id="m-preview" rel="noopener">현장 조사 →</a></div>
+        <div hidden><div class="qr-places" id="qr-places" role="group" aria-label="현장 화면을 열 장소"></div><p class="qr-for" id="qr-for"></p></div>
+      </div></div>
+    </div>
+
+    <!-- 12.8. A안: 휴대폰 도우미·서식은 3단계 출동 준비에서만 '현장으로 가져가기' 카드 하나로(1·2단계는 본문을 넓게) -->
+    <aside class="stack side go-side">
+      <div class="card card-b go-card" id="go-card">
+        <h3>출력할 서식</h3>
+        <section class="go-sec"><button class="qhelp" type="button" aria-label="설명 보기" data-help="피조사자에게 주거나 보여 주는 서류입니다. 조사표는 휴대폰 입력이 원본이며, 빈 조사표·의뢰서는 휴대폰을 쓸 수 없을 때만 씁니다(지침 p.51 라.).">?</button>
+          <div id="forms"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</section>
+
+
+
+<!-- 12.18. 사건 조회: 왼쪽 메뉴 '출동 전'·'보고서' 제목을 누르면 먼저 나옴(세부 단계는 바로 들어감). 시연판은 이 PC에 저장된 사건 -->
+<!-- ============ 12.22. ② 현장조사: 현장 화면(m.html)을 본문 안에 엶. PC·태블릿·휴대폰 모두 같은 화면(반응형) ============ -->
+<section class="panel" id="p2" hidden aria-label="현장조사">
+  <!-- 12.22. 현장조사 세부 단계: 본문 위 동그라미 단계. 누르면 현장 화면의 그 단계로 -->
+  <div class="fld-places" id="fld-pls" role="group" aria-label="조사 장소" hidden></div>
+  <ol class="stepper" id="fld-steps" aria-label="현장조사 단계">
+    <li data-fld-ph="1"><b>01</b><span>현장 도착</span></li><li data-fld-ph="2"><b>02</b><span>기록조사</span></li><li data-fld-ph="3"><b>03</b><span>환경조사</span></li><li data-fld-ph="4"><b>04</b><span>검체수거</span></li><li data-fld-ph="5"><b>05</b><span>현장 조치</span></li>
+  </ol>
+  <div id="fld-none" class="card card-b" style="text-align:center;padding:48px" hidden>
+    <h2 style="font-size:20px;margin-bottom:18px">사건이 없습니다</h2>
+    <button class="btn btn-primary btn-lg" type="button" data-fld-list>사건 조회</button>
+  </div>
+  <iframe class="fld-frame" id="fld-frame" title="현장조사 화면" hidden></iframe>
+</section>
+
+<section class="panel" id="pl" hidden>
+  <div class="card pl-card">
+    <div class="pl-head">
+      <h2>사건 조회</h2>
+      <div class="pl-filter">
+        <div class="seg" id="pl-st" role="group" aria-label="진행 상태"><button type="button" aria-pressed="true" data-st="">전체</button><button type="button" aria-pressed="false" data-st="진행">진행 중</button><button type="button" aria-pressed="false" data-st="마무리">마무리</button></div>
+        <label class="pl-q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="pl-q" placeholder="사건 번호·시설" aria-label="사건 번호·시설 검색"></label>
+        <span id="empty" class="pl-new"><button class="btn btn-primary" type="button" data-act="new">+ 새 사건 접수</button></span>
+      </div>
+    </div>
+    <div class="pl-wrap"><table class="pl-table">
+      <thead><tr><th>사건 번호</th><th>신고 일시</th><th>시설</th><th class="num">환자 / 섭취자</th><th>진행 단계</th><th>마지막 저장</th><th><span class="sr-only">지우기</span></th></tr></thead>
+      <tbody id="pl-body"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ ② 보고서: 파일 불러오기 → 현장 기록 확인 → 보고서 미리보기 (12.7. 작업 G: 휴대폰 입력 = 조사표 원본) ============ -->
+<section class="panel" id="p3" hidden>
+  <!-- 12.22. 보고서 세부 단계: 본문 위 동그라미 단계 -->
+  <ol class="stepper" id="steps" aria-label="보고서 단계">
+    <li id="st-1" data-go="fs-1" hidden><b>00</b><span>현장 기록 불러오기</span></li><li id="st-2" data-go="fs-2"><b>01</b><span>현장 기록 확인</span></li><li id="st-3" data-go="fs-3"><b>02</b><span>보고서 미리보기·내려받기</span></li><li id="st-4" data-go="fs-4"><b>03</b><span>검사 결과·사건 마무리</span></li>
+  </ol>
+  <section class="flow is-cur" id="fs-1">
+    <div class="flow-h"><span class="flow-n">1</span><h2>현장 기록 불러오기</h2><span class="flow-st" id="fs1-st">지금 할 단계</span></div>
+    <div class="flow-b">
+      <!-- 12.18. '이 PC의 현장 기록'·'비상용 종이 조사표로 직접 입력' 삭제(사용자 결정). 같은 PC의 현장 기록은 보고서를 열 때 자동으로 들어감. 1단계 전체는 숨김 -->
+      <div class="flow-done" id="fs1-done" hidden><div id="fs1-sum"></div><span class="spacer"></span><button class="btn btn-s" type="button" id="fs1-again">다른 장소·다시 불러오기</button></div>
+    </div>
+  </section>
+  <section class="flow is-wait" id="fs-2">
+    <div class="flow-h"><span class="flow-n">1</span><h2>현장 기록 확인</h2><span class="flow-st" id="fs2-st">지금 할 단계</span><span class="sample-pick demo-pick"><span class="small muted">시연용</span> <button class="btn btn-s" type="button" data-demo-rec>예시 사건으로 해 보기</button></span></div>
+    <div class="flow-b">
+  <p class="demo-flag" id="p2-flag">가상 데이터</p>
+  <div class="grid-2">
+    <div class="stack">
+      <div class="note note-info" id="rec-note"><div>불러온 현장 기록 없음 · 아래 표는 가상 데이터입니다.</div></div>
+
+
+      <div class="place-tabs" id="place-tabs" hidden></div>
+      <div class="card">
+        <div class="card-h"><h2 id="sv-title">현장 확인 조사표</h2><button class="qhelp" type="button" aria-label="설명 보기" data-help="추정율 = O/X 가중치 × 점수 ÷ 8 × 100. 25% 이상이면 원인 가능성이 높은 인자로 봅니다(지침 p.58).">?</button><span class="spacer"></span>
+          <div class="seg" id="filter"><button aria-pressed="true" data-f="all">전체</button><button aria-pressed="false" data-f="empty">빈칸만</button><button aria-pressed="false" data-f="o">O 항목만</button></div>
+        </div>
+        <div style="max-height:520px;overflow:auto">
+          <table class="tbl" id="survey">
+            <thead><tr><th>번호</th><th>원인인자</th><th>O/X</th><th class="num">점수</th><th class="num">추정율</th><th>검체 · 채취 위치</th><th>관찰 결과</th><th><span class="sr-only">수정</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card-b legend"><span><span class="v-auto">휴대폰</span></span><span><span class="v-manual">PC 수정</span></span></div>
+      </div>
+    </div>
+
+    <aside class="stack side" hidden>
+      <div class="card card-b">
+        <h3>현장 기록 확인 <button class="qhelp" type="button" aria-label="설명 보기" data-help="휴대폰에 입력한 조사표가 원본입니다. 붙임 조사표는 이 표의 값으로 만들어집니다. 빈칸을 모두 채우면 확인한 것으로 보고 보고서가 열립니다. PC에서 고친 칸은 주황으로 남습니다.">?</button></h3>
+        <div class="stack small">
+          <div>남은 빈칸 <strong id="left" style="color:var(--manual)">2</strong>개</div>
+          <input type="checkbox" id="agree" hidden aria-hidden="true"><span id="agree-txt" hidden></span><!-- 12.18. 확인 체크 삭제: 빈칸을 모두 채우면 확인된 것으로 봄 -->
+          <div class="muted" id="left-msg">빈칸을 모두 채우면 보고서가 열립니다</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <!-- 12.18. 단계 이동 단추: 늘 보이고, 조건을 채우면 '다음'이 켜짐(마지막 빈칸 자동 이동은 없앰) -->
+  <div class="step-nav" id="step-nav">
+    <button class="btn" type="button" id="nav-prev" title="출동 전 › 출동 준비로 돌아갑니다">← 이전 단계</button>
+    <span class="step-nav-msg" id="nav-msg" role="status" aria-live="polite"></span>
+    <button type="button" class="btn btn-save" data-tmp-save>임시 저장</button>
+    <button class="btn btn-primary" type="button" id="nav-next" disabled>보고서 미리보기로 →</button>
+  </div>
+
+    </div>
+  </section>
+  <section class="flow is-wait" id="fs-3">
+    <div class="flow-h" id="step-report"><span class="flow-n">2</span><h2>보고서 미리보기 · 내려받기</h2><span class="flow-st" id="fs3-st">빈칸을 채우면 열림</span></div>
+    <div class="flow-b">
+  <p class="demo-flag" id="p3-flag">가상 데이터</p>
+  <!-- 12.18. 미리보기 카드: 머리줄 오른쪽에 복사·내려받기, 미리보기는 일부만(펼치기) -->
+  <div class="card rep-card" id="rep-bar">
+    <div class="rep-card-h">
+      <div class="rep-card-t"><h3>환경조사 결과 보고서</h3><span id="dl-report-sub" hidden><b></b></span></div>
+      <div class="rep-card-btns"><span id="c12-lock" hidden></span><span id="dl-extra"></span><button class="btn btn-primary btn-ico" id="dl-report" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>보고서 내려받기</button></div>
+    </div>
+    <div class="rep-clip is-clip" id="rep-clip">
+    <div class="locked-wrap is-locked" id="lock-report">
+      <div class="lock-veil"><svg class="ico ico-l" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><strong id="lock-reason">확인 전</strong><button class="btn btn-primary" type="button" onclick="rpSub('fs-2')">← 현장 기록 확인</button></div>
+    <div class="paper">
+      <h2>환경조사 결과 보고서</h2>
+      <p class="small rep-key"><span class="v-auto">자동</span> <span class="v-todo">한글에서 작성 <b id="todo-n"></b></span></p>
+      <table id="rep-tbl"></table>
+      <p class="small" style="margin-top:14px;font-family:var(--font)">붙임: 현장 확인 조사표(별지 제2호) · <span class="tag tag-ok" id="checked-at">확인 완료</span></p>
+    </div>
+    <div class="card card-b" id="appx-pc" style="margin-top:16px"></div>
+    </div>
+    </div>
+    <div class="rep-more-row"><button class="btn btn-s btn-ghost" type="button" id="rep-more" aria-expanded="false" aria-controls="rep-clip">펼치기 ▾</button></div>
+  </div>
+  <!-- 12.18. 현장 조치 기록 · 후속 조치 안내: 미리보기와 구분되는 별도 영역 -->
+  <section class="rep-follow" aria-labelledby="rf-h">
+    <h3 class="rf-h" id="rf-h">현장 조치 기록 · 후속 조치 안내</h3>
+    <div class="rf-grid">
+      <div class="card card-b rf-act">
+        <div class="rf-sub"><b>현장 조치 기록</b><span class="spacer"></span><button class="icon-btn" type="button" data-copy="c12" id="copy12" disabled aria-label="⑫ 조치사항 문구 복사" title="복사"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button></div>
+        <div class="copybox" id="c12">⑫ 조치사항: 조리용수·보존식·칼·도마 채취 및 검사 의뢰, 지하수 소독장치 점검 안내</div>
+        <ol class="next-list next-one" id="c10" hidden><li><div><span class="next-top"><span class="next-who">⑩</span><span class="chip chip-guide"><i>지침</i><span>p.49 ⑩</span></span></span><b>달걀 정보 입력</b><small>난각번호·농장정보 · 현장에서 찍은 껍질·포장지 사진 참고</small></div></li></ol>
+      </div>
+      <div class="card card-b next-card">
+        <div class="next">
+          <div class="next-h"><b>다음 업무</b><span class="spacer"></span><span class="chip chip-guide"><i>지침</i><span>p.76</span></span></div>
+          <ol class="next-list">
+            <li><div><span class="next-top"><span class="next-who">위생부서</span></span><b>환경조사 결과보고서 작성</b><small>검사 결과 취합 → 감염부서에 제출</small></div></li>
+            <li><div><span class="next-top"><span class="next-who is-other">감염부서</span></span><b>역학조사 결과보고서 작성</b><small>위생부서에 공유</small></div></li>
+            <li><div><span class="next-top"><span class="next-who">위생부서</span></span><b>식중독보고관리시스템에 두 보고서 등록</b><small>'식중독 조사결과 관리' → 발생 건 조회 → 결과 등록</small><span class="next-due">기한: 역학조사 결과보고서를 공유받고 2주 이내</span></div></li>
+          </ol>
+          <p class="next-n">발생 보고기관과 역학조사 기관이 다르면 역학조사 결과보고서를 발생 보고기관에 통보</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="step-nav">
+    <button class="btn" type="button" data-rp-go="fs-2">← 이전 단계</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-save" data-tmp-save>임시 저장</button>
+    <button class="btn btn-primary" type="button" data-rp-go="fs-4">검사 결과 입력 →</button>
+  </div>
+    </div>
+  </section>
+  <!-- 4 검사 결과 입력(12.7. 작업 D): 검사 결과 회신 후 언제든. 보고서 추정사유 칸에 회색 초안, 보여 준 후보와 나란히(판정 표시 없음) -->
+  <section class="flow" id="fs-4">
+    <div class="flow-h"><span class="flow-n">3</span><h2>검사 결과 입력 · 사건 마무리</h2><span class="flow-st" id="fs4-st">검사 결과를 받은 뒤</span></div>
+    <div class="flow-b"><div class="grid-2">
+      <div class="card card-b">
+        <h3>검체 종류별 검출 원인체 <button class="qhelp" type="button" aria-label="설명 보기" data-help="보건환경연구원 등의 검사 결과 회신을 보고 검체 종류마다 검출된 원인체를 고릅니다. 검출이 없으면 불검출. 입력하면 보고서 '검사 결과·원인추정식품·추정사유' 칸에 회색 초안이 들어가고, 한글에서 다시 씁니다.">?</button></h3>
+        <div id="res-tbl"></div>
+      </div>
+      <div class="stack">
+        <div class="card card-b">
+          <h3>원인 판정</h3>
+          <div class="res-form" id="res-form"></div>
+        </div>
+        <div class="card card-b res-shown"><h3>이 사건에서 보여 준 후보 <span class="tag tag-cand">후보</span></h3><div id="res-shown" class="small"></div></div>
+      </div>
+    </div>
+    <!-- 12.8. 사건 마무리(기록은 남고 '마무리' 표시). 사건 요약 단추는 뺌: 홈페이지 서버 구축 때 마무리하면 비식별 요약(summaryOf)이 서버로 저장되게 합침(사용자 결정) -->
+    <div class="close-bar step-nav" id="close-bar">
+      <button class="btn" type="button" data-rp-go="fs-3">← 이전 단계</button>
+      <span class="step-nav-msg" id="close-st"></span>
+      <button type="button" class="btn btn-save" data-tmp-save>임시 저장</button>
+      <button class="btn btn-primary" type="button" id="case-close">사건 마무리</button>
+    </div>
+    </div>
+  </section>
+</section>
+
+<p class="pc-disc no-print" id="pc-disc"></p>
+</main>
+
+<footer class="pc-foot no-print" id="foot" style="display:none">
+  <div class="in">
+    <span class="small muted" id="foot-msg">빈칸을 모두 채우면 보고서를 만들 수 있습니다.</span>
+    <span class="spacer"></span>
+    <button class="btn">임시 저장</button>
+    <button class="btn btn-primary" id="go" disabled>보고서 만들기 ›</button>
+  </div>
+</footer>
+
+</div>
+<aside class="ai-panel" id="ai-panel" aria-label="AI 질의응답">
+  <div class="ai-h"><span class="ai-dot"></span><b>AI 질의응답</b><span class="ai-tag ai-tag-plan">시연 · 예시 답변</span><button class="ai-home" type="button" id="ai-home" aria-label="처음으로" title="처음으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button><button class="ai-x" type="button" id="ai-close">닫기</button></div>
+  <!-- 12.22. 범위: 지침·법령·질의회신을 근거로 답하는 챗봇. 시연판은 js/qa-demo.js 예시 답변을 낱말로 골라 보여 줌(생성형 아님) -->
+  <div class="ai-body" id="ai-body" aria-live="polite"></div>
+  <div class="ai-sugg" id="ai-sugg"></div>
+  <form class="ai-in" id="ai-form"><textarea id="ai-text" rows="2" placeholder="질문을 입력해 주세요(5자 이상)" aria-label="AI 질의응답 질문"></textarea><button type="submit">보내기</button></form>
+  <p class="ai-foot">참고용 · 법적 효력 없음 · 개인정보·업소명 입력 금지</p>
+</aside>
+</div>
+<footer class="hp-foot" aria-label="지원단 홈페이지 바닥글(시연용 틀)"><div class="hp-in"><span>개인정보처리방침</span><span>이메일무단수집거부</span><span class="hp-copy">경기도식품안전정책지원단</span></div></footer>
+<dialog id="sheet-help" aria-label="도움말" style="width:min(620px,94vw)">
+  <!-- 12.23. 도움말: 시스템 소개 · 이용 절차 · 시범운영 유의사항(탭 세 개) -->
+  <div class="help-top"><h2>도움말</h2><span class="spacer"></span><button class="btn btn-ghost btn-s" type="button" aria-label="닫기" onclick="this.closest('dialog').close()">✕</button></div>
+  <div class="help-tabs" role="tablist" aria-label="도움말 구분">
+    <button type="button" role="tab" aria-selected="true" data-help-tab="about">시스템 소개</button>
+    <button type="button" role="tab" aria-selected="false" data-help-tab="how">이용 절차</button>
+    <button type="button" role="tab" aria-selected="false" data-help-tab="pilot">시범운영 유의사항</button>
+  </div>
+  <section class="help-pane" data-help-pane="about" role="tabpanel">
+    <p class="help-lead">식중독 조사 담당 공무원의 <b>출동 전 · 현장조사 · 보고서</b> 업무를 단계별로 돕는 시스템입니다.</p>
+    <dl class="help-dl">
+      <dt>바탕 자료</dt><dd>식중독 표준업무 지침(식품의약품안전처, 2026), 관계 법령, 2024년 「식중독 환경조사 보완 연구」의 현장 확인 조사표 개선안과 환경조사 결과보고서 작성매뉴얼</dd>
+      <dt>하는 일</dt><dd>사건 정보로 원인물질 후보와 챙길 검체 안내 · 현장 확인 항목과 관계 법령 제시 · 현장 기록으로 조사표·보고서 초안 작성</dd>
+      <dt>AI 질의응답</dt><dd>지침·법령·질의회신 범위 안에서 답하고 근거를 함께 보여 줍니다.</dd>
+      <dt>하지 않는 일</dt><dd>원인을 판정하거나 처분을 결정하지 않습니다. 판단과 결정은 담당자가 합니다.</dd>
+    </dl>
+  </section>
+  <section class="help-pane" data-help-pane="how" role="tabpanel" hidden>
+    <ol class="help-flow">
+      <li><div class="help-fh"><span class="help-n">1</span><b>출동 전</b></div>
+        <div class="help-sub"><span>사건 정보</span><span>사전 브리핑</span><span>출동 준비</span></div>
+        <p>신고 내용을 입력하면 원인물질 후보와 중점 확인사항이 나옵니다. 출동 준비물과 빈 서식을 확인합니다.</p></li>
+      <li><div class="help-fh"><span class="help-n">2</span><b>현장조사</b></div>
+        <div class="help-sub"><span>현장 도착</span><span>기록조사</span><span>환경조사</span><span>검체수거</span><span>현장 조치</span></div>
+        <p>순서대로 입력합니다. PC·태블릿·휴대폰에서 같은 화면을 씁니다.</p></li>
+      <li><div class="help-fh"><span class="help-n">3</span><b>보고서</b></div>
+        <div class="help-sub"><span>현장 기록 확인</span><span>미리보기·내려받기</span><span>검사 결과·마무리</span></div>
+        <p>현장 기록이 조사표·보고서 초안에 자동으로 들어갑니다. 노랑 칸은 한글에서 작성합니다.</p></li>
+    </ol>
+    <ul class="help-tips">
+      <li><b>마이페이지</b> 사건 조회. 사건을 누르면 멈춘 단계에서 이어집니다.</li>
+      <li><b>?</b> 그 항목의 설명과 근거</li>
+      <li><b>지침·법령</b> 칩을 누르면 해당 쪽·조문</li>
+    </ul>
+  </section>
+  <section class="help-pane" data-help-pane="pilot" role="tabpanel" hidden>
+    <ol class="help-warn">
+      <li><b>시범운영 중입니다.</b> 화면과 내용은 의견을 받아 바뀔 수 있습니다.</li>
+      <li><b>개인정보·업소명은 입력하지 마십시오.</b> 이름·연락처·업소명은 내려받은 한글 파일에서 작성합니다.</li>
+      <!-- 12.23. 시범사업도 서버 구축(사용자). 저장·열람 문구는 업체협의항목 3장·5-9 기준. 열람 범위는 권장안이라 확정되면 맞춰 고침 -->
+      <li><b>시험 서버입니다. 가상 사건만 입력하십시오.</b> 같은 계정으로 로그인하면 PC·태블릿·휴대폰에서 같은 사건을 이어서 씁니다. 현장 사진과 한글 파일은 서버에 저장하지 않습니다.</li>
+      <li><b>내 사건은 내 계정으로만 보입니다.</b> 함께 쓰는 PC에서는 다 쓴 뒤 LOGOUT을 누르십시오(이 기기의 기록도 지워짐).</li>
+      <li><b>원인물질 후보는 참고용입니다.</b> 원인은 검사 결과와 역학조사로 확인합니다.</li>
+      <li><b>법령은 현행 원문으로 확인하십시오.</b> 법령 칩은 국가법령정보센터로 연결됩니다. '확인 중' 표시는 근거를 확인하고 있는 항목입니다.</li>
+      <li><b>문서는 초안입니다.</b> 검토·수정한 뒤 쓰고, 내려받은 파일은 업무용 PC에만 저장합니다.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">불편한 점이나 틀린 내용은 아래 메일로 알려 주십시오.</p>
+  </section>
+  <div class="help-mail">
+    <div><b>문의</b> 경기도식품안전정책지원단</div>
+    <a id="help-mail" href="#"></a>
+  </div>
+</dialog>
+<dialog id="sheet-phone" aria-label="휴대폰 도우미로 열기">
+  <div class="script-h"><span class="script-tag">응대 문구</span><strong style="font-size:17px">현장 보존 지시 · 전화</strong></div>
+  <div class="script" id="script-phone">
+    <p><span class="fill">○○시 식품위생과</span>입니다. 식중독 의심 신고가 접수되어 조사반이 곧 방문합니다.</p>
+    <p>도착할 때까지 보관하거나 사용 중인 식품은 버리거나 소독하는 등으로 현장을 훼손하지 마시고 그대로 보존해 주십시오.</p>
+    <p>보존식은 보관 기간(144시간)이 지나더라도 폐기하지 말고 보관해 주십시오.</p>
+  </div>
+  <div class="basis"><b>근거</b><button class="chip chip-guide" data-toast="지침 p.51 나. 출동 전 현장 보존 지시"><i>지침</i><span>p.51 나.</span></button><button class="chip chip-guide" data-toast="지침 p.58 보존식"><i>지침</i><span>p.58</span></button></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" data-copy-script="script-phone">문구 복사</button><button class="btn" onclick="this.closest('dialog').close()">닫기</button></div>
+</dialog>
+<dialog id="sheet-video" aria-label="검체 채취 영상" style="width:min(960px,94vw);padding:0;border:0;border-radius:14px">
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)"><strong>식중독 원인조사 검체 채취 퀵 가이드</strong><span class="spacer"></span><button class="btn btn-s" type="button" onclick="this.closest('dialog').close()">닫기</button></div>
+  <video id="video-el" controls preload="metadata" style="display:block;width:100%;max-height:75vh;background:#000"></video>
+  <div id="video-msg" class="note note-warn" style="margin:16px" hidden><span class="note-icon">!</span><div>영상 파일을 찾지 못했습니다. 프로토타입 폴더 안 <b>video</b> 폴더에 ‘식중독 원인조사 검체 채취 퀵 가이드.mp4’를 넣어 주세요.</div></div>
+</dialog>
+<dialog id="sheet-lref" aria-label="법령 후보 조문" style="max-width:720px"><div id="lref-body"></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="this.closest('dialog').close()">닫기</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/kb.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/usage.js"></script>
+<script src="js/store.js"></script>
+<script src="js/case.js"></script>
+<script src="js/parse-report.js"></script>
+<script src="js/appx.js"></script>
+<script src="js/law-refs.js"></script>
+<script src="js/laws.js"></script>
+<script src="js/causes.js"></script>
+<script src="js/help.js"></script>
+<script src="js/record.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/srv-config.js"></script>
+<script src="js/srv-sync.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/briefing.js"></script>
+<script src="js/hwpx.js"></script>
+<script>window.SUPPORT_MAIL = '';  /* 문의 메일 주소(지원단 대표 메일). 비워 두면 도움말에 '주소 확정 후 안내'로 표시 */</script>
+<script src="js/app-pc.js"></script>
+<script src="js/qa-demo.js" defer></script>
+<script src="js/ai-panel.js" defer></script>
+<script>
+// 출동 전에 볼 관계 법령: 지침 근거(조사 근거·현장 조사 때) + 12.4. 법령 자문 반영(조사 절차·거부·방해), 앞·뒤에 안내 문구
+document.getElementById('prep-law-list').innerHTML = LAWS.notice()
+  + `<p class="law-grp">조사 절차 <span class="small muted">현장 도착 때</span></p><div class="note note-warn" style="margin:6px 0"><span class="note-icon">!</span><div>${LAWS.PROC_WARN}</div></div>` + LAWS.PROC.map(LAWS.item).join('')
+  + `<p class="law-grp">조사 근거</p>` + LAWS.BASIS.map(LAWS.item).join('') + `<p class="law-grp">현장 조사 때</p>` + LAWS.FIELD.map(LAWS.item).join('')
+  + `<p class="law-grp">거부·방해할 때</p>` + LAWS.REFUSE.map(LAWS.item).join('') + LAWS.notice();
+document.getElementById('pc-disc').textContent = LAWS.NOTICE;
+{ const v = document.createElement('p'); v.className = 'ver-line'; v.id = 'ver-line'; v.textContent = CaseModel.verText(); document.getElementById('pc-disc').after(v); }
+</script>
+<script>
+// ---- 탭
+// 이용 지표(작업 C): 사건 안에만 셈
+const USE = Usage(() => window.CaseAPI && CaseAPI.cur, () => CaseAPI.save());
+function show(id) {
+  USE.step({ p1: 'pc-prep', p2: 'pc-field', p3: 'pc-report' }[id] || id);
+  if (id === 'p3' && window.autoLoadField) autoLoadField();   // 12.18. 같은 PC 현장 기록 자동 반영
+  if (id === 'p3' && typeof renderReport === 'function') renderReport();
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== id);
+  document.querySelector('.draft-bar').hidden = true;   // 초안 안내는 ② 보고서 3단계 머리줄에만 둔다
+  document.querySelectorAll('.pc-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === id)));   // 12.22. 사건 조회(마이페이지)에서는 메뉴 선택 없음
+  { const my = document.getElementById('btn-my'); if (my) my.setAttribute('aria-pressed', String(id === 'pl')); }
+  if (id === 'pl') renderCaseList();
+  document.body.classList.toggle('on-pl', id === 'pl');   // 사건 조회에서는 세부 단계 강조를 끔
+  document.title = { p1: '출동 전', p2: '현장조사', p3: '보고서', pl: '사건 조회' }[id] + ' · 식중독 대응 통합 지원시스템';
+  document.body.classList.toggle('on-field', id === 'p2');   // 12.22. 현장조사: 현장 화면이 남은 높이를 채움
+  footVis();
+  scrollTo(0, 0);
+  if (id === 'p2' && window.openField) openField();
+  if (window.AiNav) AiNav();
+}
+// 12.22. 메뉴(출동 전·현장조사·보고서)를 누르면 그 단계 화면(하던 세부 단계 그대로). 사건 조회는 머리줄 오른쪽 '마이페이지'
+// (12.18.에는 메뉴 제목 → 사건 조회였음). plTarget: '사건이 없습니다 → 사건 조회'처럼 갈 곳이 정해진 경우만, 아니면 진행 단계로 이어서 엶
+let plTarget = null;
+document.querySelectorAll('.pc-tab').forEach(t => t.addEventListener('click', () => enterPanel(t.dataset.tab)));
+document.getElementById('btn-my').addEventListener('click', () => { plTarget = null; show('pl'); });
+window.enterPanel = function (target) {   // 세부 단계로 바로 들어가기(시작 화면을 건너뜀)
+  try { sessionStorage.setItem('fp-started', '1'); } catch (e) { /* 무시 */ }
+  const W = document.getElementById('work'), N = document.getElementById('nocase'), c = window.CaseAPI && CaseAPI.cur;
+  if (W && N) { W.hidden = !c; N.hidden = !!c; }
+  show(target);
+};
+window.plGo = function (target) {   // 사건을 고른 뒤 그 메뉴의 첫 단계로(지금 사건이 없으면 그 메뉴로만)
+  enterPanel(target);
+  if (target === 'p1' && window.pcSub) pcSub('info');
+  if (target === 'p3' && window.rpSub) rpSub('fs-2');
+};
+document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) show(g.dataset.goto); });
+
+// ---- ② 보고서 탭(파일 불러오기·대조·보고서) 가상 데이터 시안
+// ---- 조사표 데이터(가상 사건). 추정율 = (O=2, X=1) × 가능성 점수(1~4) ÷ 8 × 100
+// src: 'auto' = 휴대폰 기록 파일 값, 'manual' = PC에서 직접 입력·수정한 값
+const R = (no, name, ox, score, sample, obs, method) => ({ no, name, ox, score, sample, obs, method, src: ox ? 'auto' : null });
+const rows = [
+  R('1-1','오염우려가 있는 원료 구입 및 처리','X',1,'','이상 없음','관찰'),
+  R('1-2','원료의 구입 및 입고관리에서 안전성 확보','X',1,'','이상 없음','기록 확인'),
+  R('1-3','용수사용 및 관리의 적정성','O',2,'조리용수(지하수)','지하수 소독장치 미작동','관찰', 50),
+  R('2-1','냉장, 냉동시설 관리의 적정성','X',1,'','온도 기준 이내','관찰'),
+  R('2-2','일반보관관리의 적정성','X',1,'','이상 없음','관찰'),
+  R('3-1','전처리 공정 및 작업의 적정성','X',2,'칼, 도마','칼·도마 구분 사용','관찰', 20),
+  R('3-2','해동 공정 및 작업의 적정성','X',1,'','이상 없음','면담'),
+  R('3-3','가열 공정 및 작업의 적정성','X',1,'','이상 없음','면담'),
+  R('3-4','보존/배식 공정 및 작업의 적정성','X',1,'보존식','보존식 144시간 보관','기록 확인'),
+  R('3-5','의도적 또는 우발적인 위해물질 혼입',null,null,'','',''),
+  R('3-6','보관·운반 용기 사용 또는 배관 등의 설치','X',1,'','이상 없음','관찰'),
+  R('3-7','세척, 소독제 사용 및 관리의 적정성','X',1,'','이상 없음','관찰'),
+  R('4-1','작업장 환경오염 여부','X',1,'','이상 없음','관찰'),
+  R('4-2','작업장 부대시설에 의한 오염 여부',null,null,'','',''),
+  R('5','기타',null,null,'','',''),
+];
+const tb = document.querySelector('#survey tbody');
+let editing = null, curF = 'all';
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function rate(ox, s) { return ox && s ? (ox === 'O' ? 2 : 1) * s / 8 * 100 : null; }
+function val(r, v) { const cls = r.src === 'manual' ? 'v-manual' : 'v-auto'; return v ? `<span class="${cls}">${esc(v)}</span>` : '<span class="muted">—</span>'; }
+// 제3장 Ⅲ 후속 조치·사후관리: 기준이탈(O) 항목의 유형만
+function renderAppx() {
+  const el = document.getElementById('appx-pc'); if (!el || !window.APPX) return;
+  const src = [{ pl: 1, rows: rowsOf(1) }, ...(typeof extraPlaces === 'function' ? extraPlaces() : [])];
+  const os = src.flatMap(p => (p.pl === curPl ? rows : p.rows).filter(r => r.ox === 'O').map(r => ({ ...r, tag: p.pl > 1 ? `장소${NO(p.pl)} ${r.no}` : r.no })));
+  const types = [...new Set(os.map(r => APPX.typeOf(r.no)))];
+  // 휴대폰 '현장 조치'에서 고른 값(기록 파일의 checks): 장소가 여럿이면 장소별로 표시
+  const pls = src.map(p => p.pl).filter(pl => svOf(pl));
+  const st = key => { const vs = pls.map(pl => { const x = (svOf(pl).checks || {})[key]; return x ? (pls.length > 1 ? `장소${NO(pl)} ` : '') + x.v : null; }).filter(Boolean);
+    return vs.length ? vs.map(v => `<span class="act-v ${/안 함/.test(v) ? 'no' : 'yes'}">${esc(v)}</span>`).join(' ') : '<span class="act-v none">기록 없음</span>'; };
+  const actLi = (items, keyOf) => items.map((x, i) => `<li><span>${x.t}${x.hold ? ' <span class="tag tag-hold">확인 중</span>' : ''}${x.nat ? ' ' + LAWS.natTag(x.nat) : ''}</span> ${st(keyOf(i))}</li>`).join('');
+  const COMMON = [{ t: '급식·영업 중단 권고', nat: 'stop' }, { t: '현장 보관 식재료 수거검사' }, { t: '식자재 공급업체 판매기록 확인' }, { t: '의심식품 잠정판매금지', nat: 'provisional' }];
+  const commonHtml = pls.length ? `<div class="ax-field"><h4>현장 조치 기록 <span class="small muted">휴대폰 · 공통 조치(지침 p.55 라.)</span></h4><ul class="act-list">${actLi(COMMON, i => 'act' + (i + 1))}</ul><p class="small muted act-note">${esc(KB.laws.ACT_NOTE || '')}</p></div>` : '';   // 12.23. 처분 방식(행정절차법)
+  const li = arr => arr.map(x => typeof x === 'string' ? `<li>${x}</li>` : `<li>${x.t}${x.hold ? ' <span class="tag tag-hold">확인 중</span>' : ''}${x.law ? ' ' + LawRef.chip(x.law) : ''}</li>`).join('');
+  el.innerHTML = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">현장 조치 기록 · 후속 조치 안내 <button class="qhelp" type="button" aria-label="설명 보기" data-help="조사표에서 기준이탈(O)로 고른 항목의 유형별 조치입니다. 원인이 확정된 것은 아니며, 현장 조치 기록은 현장 화면(휴대폰)에서 고른 값(함·안 함)을 불러와 보여 줍니다.">?</button></h3><span class="spacer"></span><button class="chip chip-guide" data-toast="표준업무 지침 제3장 Ⅲ. 식중독 추정 원인별 업무처리 요령 p.80~86"><i>지침</i><span>제3장 Ⅲ</span></button></div>
+`
+    + commonHtml
+    + (types.length ? types.map(k => { const a = APPX.T[k], nos = os.filter(r => APPX.typeOf(r.no) === k).map(r => r.tag).join(', ');
+      return `<div class="ax-type"><strong>${a.name}</strong> <span class="small muted">기준이탈 ${nos} · 제3장 Ⅲ ${a.page}</span>
+        ${pls.length ? `<div class="ax-field"><h5>현장에서 한 조치 <span class="small muted">휴대폰 기록</span></h5><ul class="act-list">${actLi(a.field.officer.filter(x => !x.dup), i => `ax-${k}-${i}`)}<li><span>영업자에게 현장 안내</span> ${st('axb-' + k)}</li></ul></div>` : ''}
+        <div class="ax-grid">
+          <div class="ax-col"><h4>담당 공무원 할 일</h4><h5>후속 조치</h5><ul>${li(a.follow.officer)}</ul><h5>검사 결과 회신 후 확인할 것 <span class="small muted">p.80 확인사항</span></h5><ul>${li(a.check || [])}</ul><h5>사후관리</h5><ul>${li(a.after.officer)}</ul></div>
+          <div class="ax-col"><h4>영업자 사후 안내문 <button class="btn btn-s" data-copy-ax="ax-${k}" style="float:right">복사</button></h4>
+            <div id="ax-${k}"><h5>후속 조치</h5><ul>${li(a.follow.biz)}</ul><h5>사후관리</h5><ul>${li(a.after.biz)}</ul></div></div>
+        </div></div>`; }).join('')
+      : '<p class="small" style="margin-top:10px">기준이탈(O) 항목이 없어 안내할 조치가 없습니다.</p>')
+    + '<p class="small" style="margin:12px 0 0"><a href="docs/guide-p87-88-norovirus.pdf" target="_blank">노로바이러스 의심 시: 감염자 관리·소독·구토물 처리(지침 p.87~88)</a></p>'
+    + confirmedHTML();
+}
+// 원인 확정 시 처분 기준(12.4. 법령 자문 4·종합 의견): 이 사건 시설에 해당하는 줄을 강조. 표시 범위는 시군 의견 수렴 후 확정
+function confirmedHTML() {
+  const c = window.CaseAPI && CaseAPI.cur, r = (c && c.report) || {}, pre = (c && c.pre) || {};
+  const biz = CaseModel.BIZ_TYPES.find(b => b.code === r.bizType), meal = CaseModel.isMeal(biz), witak = pre.mealType === '위탁';
+  const up = r.upjong || '', mine = !biz ? '' : meal ? (witak ? 'rest' : 'meal') : /^(8|9)/.test(up) || r.bizType === 'RES' ? 'rest' : /^[1-7]$|^10$/.test(up) ? 'mfg' : '';
+  return `<div class="conf-box"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h4 style="margin:0">원인으로 확정된 경우 처분 기준 <span class="small muted">참고</span></h4><button class="qhelp" type="button" aria-label="설명 보기" data-help="식중독 조사 결과 해당 시설에서 제공한 식품이 원인으로 확정된 경우의 처분 기준입니다(식품위생법 제4조제3호, 시행규칙 [별표 23] Ⅰ. 일반기준 14.). 행정처분까지 보여 줄지는 시군 의견 수렴 후 확정합니다. 처분 판단은 담당 부서가 합니다.">?</button><span class="spacer"></span><span class="tag tag-hold">시군 의견 수렴 후 확정</span></div>
+    <table class="conf-tbl"><tbody>${LAWS.CONFIRMED.map(x => `<tr class="${x.k === mine ? 'is-mine' : ''}"><th>${x.t}${x.k === mine ? ' <span class="small">· 이 사건</span>' : ''}</th><td>${x.v}<div class="small muted">${x.by}</div></td></tr>`).join('')}</tbody></table>
+    <ul class="conf-note">${LAWS.CONF_NOTE.map(t => `<li>${t}</li>`).join('')}</ul>${LAWS.notice()}</div>`;
+}
+// 보류 법령: 후보 조문 대화상자(js/law-refs.js)
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-lref]');
+  if (c) { const d = document.getElementById('sheet-lref'); document.getElementById('lref-body').innerHTML = LawRef.html(c.dataset.lref); if (!d.open) d.showModal(); return; }
+  const x = e.target.closest('#lref-body [data-ext]'); if (x) window.open(x.dataset.ext, '_blank', 'noopener');
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy-ax]'); if (!b) return;
+  const t = document.getElementById(b.dataset.copyAx).innerText.trim();
+  try { await navigator.clipboard.writeText(t); toast('영업자 안내문을 복사했습니다'); } catch (err) { toast('복사하지 못했습니다. 글을 직접 선택해 복사하세요'); }
+});
+function render(f = curF) {
+  tb.innerHTML = '';
+  rows.forEach((r, i) => {
+    const empty = !r.ox || !r.score, isO = r.ox === 'O';
+    if (f === 'empty' && !empty && editing !== i) return;
+    if (f === 'o' && !isO && editing !== i) return;
+    const tr = document.createElement('tr');
+    tr.className = editing === i ? 'is-edit' : empty ? 'is-empty' : isO ? 'is-o' : '';
+    if (editing === i) {
+      tr.innerHTML = `<td>${r.no}</td><td>${r.name}</td>
+        <td><span class="seg seg-s" data-ed="ox"><button data-v="O" aria-pressed="${r.ox === 'O'}">O</button><button data-v="X" aria-pressed="${r.ox === 'X'}">X</button></span></td>
+        <td><select data-ed="score" class="cell-in" aria-label="가능성 점수"><option value="">-</option>${[1,2,3,4].map(n => `<option ${r.score === n ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
+        <td class="num" data-ed="rate">${rate(r.ox, r.score) !== null ? rate(r.ox, r.score).toFixed(1) + '%' : '-'}</td>
+        <td><input data-ed="sample" class="cell-in" value="${esc(r.sample)}" placeholder="채취 위치"></td>
+        <td><input data-ed="obs" class="cell-in" value="${esc(r.obs)}" placeholder="관찰 결과"></td>
+        <td class="act"><button class="btn btn-primary btn-s" data-save="${i}">저장</button><button class="btn btn-s" data-cancel>취소</button></td>`;
+    } else {
+      const rt = rate(r.ox, r.score);
+      tr.innerHTML = `<td>${r.no}</td><td>${r.name}${r.src === 'manual' ? ' <span class="tag tag-manual">수정함</span>' : ''}</td>
+        <td>${val(r, r.ox)}</td><td class="num">${val(r, r.score)}</td>
+        <td class="num">${rt !== null ? rt.toFixed(1) + '%' : '-'}</td>
+        <td>${val(r, r.sample)}</td>
+        <td>${val(r, r.obs)}</td>
+        <td class="act"><button class="btn btn-s ${empty ? 'btn-primary' : ''}" data-edit="${i}">${empty ? '입력' : '수정'}</button></td>`;
+    }
+    tb.appendChild(tr);
+  });
+  renderAppx();
+  if (!tb.children.length) tb.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center;padding:18px">${f === 'empty' ? '빈칸이 없습니다' : 'O로 표시한 항목이 없습니다'}</td></tr>`;
+}
+tb.addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), cc = e.target.closest('[data-cancel]'), ox = e.target.closest('[data-ed="ox"] button');
+  if (ed) { editing = +ed.dataset.edit; render(); const f = tb.querySelector('.is-edit [data-ed="obs"]'); f && f.focus(); }
+  if (ox) { ox.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ox)); liveRate(); }
+  if (cc) { editing = null; render(); }
+  if (sv) saveRow(+sv.dataset.save);
+});
+tb.addEventListener('change', e => { if (e.target.matches('[data-ed="score"]')) liveRate(); });
+tb.addEventListener('keydown', e => {
+  if (editing === null) return;
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); saveRow(editing); }
+  if (e.key === 'Escape') { editing = null; render(); }
+});
+function readEdit() {
+  const tr = tb.querySelector('.is-edit'), on = tr.querySelector('[data-ed="ox"] [aria-pressed="true"]');
+  return { ox: on ? on.dataset.v : null, score: +tr.querySelector('[data-ed="score"]').value || null,
+    sample: tr.querySelector('[data-ed="sample"]').value.trim(), obs: tr.querySelector('[data-ed="obs"]').value.trim() };
+}
+function liveRate() { const v = readEdit(), r = rate(v.ox, v.score); tb.querySelector('.is-edit [data-ed="rate"]').textContent = r !== null ? r.toFixed(1) + '%' : '-'; }
+function saveRow(i) {
+  const v = readEdit(), r = rows[i];
+  if (!v.ox || !v.score) { toast('O/X와 점수를 모두 고르세요'); return; }
+  const changed = ['ox', 'score', 'sample', 'obs'].some(k => (r[k] ?? '') !== (v[k] ?? ''));
+  Object.assign(r, v); if (changed) r.src = 'manual';
+  editing = null; render(); updateLeft();
+  if (changed) toast(rows.every(x => x.ox && x.score) && !noCase() ? `${r.no} 항목을 저장했습니다. 빈칸을 모두 채웠습니다` : `${r.no} 항목을 저장했습니다`);
+  // 12.18. 마지막 빈칸 자동 이동 없앰: 아래 '보고서 미리보기로 →' 단추가 켜짐
+  if (changed && !svOf(curPl) && !noCase()) {   // 12.18. 기록 없는 장소에 처음 저장: 보고서 단계 직접 입력 기록을 만듦
+    const c = CaseAPI.cur;
+    surveys(c)[curPl] = { file: '보고서 단계 직접 입력', manual: true, importedAt: new Date().toISOString(), checks: {}, rows: rows.map(x => ({ ...x })), checkedAt: null };
+    showLoaded(svOf(curPl), curPl); setLock();
+  }
+  if (changed) persistSurvey();
+}
+// 12.18. 현장 기록 확인 '예시 사건으로 해 보기'(시연용): 기록이 없는 장소에 예시 조사표(가상 데이터)를 장소 기록으로 넣음. 나중에 현장 기록이 들어오면 바꿀지 물음
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-demo-rec]')) return;
+  if (noCase()) { CaseAPI.createExample().then(() => setTimeout(() => { show('p3'); const b = document.querySelector('[data-demo-rec]'); if (b) b.click(); }, 300)); return; }   // 사건이 없으면 예시 사건부터 접수
+  if (svOf(curPl) && !confirm(`${CaseAPI.cur.places.length > 1 ? '장소 ' + NO(curPl) + ' ' : ''}지금 조사표를 예시 조사표(시연용 · 가상 데이터)로 바꿉니다. 지금 입력한 내용은 지워집니다. 계속할까요?`)) return;
+  const c = CaseAPI.cur;
+  surveys(c)[curPl] = { file: '예시 조사표(시연용)', manual: true, example: true, importedAt: new Date().toISOString(), checks: {}, rows: structuredClone(DEMO).map(r => r.ox ? r : { ...r, ox: 'X', score: 1, obs: '이상 없음', method: '관찰', src: 'auto' }), checkedAt: null };   // 12.18. 시연용 예시는 15칸 모두 채움(빈 칸 없음)
+  loadPlace(curPl, true); persistSurvey();   // true: 화면의 빈 표를 먼저 저장하지 않음
+  if (typeof renderReport === 'function') renderReport();
+  toast(`장소 ${NO(curPl)}에 예시 조사표를 넣었습니다(시연용)`);
+});
+document.querySelectorAll('#filter button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  curF = b.dataset.f; editing = null; render();
+}));
+function updateLeft() {
+  const n = rows.filter(r => !r.ox || !r.score).length;
+  document.getElementById('left').textContent = n;
+  // 12.18. 확인 체크 삭제: 기록이 있는 장소는 빈칸이 0이면 확인 완료, 빈칸이 생기면 확인 풀림
+  if (typeof svOf === 'function' && svOf(curPl) && (n === 0) !== paperDone) { paperDone = n === 0; agree.checked = paperDone; persistSurvey(); setLock(); if (paperDone) showLoaded(svOf(curPl), curPl); }
+  gate();
+}
+const agree = document.getElementById('agree'), go = document.getElementById('go'), msg = document.getElementById('foot-msg');
+function gate() {
+  const n = +document.getElementById('left').textContent;
+  go.disabled = n > 0;
+  msg.textContent = n > 0 ? `빈칸 ${n}개를 채우면 보고서를 만들 수 있습니다.` : '보고서를 만들 수 있습니다.';
+  const lm = document.getElementById('left-msg'); if (lm) lm.textContent = n > 0 ? '빈칸을 모두 채우면 보고서가 열립니다' : '빈칸이 없어 확인을 마쳤습니다';
+  navUpd();
+}
+// 12.18. 단계 이동 단추. 다음: 이 장소 빈칸 0 → (확인 전 장소가 있으면) 그 장소로 / (모두 마치면) 보고서 미리보기로
+function navUpd() { try { navUpd0(); } catch (e) { if (!(e instanceof ReferenceError)) throw e; } }   // 첫 그리기 때는 아래 함수가 아직 없을 수 있음
+function navUpd0() {
+  const nx = document.getElementById('nav-next'), m = document.getElementById('nav-msg'); if (!nx) return;
+  const n = +document.getElementById('left').textContent, none = typeof noCase === 'function' && noCase();
+  const wait = typeof pendingPlaces === 'function' ? pendingPlaces().filter(pl => pl !== curPl) : [];
+  if (none) { nx.disabled = true; nx.textContent = '보고서 미리보기로 →'; m.textContent = '사건 없음'; return; }
+  if (n > 0) { nx.disabled = true; nx.textContent = '보고서 미리보기로 →'; m.innerHTML = `빈칸 <b>${n}</b>개 <button class="btn btn-s btn-ghost" type="button" data-only-empty>빈칸만 보기</button>`; return; }
+  nx.disabled = false;
+  if (wait.length) { nx.textContent = `장소 ${NO(wait[0])} 기록 확인으로 →`; m.textContent = `남은 장소 ${wait.map(pl => NO(pl)).join(', ')}`; }
+  else { nx.textContent = '보고서 미리보기로 →'; m.textContent = ''; }
+}
+document.getElementById('nav-next').addEventListener('click', () => { if (!document.getElementById('nav-next').disabled) go.click(); });
+document.getElementById('nav-prev').addEventListener('click', () => { show('p1'); const t = document.querySelector('[data-sub-go="prep"]'); if (t) t.click(); });
+let paperDone = false, dropAgain = false;
+// 보고서는 장소 ①과, 기록 파일을 불러온 다른 장소의 대조를 모두 마쳐야 열린다
+function setLock() {
+  const ready = typeof reportReady === 'function' ? reportReady() : paperDone;
+  const lk = document.getElementById('lock-report'); lk.classList.toggle('is-locked', !ready);
+  document.getElementById('dl-report').disabled = !ready; document.getElementById('copy12').disabled = !ready;
+  document.querySelector('#dl-report-sub b').hidden = ready;
+  if (!document.getElementById('p3').hidden && typeof renderReport === 'function') renderReport();
+  // 진행 순서 표시: 1 파일, 2 대조, 3 보고서
+  const loaded = typeof svOf === 'function' && !!svOf(1);
+  document.getElementById('st-2').classList.toggle('done', ready);   // 12.18. 'cur'는 지금 보는 단계(rpSub), 'done'은 진행
+  const S = (id, cls, txt) => { const el = document.getElementById(id); el.classList.remove('is-cur', 'is-done', 'is-wait'); el.classList.add(cls); el.querySelector('.flow-st').textContent = txt; };
+  S('fs-1', loaded ? 'is-done' : 'is-cur', loaded ? '완료' : '지금 할 단계');
+  S('fs-2', ready ? 'is-done' : 'is-cur', ready ? '완료' : '지금 할 단계');
+  S('fs-3', ready ? 'is-cur' : 'is-wait', ready ? '지금 할 단계' : '빈칸을 채우면 열림');
+  // 1단계 완료: 불러온 파일 요약만 남기고 불러오기 칸은 접음
+  const pls = (window.CaseAPI && CaseAPI.cur ? CaseAPI.cur.places : []).map((p, i) => i + 1).filter(pl => svOf(pl));
+  document.getElementById('fs1-sum').innerHTML = pls.map(pl => { const v = svOf(pl), n = (v.rows || []).filter(r => r.ox && r.score).length;
+    return `<div><span class="tag tag-ok">${v.manual ? '직접 입력' : '불러옴'}</span> ${pls.length > 1 || pl > 1 ? '장소 ' + NO(pl) + ' · ' : ''}<b>${esc(v.example ? '예시 조사표(시연용)' : v.manual ? '보고서 단계 직접 입력' : v.file)}</b> <span class="muted">· 조사표 ${n}/15</span></div>`; }).join('');
+  document.getElementById('fs1-done').hidden = !loaded;
+  footVis();
+  const wait = typeof pendingPlaces === 'function' ? pendingPlaces() : [];
+  const n = +document.getElementById('left').textContent;
+  document.getElementById('lock-reason').textContent = n && wait.includes(curPl) ? `빈칸 ${n}개` : wait.length ? `확인 전 장소 ${wait.map(pl => NO(pl)).join(', ')}` : (n ? `빈칸 ${n}개` : '확인 전');
+  if (typeof renderPlaceTabs === 'function') renderPlaceTabs();
+  updReq(); navUpd();
+}
+// 12.18. 보고서 단계 '검체검사 의뢰서 초안' 카드 삭제(사용자 결정). 의뢰서 만드는 코드(requestData 등)는 남김
+function updReq() {}
+const NO = n => '①②③④⑤⑥⑦⑧⑨'[n - 1] || String(n);
+// 도움말: 머리줄 오른쪽. 문의 메일은 window.SUPPORT_MAIL 한 곳에서 정함
+(function () {
+  const a = document.getElementById('help-mail'), m = window.SUPPORT_MAIL;
+  if (m) { a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('[식중독 대응 통합 지원시스템] 문의'); a.textContent = m; }
+  else { a.removeAttribute('href'); a.textContent = '메일 주소 확정 후 안내'; }
+  const hd = document.getElementById('sheet-help');
+  const helpTab = k => { hd.querySelectorAll('[data-help-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.helpTab === k))); hd.querySelectorAll('[data-help-pane]').forEach(p => { p.hidden = p.dataset.helpPane !== k; }); };
+  hd.addEventListener('click', e => { const t = e.target.closest('[data-help-tab]'); if (t) helpTab(t.dataset.helpTab); });
+  document.getElementById('btn-help').addEventListener('click', () => { helpTab('about'); hd.showModal(); });   // 12.23. 열 때마다 시스템 소개부터
+})();
+document.addEventListener('click', e => { if (e.target.closest('[data-only-empty]')) document.querySelector('#filter [data-f=empty]').click(); });
+// ---- 12.18. 사건 조회 목록 ----
+function caseStage(c) {
+  if (c.status === '마무리') return '마무리';
+  const R = c.result; if (R && (R.verdict || R.agent || Object.keys(R.kinds || {}).length)) return '검사 결과';
+  const sv = c.surveys || {}; if (Object.keys(sv).some(k => sv[k] && sv[k].file)) return '보고서';
+  try { for (let i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || '').startsWith('fp-m:' + c.caseId + ':')) return '현장조사'; } catch (e) { /* 무시 */ }   // 12.22. 현장 기록이 있고 보고서에 아직 안 들어감
+  return '출동 전';
+}
+const plTm = t => { if (!t) return ''; const v = String(t), z = n => String(n).padStart(2, '0');
+  if (/T.*(Z|[+-]\d\d:?\d\d)$/.test(v)) { const d = new Date(v); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. ${z(d.getHours())}:${z(d.getMinutes())}`; }
+  const m = v.match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/); return m ? `${m[1]}. ${+m[2]}. ${+m[3]}. ${m[4]}:${m[5]}` : v.slice(0, 10); };
+let plSt = '';
+window.renderCaseList = async function () {
+  if (!window.CaseAPI) return;
+  await CaseAPI.ensureNos();
+  const cur = CaseAPI.cur, q = (document.getElementById('pl-q').value || '').trim();
+  const list = (await CaseAPI.list()).map(c => cur && c.caseId === cur.caseId ? cur : c)
+    .sort((a, b) => String(b.report.reportedAt || b.createdAt || '').localeCompare(String(a.report.reportedAt || a.createdAt || '')));
+  const rows = list.filter(c => { const st = caseStage(c), bz = CaseModel.BIZ_TYPES.find(b => b.code === c.report.bizType);
+    if (plSt === '마무리' && st !== '마무리') return false; if (plSt === '진행' && st === '마무리') return false;
+    return !q || `${c.caseNo || ''} ${bz ? bz.label + ' ' + bz.group : ''}`.includes(q); });
+  document.getElementById('pl-body').innerHTML = rows.length ? rows.map(c => {
+    const bz = CaseModel.BIZ_TYPES.find(b => b.code === c.report.bizType), st = caseStage(c), on = cur && c.caseId === cur.caseId;
+    return `<tr data-case="${esc(c.caseId)}" tabindex="0" class="${on ? 'is-cur' : ''}">
+      <td><b class="pl-no">${esc(c.caseNo || c.caseId)}</b>${on ? ' <span class="tag tag-ok">지금 사건</span>' : ''}${c.practice ? ' <span class="tag">연습</span>' : ''}</td>
+      <td>${c.report.reportedAt ? esc(plTm(c.report.reportedAt)) : '<span class="muted">-</span>'}</td>
+      <td>${esc(bz ? bz.label : '시설 미정')}</td>
+      <td class="num">${c.report.patients ?? '-'} / ${c.report.consumers ?? '-'}</td>
+      <td><span class="pl-st" data-st="${esc(st)}">${esc(st)}</span></td>
+      <td class="muted">${esc(plTm(c.updatedAt || c.createdAt))}</td>
+      <td><button class="icon-btn pl-del" type="button" data-del="${esc(c.caseId)}" aria-label="사건 ${esc(c.caseNo || c.caseId)} 지우기" title="지우기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></td></tr>`; }).join('')
+    : `<tr><td colspan="7" class="pl-none">${list.length ? '조건에 맞는 사건이 없습니다' : '사건이 없습니다'}</td></tr>`;
+};
+// 12.22. 사건을 누르면 그 사건의 진행 단계로 이어서 엶(출동 전: 사건 정보 필수 칸이 비면 사건 정보, 아니면 출동 준비 / 현장조사 / 보고서: 현장 기록 확인 / 검사 결과·마무리: 3단계)
+function resumeOf(c) {
+  const st = caseStage(c), r = c.report || {};
+  if (st === '출동 전') return ['p1', r.bizType && r.firstSymptomAt && r.water ? 'prep' : 'info'];
+  if (st === '현장조사') return ['p2'];
+  if (st === '보고서') return ['p3', 'fs-2'];
+  return ['p3', 'fs-4'];
+}
+async function plOpen(id) {
+  if (!CaseAPI.cur || CaseAPI.cur.caseId !== id) await CaseAPI.open(id);
+  if (plTarget) { plGo(plTarget); plTarget = null; return; }
+  const [p, k] = resumeOf(CaseAPI.cur); enterPanel(p);
+  if (p === 'p1' && k) pcSub(k); if (p === 'p3' && k) rpSub(k);
+}
+document.getElementById('pl-body').addEventListener('click', async e => {
+  const del = e.target.closest('[data-del]'); if (del) { e.stopPropagation(); await CaseAPI.del(del.dataset.del); renderCaseList(); return; }
+  const tr = e.target.closest('tr[data-case]'); if (tr) plOpen(tr.dataset.case); });
+document.getElementById('pl-body').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-case]'); if (tr && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('[data-del]')) { e.preventDefault(); plOpen(tr.dataset.case); } });
+document.getElementById('pl-st').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b) return; plSt = b.dataset.st;
+  document.querySelectorAll('#pl-st [data-st]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderCaseList(); });
+document.getElementById('pl-q').addEventListener('input', () => renderCaseList());
+// 12.18. 처음 열면 사건 조회(출동 전 메뉴)부터
+window.showStart = () => { plTarget = null; show('pl'); };
+{ const o = window.onCaseOpen; window.onCaseOpen = c => { if (o) o(c); if (!document.getElementById('pl').hidden) setTimeout(renderCaseList, 0); }; }
+document.getElementById('steps').addEventListener('click', e => { const li = e.target.closest('[data-go]'); if (!li) return; if (document.getElementById('p3').hidden) show('p3'); rpSub(li.dataset.go); });
+// 12.18. 보고서 단계도 출동 전처럼 한 화면에 한 단계만(아래로 내려가지 않고 바뀜)
+function rpSub(id, top) {
+  if (!['fs-2', 'fs-3', 'fs-4'].includes(id)) id = 'fs-2';
+  ['fs-2', 'fs-3', 'fs-4'].forEach(k => { const el = document.getElementById(k); if (el) el.hidden = k !== id; });
+  { const L = [...document.querySelectorAll('#steps [data-go]:not([hidden])')], i = L.findIndex(li => li.dataset.go === id); L.forEach((li, j) => { const on = j === i; li.classList.toggle('cur', on); li.classList.toggle('past', j < i); if (on) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
+  try { sessionStorage.setItem('fp-rp', id); } catch (e) { /* 무시 */ }
+  if (id === 'fs-3' && typeof renderReport === 'function') try { renderReport(); } catch (e) { if (!(e instanceof ReferenceError)) throw e; }
+  if (top !== false) scrollTo(0, 0);
+}
+window.rpSub = rpSub;
+document.addEventListener('click', e => { const b = e.target.closest('[data-rp-go]'); if (b) rpSub(b.dataset.rpGo); });
+document.getElementById('rep-more').addEventListener('click', () => {
+  const c = document.getElementById('rep-clip'), b = document.getElementById('rep-more'), open = c.classList.toggle('is-clip') === false;
+  b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기 ▴' : '펼치기 ▾';
+  if (!open) document.getElementById('rep-bar').scrollIntoView({ block: 'start' });
+});
+try { rpSub(sessionStorage.getItem('fp-rp') || 'fs-2', false); } catch (e) { rpSub('fs-2', false); }
+// 아래 '대조 완료' 막대는 ② 보고서 탭에서 대조를 마치기 전까지만 보임
+function footVis() {
+  document.getElementById('foot').style.display = 'none';   // 마지막 빈칸을 채우면 바로 넘어가므로 아래 막대는 쓰지 않음(12.18. 체크 삭제)
+}
+go.addEventListener('click', () => {
+  paperDone = true; const d = new Date();
+  if (curPl === 1) document.getElementById('checked-at').textContent = `확인 완료 ${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  persistSurvey(); setLock();
+  const nx = pendingPlaces()[0];
+  if (nx) { loadPlace(nx); toast(`장소 ${NO(nx)} 현장 기록도 확인하세요`); }
+  else { renderReport(); rpSub('fs-3'); toast('확인을 마쳤습니다. 보고서 미리보기가 열렸습니다'); }
+});
+let curPl = 1;
+render('all'); updateLeft(); setLock();
+
+// ---- 환경조사 결과 보고서: 사건 정보 + 조사표로 값을 만들고, 미리보기와 HWPX에 같이 쓴다(M5)
+const KIND = { '1-3': 'w', '3-1': 't', '3-6': 't', '3-7': 't', '4-1': 't', '4-2': 't', '5': 'h' };   // 그 밖은 식품(보존식 포함)
+function ymd(t) { const m = String(t || '').match(/(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? `${m[1]}. ${+m[2]}. ${+m[3]}.` : ''; }
+function reportData() {
+  const c = window.CaseAPI && CaseAPI.cur, r = (c && c.report) || {}, pre = (c && c.pre) || {};
+  const biz = CaseModel.BIZ_TYPES.find(b => b.code === r.bizType), meal = CaseModel.isMeal(biz);
+  const w = r.water || '';
+  const vals = {
+    biz: biz ? (biz.group.includes(biz.label) ? biz.group : `${biz.group} (${biz.label})`) : (r.industry || ''),
+    servings: meal && pre.servings ? pre.servings : '', cooks: meal && pre.cooks ? pre.cooks : '',
+    mealType: meal && pre.mealType ? pre.mealType : '직영, 위탁, 운반',
+    water: `${/상수도/.test(w) ? '■' : '□'} 상수도  ${/지하수/.test(w) ? '■' : '□'} 지하수`,
+    firstSymptom: ymd(r.firstSymptomAt), reported: ymd(r.reportedAt), investigated: ymd(r.investigatedAt),
+    consumers: r.consumers ?? '', patients: r.patients ?? '', deaths: r.deaths ?? '', foods: (r.foods || []).join(', '),
+  };
+  const narr = String(r.narrative || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => /^[○\-·※]/.test(x) ? x : '○ ' + x);
+  // 현장조사 결과: 관찰 결과 문장 + 채취 문장(휴대폰과 같은 규칙), 현장 조치
+  const result = [], R1 = rowsOf(1);
+  const lines = rs => rs.map(x => { const t = []; if (x.obs) t.push(x.obs.replace(/\s+/g, ' ').trim()); if (x.sample) t.push(`${x.sample}에서 검체를 채취함.`);
+    return t.length ? `○ ${x.name}: ${t.join(' ')}` : null; }).filter(Boolean);
+  R1.forEach(x => { const t = []; if (x.obs) t.push(x.obs.replace(/\s+/g, ' ').trim()); if (x.sample) t.push(`${x.sample}에서 검체를 채취함.`);
+    if (t.length) result.push(`○ ${x.name}: ${t.join(' ')}`); });
+  const acts = Object.values((svOf(1) || {}).checks || {}).filter(k => /^현장 조치/.test(k.label) && (k.v === '함' || k.v === '안내함')).map(k => '  - ' + k.label.replace(/^현장 조치 · /, ''));
+  if (acts.length) result.push('○ 조치사항', ...acts);
+  // 검체 의뢰 내역: 섭취음식물 + 조사표 채취 위치로 자동 초안 → 보고서 미리보기에서 담당자가 고친 값(c.samp)을 우선
+  const S = sampleSet(1);
+  // 검체 수거 건수 한 줄(환경조사 결과보고서 작성매뉴얼 p.8 작성 예시 1, p.35 모범사례). 품목은 '검체 의뢰 내역' 칸에
+  { const n = sampleCount(S); if (n) result.push(`○ 검체 수거: ${n}(품목은 검체의뢰내역 참고)`); }
+  Object.assign(vals, rowVals('', S));
+  const snote = ['※ 섭취음식물과 조사표 채취 위치로 만든 초안이며, 실제 검체 수와 역학조사반 의뢰분(인체검체 등)을 확인해 고칠 것'];
+  if (S.h.list.length) snote.push('· 인체검체: ' + S.h.list.map(x => x.name).join(', '));
+  Object.assign(vals, surveyVals(R1));
+  // 추가조사 결과: 기록 파일을 불러온 장소 ② 이상을 한 칸에 모음(장소별로 머리말)
+  const ex = extraPlaces(), adRes = [], adRows = [], t12 = [];
+  ex.forEach(({ pl, kind, rows: rs }) => { adRes.push(`[장소 ${NO(pl)} ${kind}]`, ...lines(rs));
+    const ac = Object.values((svOf(pl) || {}).checks || {}).filter(k => /^현장 조치/.test(k.label) && (k.v === '함' || k.v === '안내함')).map(k => '  - ' + k.label.replace(/^현장 조치 · /, ''));
+    if (ac.length) adRes.push('○ 조치사항', ...ac);
+    const Sx = sampleSet(0, rs, S), nx = sampleCount(Sx); if (nx) adRes.push(`○ 검체 수거: ${nx}`);
+    // 보고관리시스템 ⑫ 조치사항: 추가 조사 장소의 검체·조치도 함께(12.4.)
+    t12.push(`[장소 ${NO(pl)} ${kind}] ` + [sampleSummary(Sx).length ? sampleSummary(Sx).join(', ') + ' 채취 및 검사 의뢰' : '', ...ac.map(t => t.replace(/^  - /, ''))].filter(Boolean).join(', '));
+    adRows.push(...rs); });
+  const AS = sampleSet(0, adRows, S);
+  Object.assign(vals, { ad_kind: '' }, rowVals('ad_', AS));   // 영업의 종류는 한글에서 직접 기입(장소 종류와 다름)
+  // 추정 원인 후보(지침 제3장 Ⅲ p.80): 휴대폰에서 고른 관찰 결과 보기 기준. 보고서 추정사유 칸에 회색으로 넣고 담당자가 다시 작성
+  const causeSrc = [[1, R1], ...ex.map(e => [e.pl, e.rows])].flatMap(([pl, rs]) => rs.filter(x => x.obsL && x.obsL.length).map(x => [pl > 1 ? `장소${NO(pl)} ${x.no}` : x.no, x.obsL, x.no]));
+  const cby = {};
+  causeSrc.forEach(([tag, l, no]) => Causes.of(no, l).forEach(c => { (cby[c] = cby[c] || []).push(tag); }));
+  const cause = Object.keys(cby).length ? ['[추정 원인 후보 · 지침 제3장 Ⅲ p.80 · 담당자가 확인해 다시 작성]', ...Object.keys(Causes.C).filter(c => cby[c]).map(c => `○ ${Causes.label(c)}(조사표 ${cby[c].join(', ')})`)] : [];
+  cause.unshift(...resultLines(window.CaseAPI && CaseAPI.cur));   // 검사 결과 초안(작업 D)을 맨 앞에
+  // 종사자 위생 상태: 휴대폰 ② 조리종사자(wk1~5) 선택값(작성매뉴얼 p.8: 특별히 기술할 사항 위주, 없으면 '특이사항 없음')
+  const hygiene = (() => { const ck = (svOf(1) || {}).checks || {}, v = k => ck[k] && ck[k].v;
+    const W = [['wk1', '건강진단·최근 1주일 건강상태'], ['wk2', '손 상처·화농성 질환·유행성 질환'], ['wk3', '최근 1개월 국내외 여행 이력'], ['wk4', '개인위생·작업복 착용·청결'], ['wk6', '감염자(질환자) 조리 종사']];   // wk6·wk7: 12.7. 시설·사람 조사
+    const done = W.filter(([k]) => v(k)), bad = done.filter(([k]) => v(k) === '문제 있음');
+    if (!done.length) return [];
+    const out = bad.map(([, t]) => `○ ${t}: 문제 있음(내용 기재)`);
+    const okT = done.filter(([k]) => v(k) === '이상 없음').map(([, t]) => t);
+    if (!bad.length && done.filter(([k]) => k !== 'wk6').length === W.length - 1) out.push(`○ 특이사항 없음(${okT.join(', ')} 확인)`);
+    else if (okT.length) out.push(`○ ${okT.join(', ')}: 이상 없음`);
+    if (v('wk7') === '있음') out.push('○ 최근 신규 투입 종사자 있음');
+    if (v('wk5') === '함') out.push('○ 종사자 인체검체 채취(보건소 역학조사반)');
+    return out; })();
+  // 섭취음식물: 식단(끼니별 한 줄)이 있으면 '○ 6/12 중식: …' 줄로(작성매뉴얼 p.6 '집단시설은 식단표 정리', p.17 모범사례), 없으면 섭취식품
+  const foodsL = (r.menu || []).length ? r.menu.map(l => '○ ' + String(l).replace(/^○\s*/, '')) : [(r.foods || []).join(', ')];
+  const lists = { foods: foodsL, narr, hygiene: hygiene.length ? hygiene : [''], result, snote, ad_res: adRes, cause, t12: t12.filter(t => !/\] $/.test(t)) };
+  ['sf', 'sw', 'st'].forEach(k => ['i', 't', 'o'].forEach(x => { lists[`${k}_${x}`] = vals[`${k}_${x}`]; lists[`ad_${k}_${x}`] = vals[`ad_${k}_${x}`]; }));
+  return { vals, lists, samples: S, extra: ex };
+}
+// 조사표 붙임 값(원인인자별 6칸)
+// ---- 검체 의뢰 내역(보고서 '검체의뢰내역'과 검체검사 의뢰서가 같이 씀)
+// 근거: 작성매뉴얼 p.9(검사 의뢰 항목은 시도 여건에 따라 다르므로 속(종)명 기재 권장)·p.18·p.35 작성 예시,
+//       표준업무 지침 p.58 가.(보존식·섭취식품, 음용수, 환경검체), p.59 바.(원칙 식중독균 30종, 감시원이 조정 가능)
+const SK = { f: '식품', dw: '음용수', cw: '조리용수', t: '조리기구 등' };
+const TEST10 = '식중독균 10종\n(병원성대장균, 살모넬라균, 세균성이질균, 비브리오균, 캄필로박터균, 황색포도알균, 바실러스 세레우스, 클로스트리디움 퍼프린젠스, 리스테리아 모노사이토제네스, 여시니아 엔테로콜리티카)';
+const TEST30 = '식중독균 30종(세균 18종, 바이러스 7종, 원충 5종)';
+const SDEF = { f: TEST10, dw: '대장균, 살모넬라', cw: '먹는물 8항목', t: TEST10 };   // 기본값 = 서식 예시(예시A) 문구
+const ORG = '경기도 보건환경연구원';
+const ENV_RE = /칼|도마|행주|집게|가위|국자|식기|식판|숟가락|젓가락|찬기|용기|바트|반찬통|팬|싱크대|손잡이|문고리|변기|화장실|바닥|배수구|장난감|교구|의자|매트|세면대|조리기구|조리도구|종사자 ?손|도말/;
+const FOOD_RE = /식재료|원료|음식|보존식|식품|반찬|김치|달걀|계란/;
+// 채취 위치 한 개를 종류로 나눔(원인인자 맥락을 먼저 보고, 낱말로 보정)
+function sKind(no, item) {
+  const k = KIND[no] || 'f';
+  if (k === 'h') return 'h';
+  if (k === 'w') return /손잡이/.test(item) ? 't' : (/정수기|음용|먹는물|생수|식수/.test(item) ? 'dw' : 'cw');
+  if (/수도꼭지/.test(item)) return 't';
+  if (k === 't') return FOOD_RE.test(item) && !ENV_RE.test(item) ? 'f' : 't';
+  return ENV_RE.test(item) ? 't' : 'f';
+}
+function sName(k, item) {
+  if (k === 'dw') return /정수기$/.test(item) ? item + '물' : (/물$/.test(item) ? item : `음용수(${item})`);
+  if (k === 'cw') return /용수|지하수|수돗물|상수도|원수/.test(item) ? item : `조리용수(${item})`;
+  return item;
+}
+// 자동 초안: 장소 ①은 섭취음식물(집단급식소는 보존식)을 식품 검체로 먼저 넣음
+function autoSamples(rs, withFoods) {
+  const c = window.CaseAPI && CaseAPI.cur, r = (c && c.report) || {};
+  const meal = CaseModel.isMeal(CaseModel.BIZ_TYPES.find(b => b.code === r.bizType));
+  const o = { f: [], dw: [], cw: [], t: [], h: [], missing: [] }, add = (k, x) => { if (x && !o[k].includes(x)) o[k].push(x); };
+  if (withFoods) (r.foods || []).forEach(f => add('f', meal ? `보존식(${f})` : f));
+  rs.filter(x => x.sample).forEach(x => String(x.sample).split(/\s*[,，·/]\s*|\s+및\s+/).map(t => t.trim()).filter(Boolean).forEach(it => {
+    if (/위치 미입력/.test(it)) { if (!o.missing.includes(x.no)) o.missing.push(x.no); return; }   // 채취함만 고르고 위치를 안 적은 항목은 검체 목록에서 뺌
+    const k = sKind(x.no, it);
+    if (k === 'f' && o.f.length && /^보존식(\s*전체)?$/.test(it)) return;   // 메뉴별 보존식으로 이미 들어감
+    add(k, sName(k, it)); }));
+  return o;
+}
+const parseItems = str => String(str || '').split(/\s*[,，]\s*/).map(t => t.trim()).filter(Boolean).map(t => { const m = t.match(/^(.*?)\s*(\d+)\s*(건|명)?$/); return m && m[1] ? { name: m[1], n: +m[2] } : { name: t, n: 1 }; });
+// pl=1이면 장소 ① 기준(담당자 수정값 우선). rs·base를 주면 추가조사 장소용(검사항목·기관은 ①과 같게)
+// 기본 검사항목(10종 등) 밖의 원인물질(쿠도아·노로바이러스 등)을 섭취식품으로 골라 '*원인물질' 줄로 덧붙임. 근거: 지침 [별표 1] 30종, p.59 바.
+const plainTest = t => String(t || '').replace(/\n\*[\s\S]*$/, '');
+function extraTests(k, list, r) {
+  if (typeof Agents === 'undefined' || !list.length) return '';
+  const h = CaseModel.incubation(r), off = Agents.rank({ h, sym: r.symptoms || [], foods: r.foods || [], water: r.water || '' }).off;
+  const by = new Map();
+  if (k === 'f') list.forEach(x => Agents.testsFor(x.name.replace(/^보존식\(|\)$/g, ''), off).forEach(T => by.set(T.t, (by.get(T.t) || []).concat(x.name.replace(/^보존식\(|\)$/g, '')))));
+  if (k === 'cw' && /지하수/.test(r.water || '') && !off.some(a => a.k === 'NV')) by.set('노로바이러스', ['지하수']);
+  // 보여 준 추가 검사를 사건에 기록(작업 B-5 shown.tests). 저장은 다음 자동 저장 때
+  { const c = window.CaseAPI && CaseAPI.cur; if (c) { c.shown = c.shown || {}; const t = [...new Set([...(c.shown.tests || []).filter(x => x.k !== k), ...[...by.keys()].map(t => ({ k, t }))].map(JSON.stringify))].map(JSON.parse);
+    if (JSON.stringify(t) !== JSON.stringify(c.shown.tests || [])) { c.shown.tests = t; c.shown.kb = KB.version; } } }
+  return [...by.keys()].map(t => `\n*${t}`).join('');   // 식품명은 붙이지 않음(12.4. 사용자 결정)
+}
+function sampleSet(pl, rs, base) {
+  const c = window.CaseAPI && CaseAPI.cur, ed = (pl === 1 && c && c.samp) || {}, r = (c && c.report) || {};
+  const auto = autoSamples(rs || rowsOf(1), pl === 1), out = {};
+  ['f', 'dw', 'cw', 't', 'h'].forEach(k => { const e = ed[k] || {};
+    const items = e.items !== undefined ? e.items : auto[k].join(', ');
+    const list = parseItems(items), userT = !base && e.test !== undefined;
+    const test = userT ? e.test : plainTest(base ? base[k].test : (SDEF[k] || '')) + extraTests(k, list, r);
+    out[k] = { items, list, test, org: base ? base[k].org : (e.org !== undefined ? e.org : ORG), edited: e.items !== undefined }; });
+  out.missing = auto.missing;
+  return out;
+}
+const CIR = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+const label = x => x.n > 1 ? `${x.name} ${x.n}건` : x.name;
+const orgLines = arr => [...new Set(arr.filter(Boolean))].flatMap(o => { const i = o.indexOf(' '); return i > 0 ? [o.slice(0, i), o.slice(i + 1)] : [o]; });
+// 서식 2-2-1 한 줄(식품 / 음용수(음용수+조리용수) / 조리기구 등). 의뢰 건이 없으면 검사의뢰항목·검사기관도 빈칸
+function rowVals(px, S) {
+  const v = {};
+  [['sf', ['f'], '식품', '      '], ['sw', ['dw', 'cw'], '음용수', '    '], ['st', ['t'], '조리기구', '  ']].forEach(([key, ks, name, pad]) => {
+    const has = ks.filter(k => S[k].list.length), all = has.flatMap(k => S[k].list), n = all.reduce((a, x) => a + x.n, 0);
+    const nm = key === 'sw' && has.length ? has.map(k => SK[k]).join('·') : key === 'st' && all.some(x => /손잡이|화장실|문고리|변기|바닥|배수구|장난감|교구|의자|세면대|수도꼭지|매트|종사자/.test(x.name)) ? '조리기구 등' : name;
+    v[`${px}${key}_h`] = n ? `■ ${nm}  ${n}건` : `□ ${name}${pad}건`;
+    v[`${px}${key}_i`] = all.map((x, i) => `${CIR[i] || (i + 1) + '.'} ${label(x)}`);
+    v[`${px}${key}_t`] = ks.length > 1
+      ? has.map(k => `- (${SK[k]}) ${S[k].test.replace(/\s*\n\s*/g, ' ')}`)
+      : has.length ? S[ks[0]].test.split(/\n/).map((t, i) => i ? t : '- ' + t) : [];
+    v[`${px}${key}_o`] = orgLines(has.map(k => S[k].org));
+  });
+  return v;
+}
+// 미리보기용 한 줄 요약
+function sampleCount(S) { return ['f', 'dw', 'cw', 't'].filter(k => S[k].list.length).map(k => `${SK[k]} ${S[k].list.reduce((a, x) => a + x.n, 0)}건`).join(', '); }
+function sampleSummary(S) {
+  return ['f', 'dw', 'cw', 't'].filter(k => S[k].list.length).map(k => `${SK[k]} ${S[k].list.reduce((a, x) => a + x.n, 0)}건(${S[k].list.map(label).join(', ')})`);
+}
+function surveyVals(rs) {
+  const v = {};
+  rs.forEach(x => { const a = x.ox === 'O' ? 2 : x.ox === 'X' ? 1 : null, rt = rate(x.ox, x.score);
+    Object.assign(v, { ['ox_' + x.no]: x.ox || '', ['sc_' + x.no]: x.score || '', ['es_' + x.no]: a && x.score ? a * x.score : '',
+      ['rt_' + x.no]: rt !== null ? rt.toFixed(1) : '', ['sp_' + x.no]: x.sample ? 'O' : x.ox ? 'X' : '', ['lc_' + x.no]: x.sample || '' }); });
+  return v;
+}
+// 기록 파일을 불러온 장소 ② 이상
+function extraPlaces() {
+  const c = window.CaseAPI && CaseAPI.cur; if (!c) return [];
+  return c.places.map((p, i) => ({ pl: i + 1, kind: p.kind })).filter(x => x.pl > 1 && svOf(x.pl)).map(x => ({ ...x, rows: rowsOf(x.pl) }));
+}
+document.getElementById('dl-extra').addEventListener('click', e => {
+  const b = e.target.closest('[data-dl-place]'); if (!b) return;
+  if (!reportReady()) { toast('현장 기록 확인을 마치면 받을 수 있습니다'); return; }
+  const pl = +b.dataset.dlPlace;
+  makeHwpx('TPL_SURVEY', { vals: surveyVals(rowsOf(pl)), lists: {} }, `현장확인조사표_사건${caseNo()}_장소${pl}.hwpx`, `장소 ${NO(pl)} 조사표를 내려받았습니다`);
+});
+function renderReport() {
+  const el = document.getElementById('rep-tbl'); if (!el) return;
+  renderResult();
+  const { vals: v, lists: L } = reportData(), c = window.CaseAPI && CaseAPI.cur;
+  const A = x => x !== '' && x !== null && x !== undefined ? `<span class="v-auto">${esc(x)}</span>` : '<span class="v-todo">한글에서 작성</span>';
+  const P = arr => arr.filter(Boolean).length ? arr.filter(Boolean).map(t => `<p class="bul"><span class="v-auto">${esc(t)}</span></p>`).join('') : '<span class="v-todo">한글에서 작성</span>';
+  const samp = sampleSummary(reportData().samples);
+  el.innerHTML = `
+    <tr><th>업체명(대표자)·소재지</th><td><span class="v-todo">한글에서 작성</span></td></tr>
+    <tr><th>영업의 종류</th><td>${A(v.biz)}</td></tr>
+    <tr><th>급식 정보</th><td>${CaseModel.isMeal(CaseModel.BIZ_TYPES.find(b => b.code === ((c && c.report) || {}).bizType)) ? A(`${v.mealType} · 1회 급식 ${v.servings || '-'}명 · 조리종사자 ${v.cooks || '-'}명`) : '<span class="muted">집단급식소만 해당</span>'} · 사용용수 ${A(v.water)}</td></tr>
+    <tr><th>설사환자 발생정보</th><td>환자발생일 ${A(v.firstSymptom)} · 보건소신고일 ${A(v.reported)} · 총섭취자 ${A(v.consumers)} / 환자 ${A(v.patients)} / 사망 ${A(v.deaths)}</td></tr>
+    <tr><th>섭취음식물</th><td>${L.foods.filter(Boolean).length ? P(L.foods) : A(v.foods)}</td></tr>
+    <tr><th>발생상황 및 경위</th><td>${P(L.narr)}</td></tr>
+    <tr><th>현장조사일자</th><td>${A(v.investigated)}</td></tr>
+    <tr><th>종사자 위생 상태</th><td>${L.hygiene.filter(Boolean).length ? P(L.hygiene) : '<span class="v-todo">한글에서 작성 · 현장 확인 내용으로</span>'}</td></tr>
+    <tr><th>현장조사 결과</th><td>${P(L.result)}</td></tr>
+    <tr><th>검체 의뢰 내역</th><td>${sampleEditor()}</td></tr>
+    <tr><th>추가조사 결과</th><td>${L.ad_res.length ? P(L.ad_res) : '<span class="muted">추가 조사 장소의 기록 없음</span>'}</td></tr>
+    <tr><th>검사 결과 · 원인추정식품 · 추정사유</th><td><span class="v-todo">한글에서 작성 · 검사 결과와 역학조사 결과(인체검사 포함)를 종합해</span>${L.cause.length ? `<div class="cause-cand">${L.cause.map(t => esc(t)).join('<br>')}<br>한글 파일의 추정사유 칸에 회색 글씨로 들어갑니다. 검사 결과와 역학조사를 보고 지우거나 고쳐 쓰세요.</div>` : ''}</td></tr>`;
+  document.getElementById('p3-flag').hidden = !!svOf(1);
+  const tn = [...el.rows].filter(tr => tr.querySelector('.v-todo')).length;
+  document.getElementById('todo-n').textContent = tn ? `(${tn}칸)` : '';
+  document.getElementById('dl-extra').innerHTML = extraPlaces().map(x => `<button class="btn btn-s btn-ico" type="button" data-dl-place="${x.pl}" title="추가 장소 조사표 HWPX"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>장소 ${NO(x.pl)} ${esc(x.kind)} 조사표</button>`).join('');
+  // ⑫ 조치사항 입력문: 검체 채취·의뢰와 현장 조치
+  const acts = L.result.filter(t => /^  - /.test(t)).map(t => t.replace(/^  - /, ''));
+  const s12 = [samp.length ? samp.join(', ') + ' 채취 및 검사 의뢰' : '', ...acts].filter(Boolean);
+  // 추가 조사 장소가 있으면 장소별로 묶어 이어 씀: [장소 ① …] 검체·조치, [장소 ② …] 검체·조치
+  if (L.t12.length) { const one = s12.splice(0).join(', '); if (one) s12.push('[장소 ① 발생 시설] ' + one); s12.push(...L.t12); }
+  const eggCase = /달걀|계란|지단|난액|액란|김밥|에그/.test(((c && c.report) || {}).foods ? c.report.foods.join(',') : '') || /달걀 껍질/.test(L.result.join(' ') + L.ad_res.join(' '));
+  document.getElementById('c10').hidden = !eggCase;
+  document.getElementById('c12').textContent = '⑫ 조치사항: ' + (s12.length ? s12.join(L.t12.length ? ' / ' : ', ') : '(현장 조치 내용을 입력하세요)');
+}
+// 검체 의뢰 내역 편집표: 자동 초안을 담당자가 고침. 고친 값은 사건에 저장(c.samp)되어 보고서·의뢰서에 같이 쓰임
+function sampleEditor() {
+  const S = sampleSet(1), any = ['f', 'dw', 'cw', 't'].some(k => S[k].edited);
+  const row = k => { const x = S[k], on = x.list.length;
+    return `<tr class="${on ? '' : 'is-off'}"><th>${SK[k]}</th>
+      <td><textarea class="cell-in" aria-label="${SK[k]} 검체" rows="${Math.min(5, Math.max(2, Math.ceil(x.items.length / 22)))}" data-sk="${k}" data-sf="items" placeholder="${k === 'dw' ? '예: 정수기물 2' : k === 't' ? '예: 칼 2, 도마 2, 행주' : k === 'cw' ? '예: 조리용수(지하수)' : '예: 보존식(잡곡밥)'}">${esc(x.items)}</textarea>${x.edited ? '<span class="tag-ed">수정함</span>' : ''}</td>
+      <td><textarea class="cell-in" aria-label="${SK[k]} 검사의뢰항목" rows="2" data-sk="${k}" data-sf="test" ${on ? '' : 'disabled'}>${esc(on ? x.test : '')}</textarea>${(k === 'f' || k === 't') && on ? `<span class="preset"><button type="button" data-preset="10" data-sk="${k}">10종(서식 예시)</button><button type="button" data-preset="30" data-sk="${k}">30종(지침)</button></span>` : ''}</td>
+      <td><textarea class="cell-in" aria-label="${SK[k]} 검사기관" rows="2" data-sk="${k}" data-sf="org" ${on ? '' : 'disabled'}>${esc(on ? x.org : '')}</textarea></td></tr>`; };
+  return `<table class="samp-ed"><thead><tr><th>종류</th><th>검체 <span class="small muted">쉼표로 구분 · 2건 이상은 ‘칼 2’ · 사람 이름·업소명은 쓰지 않음</span></th><th>검사의뢰항목</th><th>검사기관</th></tr></thead>
+    <tbody>${['f', 'dw', 'cw', 't'].map(row).join('')}</tbody></table>
+    ${S.missing.length ? `<p class="samp-warn">! 조사표 ${S.missing.join(', ')} 항목은 ‘채취함’인데 채취 위치가 비어 있어 검체 목록에서 뺐습니다. 실제로 채취했으면 ② 탭에서 채취 위치를 적고, 채취하지 않았으면 채취 위치 칸을 비우세요.</p>` : ''}
+    <p class="small muted samp-note">${S.h.list.length ? '인체검체(' + esc(S.h.list.map(x => x.name).join(', ')) + ')는 서식 아래 ※에 적습니다. ' : ''}<span class="v-todo">+ 역학조사반 의뢰분</span> <button class="qhelp" type="button" aria-label="설명 보기" data-help="자동 초안: 섭취음식물(① 사건 정보) + 조사표 채취 위치. 검체를 비운 종류는 검사의뢰항목·검사기관도 빈칸으로 나갑니다. 음용수·조리용수는 서식의 음용수 칸에 함께 적힙니다.">?</button>
+    ${any ? '<button type="button" class="btn btn-s" data-samp-reset>자동 초안으로 되돌리기</button>' : ''}</p>`;
+}
+(function () {
+  const tb = document.getElementById('rep-tbl');
+  const keep = () => { const a = document.activeElement; return a && a.dataset && a.dataset.sk ? [a.dataset.sk, a.dataset.sf] : null; };
+  const rerender = () => setTimeout(() => { const f = keep(); renderReport(); if (f) { const el = tb.querySelector(`[data-sk="${f[0]}"][data-sf="${f[1]}"]`); if (el) el.focus(); } }, 0);
+  const put = (k, f, val) => { const c = window.CaseAPI && CaseAPI.cur; if (!c) return; c.samp = c.samp || {}; c.samp[k] = Object.assign({}, c.samp[k], { [f]: val }); CaseAPI.save(); };
+  tb.addEventListener('change', e => { const el = e.target.closest('[data-sf]'); if (!el) return; USE.edit('preview'); put(el.dataset.sk, el.dataset.sf, el.value.trim()); rerender(); });
+  tb.addEventListener('click', e => {
+    const p = e.target.closest('[data-preset]'); if (p) { put(p.dataset.sk, 'test', p.dataset.preset === '30' ? TEST30 : TEST10); rerender(); return; }
+    if (e.target.closest('[data-samp-reset]')) { const c = window.CaseAPI && CaseAPI.cur; if (c) { delete c.samp; CaseAPI.save(); } rerender(); toast('검체 의뢰 내역을 자동 초안으로 되돌렸습니다'); }
+  });
+})();
+// ---- 4 검사 결과 입력(12.7. 작업 D): c.result에 저장. 회신일은 사건 안에만(요약에는 연·월만)
+const RES_K = () => KB.codes.SAMPLE_KIND, RES_A = () => KB.agents.A; let resAll = false;
+function resultOf(c) { c.result = c.result || { samples: {}, human: { n: {} }, verdict: '', agent: '', agentEtc: '', food: '', basis: '', replyDate: '' }; return c.result; }
+function resultLines(c) {
+  const R = c && c.result; if (!R) return [];
+  const an = k => k === 'ETC' ? (R.agentEtc || '기타') : ((RES_A().find(a => a.k === k) || {}).n || k);
+  const det = RES_K().filter(x => x.code !== 'HUMAN').map(x => { const v = R.samples[x.code] || {}; const a = (v.agents || []).map(an).concat(v.etc ? [v.etc] : []);
+    return v.none ? `${x.n} 불검출` : a.length ? `${x.n} ${a.join('·')} 검출` : ''; }).filter(Boolean);
+  const hu = R.samples.HUMAN || {}, hn = (hu.agents || []).map(k => an(k) + (R.human.n[k] ? ` ${R.human.n[k]}명` : '')).concat(hu.etc ? [hu.etc] : []);
+  const out = [];
+  if (det.length) out.push('○ 검사 결과: ' + det.join(', '));
+  if (hu.none) out.push('○ 인체검체: 불검출'); else if (hn.length) out.push('○ 인체검체: ' + hn.join(', ') + ' 검출');
+  if (R.verdict) out.push(`○ 원인체: ${R.verdict === '불명' ? '불명' : an(R.agent) + '(' + R.verdict + ')'}${R.food ? ` · 원인추정식품: ${R.food}` : ''}${R.basis ? ` · 추정사유: ${R.basis}` : ''}`);
+  return out.length ? ['[검사 결과 초안 · 담당자가 확인해 다시 작성]', ...out] : [];
+}
+function renderResult() {
+  const c = window.CaseAPI && CaseAPI.cur; if (!c) return; const R = resultOf(c);
+  const A = RES_A(), chip = (kind, k, on, t) => `<button type="button" class="res-c" data-res-kind="${kind}" data-res-a="${k}" aria-pressed="${!!on}">${t}</button>`;
+  // 채취한 검체 종류(기록 파일의 검체 코드)와 이미 입력한 종류, 인체검체만 보여 줌. 없으면 모두
+  const got = new Set(['HUMAN', ...Object.keys(R.samples).filter(k => { const v = R.samples[k]; return v.none || (v.agents || []).length || v.etc; })]);
+  Object.values(c.surveys || {}).forEach(v => Object.keys((v.codes || {}).samples || {}).forEach(k => got.add(k)));
+  const showAll = resAll || got.size <= 1, kinds = RES_K().filter(x => showAll || got.has(x.code));
+  document.getElementById('res-tbl').innerHTML = '<table class="tbl res-t"><tbody>' + kinds.map(x => { const v = R.samples[x.code] || {};
+    return `<tr><th>${x.n}</th><td>${A.map(a => chip(x.code, a.k, (v.agents || []).includes(a.k), a.n)).join('')}${chip(x.code, 'NONE', v.none, '불검출')}`
+      + `<input class="res-etc" data-res-etc="${x.code}" value="${esc(v.etc || '')}" placeholder="기타 원인체">`
+      + (x.code === 'HUMAN' ? (v.agents || []).map(k => `<label class="res-n">${(A.find(a => a.k === k) || {}).n} <input type="number" min="0" data-res-hn="${k}" value="${R.human.n[k] ?? ''}">명</label>`).join('') : '') + '</td></tr>'; }).join('') + '</tbody></table>'
+    + (showAll ? '' : `<button type="button" class="btn btn-s" id="res-all" style="margin-top:8px">모든 검체 종류 보기</button>`);
+  const opt = (v, cur) => `<option${v === cur ? ' selected' : ''}>${v}</option>`;
+  const fc = R.food ? CaseModel.foodCatName(CaseModel.foodCatAuto(R.food)) : '';
+  document.getElementById('res-form').innerHTML = `<label>판정 <select data-res-f="verdict"><option value="">선택</option>${['확정', '추정', '불명'].map(v => opt(v, R.verdict)).join('')}</select></label>`
+    + `<label>원인체 <select data-res-f="agent"><option value="">선택</option>${A.map(a => `<option value="${a.k}"${a.k === R.agent ? ' selected' : ''}>${a.n}</option>`).join('')}<option value="ETC"${R.agent === 'ETC' ? ' selected' : ''}>기타</option></select></label>`
+    + (R.agent === 'ETC' ? `<label>기타 원인체 <input data-res-f="agentEtc" value="${esc(R.agentEtc)}"></label>` : '')
+    + `<label>원인추정식품 <input data-res-f="food" value="${esc(R.food)}" placeholder="예: 배추김치">${fc ? `<small class="muted">분류 ${fc}</small>` : ''}</label>`
+    + `<label>판정 근거 <select data-res-f="basis"><option value="">선택</option>${['검사 결과 일치', '역학조사', '추정'].map(v => opt(v, R.basis)).join('')}</select></label>`
+    + `<label>회신일 <input type="date" data-res-f="replyDate" value="${esc(R.replyDate)}"></label>`;
+  const sh = (c.shown && c.shown.agents) || [];
+  document.getElementById('res-shown').innerHTML = sh.length ? sh.map(x => `${esc((A.find(a => a.k === x.k) || {}).n || x.k)} ${x.score}점`).join(' · ') + '<br><span class="muted">현장에서 보여 준 조사 지원 정보이며 판정이 아닙니다.</span>' : '<span class="muted">현장 기록을 불러오면 보입니다.</span>';
+  document.getElementById('fs4-st').textContent = resultLines(c).length ? '입력함 · 보고서 추정사유 칸에 초안' : '검사 결과를 받은 뒤';
+}
+(function () {
+  const box = document.getElementById('fs-4'), save = () => { CaseAPI.save(); renderResult(); if (typeof renderReport === 'function') renderReport(); };
+  box.addEventListener('click', e => { if (e.target.closest('#res-all')) { resAll = true; renderResult(); return; } const b = e.target.closest('[data-res-a]'); if (!b) return; const c = CaseAPI.cur, R = resultOf(c), k = b.dataset.resKind, v = R.samples[k] = R.samples[k] || {};
+    if (b.dataset.resA === 'NONE') { v.none = !v.none; if (v.none) { v.agents = []; v.etc = ''; } }
+    else { v.none = false; const l = v.agents || [], a = b.dataset.resA; v.agents = l.includes(a) ? l.filter(x => x !== a) : l.concat(a); }
+    save(); });
+  box.addEventListener('change', e => { const c = CaseAPI.cur; if (!c) return; const R = resultOf(c), t = e.target;
+    if (t.dataset.resEtc) { const v = R.samples[t.dataset.resEtc] = R.samples[t.dataset.resEtc] || {}; v.etc = t.value.trim(); if (v.etc) v.none = false; }
+    else if (t.dataset.resHn) R.human.n[t.dataset.resHn] = t.value === '' ? null : +t.value;
+    else if (t.dataset.resF) R[t.dataset.resF] = t.value.trim();
+    save(); });
+})();
+// ---- 비식별 사건 요약 내보내기(12.7. 작업 E, fpsum-1). 사건 ID·업소명·경위·정확한 일시·관찰 글자는 넣지 않음
+const BAND = n => n == null || n === '' ? '' : n <= 1 ? '1' : n <= 4 ? '2~4' : n <= 9 ? '5~9' : n <= 29 ? '10~29' : n <= 49 ? '30~49' : n <= 99 ? '50~99' : '100 이상';
+function summaryOf(c) {
+  const r = c.report || {}, biz = CaseModel.BIZ_TYPES.find(b => b.code === r.bizType) || {}, ym = String(r.firstSymptomAt || r.mealAt || '').slice(0, 7);
+  const SV = c.surveys || {}, pls = Object.keys(SV).filter(k => SV[k] && SV[k].file);
+  const samples = {}, actions = new Set(); pls.forEach(k => { const cd = SV[k].codes || {}; Object.entries(cd.samples || {}).forEach(([x, n]) => samples[x] = (samples[x] || 0) + n); (cd.actions || []).forEach(a => actions.add(a)); });
+  const res = c.result ? JSON.parse(JSON.stringify(c.result)) : null; if (res) { res.replyYm = String(res.replyDate || '').slice(0, 7); delete res.replyDate; res.foodCat = res.food ? CaseModel.foodCatAuto(res.food) : ''; delete res.food;
+    Object.values(res.samples || {}).forEach(v => { if (v.etc) v.etc = '기타'; }); if (res.agentEtc) res.agentEtc = '기타'; }
+  return { schema: 'fpsum-1', summaryId: c.summaryId, app: CaseModel.APP, kb: KB.version, sigungu: c.sigungu || '', ym,
+    facility: { group: biz.group || r.industry || '', code: biz.code || '' }, upjong: r.upjong || '',
+    consumersBand: BAND(r.consumers), patientsBand: BAND(r.patients), deaths: r.deaths == null ? '' : r.deaths > 0 ? '있음' : '없음',
+    symptoms: r.symptoms || [], incubationH: CaseModel.incubation(r), foodCat: CaseModel.foodCats(r), water: r.water || '',
+    places: (c.places || []).map(p => ({ kind: p.kind, sigungu: p.sigungu || '' })),
+    survey: Object.fromEntries(pls.map(k => [k, (SV[k].rows || []).map(x => ({ no: x.no, ox: x.ox || '', score: x.score || '', obsId: x.obsId || [], sample: !!x.sample, src: x.src || '' }))])),
+    checks: Object.fromEntries(pls.map(k => [k, Object.fromEntries(Object.entries(SV[k].checks || {}).map(([key, v]) => [key, v && typeof v.v === 'string' && v.v.length <= 12 ? v.v : '(입력)']))])),
+    samples, actions: [...actions], shown: c.shown || {}, result: res, usage: c.usage || null };
+}
+const SUM_ROWS = [['시군', 'sigungu'], ['발생 연·월', 'ym'], ['시설', x => x.facility.group + (x.facility.code ? ` (${x.facility.code})` : '')], ['업종', 'upjong'], ['섭취자·환자 수(구간)', x => `${x.consumersBand || '-'} / ${x.patientsBand || '-'}`], ['사망', 'deaths'],
+  ['증상', x => x.symptoms.join(', ')], ['잠복기(시간)', 'incubationH'], ['섭취식품 분류', x => x.foodCat.map(CaseModel.foodCatName).join(', ')], ['용수', 'water'], ['조사 장소', x => x.places.map(p => p.kind + (p.sigungu ? `(${p.sigungu})` : '')).join(', ')],
+  ['조사표(장소별)', x => Object.entries(x.survey).map(([k, l]) => `장소 ${k}: ${l.filter(r => r.ox === 'O').map(r => r.no).join(', ') || '기준이탈 없음'} (O 항목)`).join(' / ')],
+  ['검체 수(종류별)', x => Object.entries(x.samples).map(([k, n]) => `${(KB.codes.SAMPLE_KIND.find(s => s.code === k) || {}).n || k} ${n}`).join(', ')], ['현장 조치 코드', x => x.actions.join(', ')],
+  ['보여 준 후보', x => ((x.shown && x.shown.agents) || []).map(a => a.k + ' ' + a.score).join(', ')], ['검사 결과', x => x.result ? `${x.result.verdict || '-'} ${x.result.agent || ''} ${x.result.replyYm || ''}` : '없음'], ['이용 지표', x => x.usage ? '있음(단계 시각·도움말 연 횟수 등)' : '없음'],
+  ['요약 ID', 'summaryId'], ['판', x => `${x.app} · ${x.kb}`]];
+if (document.getElementById('sum-open')) {   // 12.8. 단추 뺌(시연판). 서버 구축 때 사건 마무리에 합칠 때까지 코드만 보관
+document.getElementById('sum-open').addEventListener('click', () => {
+  const c = window.CaseAPI && CaseAPI.cur; if (!c) return;
+  if (c.practice) { toast('연습 사건은 보내지 않습니다'); return; }
+  if (!c.summaryId) { c.summaryId = 'S-' + Math.random().toString(36).slice(2, 10).toUpperCase(); CaseAPI.save(); }   // 사건 ID와 다른 무작위 값, 다시 만들면 같은 ID로 갱신
+  const x = summaryOf(c), v = f => typeof f === 'function' ? f(x) : x[f];
+  document.getElementById('sum-body').innerHTML = '<table class="tbl"><tbody>' + SUM_ROWS.map(([t, f]) => `<tr><th style="width:150px">${t}</th><td>${esc(v(f) ?? '') || '<span class="muted">-</span>'}</td></tr>`).join('') + '</tbody></table>';
+  const m = window.SUPPORT_MAIL; document.getElementById('sum-mail').textContent = `만든 파일은 업무 메일로 지원단에 보냅니다(${m || '수신 주소 확정 전 · 확인 필요'}). 도 보안 기준과 시군 동의 방식이 정해질 때까지 시범용입니다.`;
+  document.getElementById('sum-ok').checked = false; document.getElementById('sum-make').disabled = true;
+  document.getElementById('sheet-sum').showModal();
+});
+document.getElementById('sum-ok').addEventListener('change', e => { document.getElementById('sum-make').disabled = !e.target.checked; });
+document.getElementById('sum-make').addEventListener('click', () => {
+  const c = CaseAPI.cur, x = summaryOf(c), base = `사건요약_${x.sigungu || '시군미정'}_${x.ym || '연월미정'}_${x.summaryId}`;
+  const dl = (text, name, type) => { const u = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
+  dl(JSON.stringify(x, null, 1), base + '.json', 'application/json');
+  const flat = { schema: x.schema, summaryId: x.summaryId, app: x.app, kb: x.kb, sigungu: x.sigungu, ym: x.ym, facility: x.facility.group, facilityCode: x.facility.code, upjong: x.upjong, consumersBand: x.consumersBand, patientsBand: x.patientsBand, deaths: x.deaths,
+    symptoms: x.symptoms.join('|'), incubationH: x.incubationH ?? '', foodCat: x.foodCat.join('|'), water: x.water, places: x.places.map(p => p.kind).join('|'), samples: Object.entries(x.samples).map(([k, n]) => k + ':' + n).join('|'), actions: x.actions.join('|'),
+    shown: ((x.shown && x.shown.agents) || []).map(a => a.k + ':' + a.score).join('|'), verdict: x.result ? x.result.verdict : '', agent: x.result ? x.result.agent : '', replyYm: x.result ? x.result.replyYm : '' };
+  const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  setTimeout(() => dl('﻿' + Object.keys(flat).join(',') + '\n' + Object.values(flat).map(q).join(',') + '\n', base + '.csv', 'text/csv'), 300);
+  c.summaryAt = new Date().toISOString(); CaseAPI.save(); USE.download('summary');
+  document.getElementById('sheet-sum').close(); toast('사건 요약 파일(JSON·CSV)을 만들었습니다. 업무 메일로 지원단에 보내 주세요');
+});
+}
+// 서식 템플릿은 받기를 누를 때 불러온다(의뢰서 서식이 커서 화면을 열 때 늦어지지 않게)
+const TPL_SRC = { TPL_221: 'vendor/tpl-221.js', TPL_223: 'vendor/tpl-223.js', TPL_SURVEY: 'vendor/tpl-survey.js', TPL_N22: 'vendor/tpl-notice.js', TPL_N72: 'vendor/tpl-notice.js' };
+function getTpl(name) {
+  if (window[name]) return Promise.resolve(window[name]);
+  return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = TPL_SRC[name];
+    sc.onload = () => window[name] ? ok(window[name]) : no(new Error('tpl')); sc.onerror = () => no(new Error('tpl')); document.head.appendChild(sc); });
+}
+async function makeHwpx(name, data, file, msg) {
+  USE.download(name);
+  try { const tpl = await getTpl(name); Hwpx.download(Hwpx.build(tpl, data.vals, data.lists), file); toast(msg); }
+  catch (e) { toast('서식 파일(' + TPL_SRC[name] + ')을 불러오지 못했습니다'); }
+}
+const caseNo = () => (window.CaseAPI && CaseAPI.cur ? CaseAPI.cur.caseId : '');
+// 12.23. 보고서 내려받기: 누를 때마다 유의사항 창 → '확인했습니다'에 표시해야 '내려받기'가 켜짐(AI 이용 안내 창과 같은 모양)
+function dlNotice(after) {
+  let d = document.getElementById('dl-notice');
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'dl-notice'; d.className = 'ai-notice dl-notice'; d.setAttribute('aria-labelledby', 'dl-notice-h');
+    d.innerHTML = `<form method="dialog">
+      <div class="an-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg></div>
+      <h2 id="dl-notice-h">보고서 내려받기 유의사항</h2>
+      <ul class="dl-n-list">
+        <li>입력한 사건 정보와 현장 기록으로 만든 <b>초안</b>입니다. 내용을 확인하고 고친 뒤 사용하세요.</li>
+        <li>업체명·대표자 등 <b>빈칸은 한글에서 직접 작성</b>하세요.</li>
+        <li>원인물질·원인식품 후보는 판단이 아닌 참고 정보입니다. 원인은 검사 결과와 역학조사로 확인합니다.</li>
+        <li>파일에 업소 정보가 들어가므로 업무용 PC에 저장하고 외부로 보내지 마세요.</li>
+      </ul>
+      <div class="an-act"><label><input type="checkbox" id="dl-notice-ok"> 유의사항을 확인했습니다</label>
+        <span class="dl-n-btns"><button class="btn" type="submit" value="cancel">취소</button><button class="btn btn-primary" type="submit" value="go" id="dl-notice-go" disabled>내려받기</button></span></div>
+    </form>`;
+    document.body.appendChild(d);
+    d.querySelector('#dl-notice-ok').addEventListener('change', e => { d.querySelector('#dl-notice-go').disabled = !e.target.checked; });
+    d.addEventListener('close', () => { const f = d._after; d._after = null; if (d.returnValue === 'go' && d.querySelector('#dl-notice-ok').checked && f) setTimeout(f, 0); });   // 창이 닫힌 뒤에 내려받기(파일 이름 유지)
+  }
+  d.querySelector('#dl-notice-ok').checked = false; d.querySelector('#dl-notice-go').disabled = true; d.returnValue = ''; d._after = after;
+  d.showModal();
+}
+document.getElementById('dl-report').addEventListener('click', () => {
+  if (!paperDone) { toast('현장 기록 확인을 마치면 받을 수 있습니다'); return; }
+  dlNotice(() => makeHwpx('TPL_221', reportData(), `환경조사결과보고서_사건${caseNo()}.hwpx`, '한글 파일을 내려받았습니다'));
+});
+function dt(t) { const m = String(t || '').match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}:\d{2}))?/); return m ? `${m[1]}. ${+m[2]}. ${+m[3]}.${m[4] ? ' ' + m[4] : ''}` : ''; }
+const today = () => { const d = new Date(); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
+// 의뢰서 '구분' 칸 = 서식 각주 1) 용어(보존식 및 식품, 식품용수, 음용수(정수기물 포함), 조리기구, 직장, 대변 등). 검체 이름은 '비고'에
+const LAB = { f: '보존식 및 식품', dw: '음용수', cw: '식품용수', t: '조리기구', h: '대변 등' };
+// 검사의뢰항목 → 의뢰서 칸: 전체 묶음(세균 18종·바이러스 7종·원충 5종, 또는 30종)이면 해당 칸에 O, 그 밖의 항목은 '기타' 칸에 그대로
+function testMarks(test, k) {
+  if (k === 'h') return { b: 'O', v: 'O', p: 'O', x: '' };   // 인체검체: 지침 p.59 원칙(역학조사반 의뢰분이면 지울 것)
+  const t = String(test || ''), all = /30종/.test(t);
+  const m = { b: all || /세균\s*18종/.test(t) ? 'O' : '', v: all || /바이러스\s*7종/.test(t) ? 'O' : '', p: all || /원충\s*5종/.test(t) ? 'O' : '' };
+  m.x = m.b || m.v || m.p ? '' : t.split(/\n|\(/)[0].trim();
+  return m;
+}
+// 검체검사 의뢰서(서식 2-2-3): 검체마다 한 줄(7줄 이하), 넘치면 종류별로 묶음. 검사 칸은 보고서의 검사의뢰항목을 따름
+function requestData() {
+  const c = window.CaseAPI && CaseAPI.cur, r = (c && c.report) || {}, S = reportData().samples;
+  const ks = ['f', 'dw', 'cw', 't', 'h'].filter(k => S[k].list.length);
+  const orgs = [...new Set(ks.filter(k => k !== 'h').map(k => S[k].org).filter(Boolean))];
+  const vals = { 기관: '', 실시기관: orgs.join(', '), 요청일: today() };
+  const each = ks.flatMap(k => S[k].list.map(x => ({ k, g: LAB[k], n: label(x) })));
+  // 7줄이 넘으면 검체가 많은 종류부터 한 줄로 묶음
+  const grp = k => ({ k, g: LAB[k], n: S[k].list.length === 1 ? label(S[k].list[0]) : `${S[k].list.reduce((a, x) => a + x.n, 0)}건: ${S[k].list.map(label).join(', ')}` });
+  const merged = new Set(), bySize = ks.slice().sort((a, b) => S[b].list.length - S[a].list.length);
+  const build = () => ks.flatMap(k => merged.has(k) ? [grp(k)] : S[k].list.map(x => ({ k, g: LAB[k], n: label(x) })));
+  let lines = build();
+  while (lines.length > 7 && merged.size < ks.length) { merged.add(bySize.find(k => !merged.has(k))); lines = build(); }
+  for (let i = 1; i <= 7; i++) { const x = lines[i - 1], m = x ? testMarks(S[x.k].test, x.k) : {};
+    Object.assign(vals, { ['d' + i]: x ? ymd(r.investigatedAt) : '', ['g' + i]: x ? x.g : '', ['b' + i]: m.b || '', ['v' + i]: m.v || '', ['p' + i]: m.p || '', ['x' + i]: m.x || '', ['n' + i]: x ? x.n : '', ['no' + i]: '' }); }
+  return { vals, lists: { etc: ['※ 섭취음식물(사건 정보)과 조사표 채취 위치로 만든 초안입니다. 실제 채취한 검체와 고유번호·건수를 확인해 고치세요.',
+    '※ 검사 칸은 보고서의 검사의뢰항목을 따릅니다. 검사항목은 원칙적으로 식중독균 30종(세균 18종·바이러스 7종·원충 5종)이며 현장상황에 따라 조정할 수 있습니다(표준업무 지침 p.59 바.).'] }, n: lines.length };
+}
+
+// 휴대폰 '달걀 확인'(사진 확보 여부)을 관찰 결과 문장 뒤에 붙임(휴대폰 문장과 같은 규칙)
+function eggText(e) { return e && e.photo === 'Y' ? '달걀 껍질(난각번호)·포장지 사진 확보함.' : ''; }
+// ---- 현장 기록 불러오기와 사건별 저장(M4 → 12.8. 기록 파일 삭제, 이 PC의 현장 기록에서 불러옴)
+const DEMO = structuredClone(rows);
+const EMPTY = DEMO.map(r => ({ ...r, ox: null, score: null, sample: '', obs: '', method: '', src: null }));
+let demoDone = false;   // 가상 데이터(장소 ①)의 대조 여부는 저장하지 않음
+// 사건의 장소별 기록: c.surveys[장소번호] = { file, rows, checks, checkedAt }. 예전 c.survey는 장소 ①로 옮김
+function surveys(c) { if (!c) return {}; if (!c.surveys) { c.surveys = {}; if (c.survey && c.survey.file) c.surveys[1] = c.survey; } return c.surveys; }
+function svOf(pl) { const c = window.CaseAPI && CaseAPI.cur; const sv = c && surveys(c)[pl]; return sv && sv.file ? sv : null; }
+// 12.18. 사건이 있으면 기록 없는 장소는 빈 조사표(가상 데이터는 사건이 없을 때만). '수정'으로 저장하면 장소 기록이 생김
+const noCase = () => !(window.CaseAPI && CaseAPI.cur);
+navUpd();   // 12.18. 단계 이동 단추 첫 표시
+function rowsOf(pl) { if (pl === curPl) return rows; const sv = svOf(pl); return sv && Array.isArray(sv.rows) ? sv.rows : (pl === 1 && noCase() ? DEMO : EMPTY); }
+function placeDone(pl) { const sv = svOf(pl); return sv ? !!sv.checkedAt : (pl === 1 ? demoDone : null); }   // null = 기록 없음
+function pendingPlaces() { const c = window.CaseAPI && CaseAPI.cur; if (!c) return [1]; return c.places.map((p, i) => i + 1).filter(pl => placeDone(pl) === false); }
+function reportReady() { return !!(window.CaseAPI && CaseAPI.cur) && pendingPlaces().length === 0 && placeDone(1) === true; }
+function persistSurvey() {
+  const c = window.CaseAPI && CaseAPI.cur, sv = svOf(curPl);
+  if (!sv) { if (curPl === 1) demoDone = paperDone; return; }
+  sv.rows = rows.map(r => ({ ...r }));
+  sv.checkedAt = paperDone ? (sv.checkedAt || new Date().toISOString()) : null;
+  { const c = window.CaseAPI && CaseAPI.cur, P = c && c.places[curPl - 1]; if (P) P.confirmedAt = sv.checkedAt || ''; if (P && sv.checkedAt) USE.edit('pcFixedCells:' + curPl, (sv.rows || []).filter(r => r.src === 'manual').length); }   // case-2 장소별 현장 기록 확인 시각
+  CaseAPI.save();
+}
+function applyRows(src) { src.forEach((x, i) => { if (rows[i]) Object.assign(rows[i], structuredClone(x)); }); }
+function renderPlaceTabs() {
+  const c = window.CaseAPI && CaseAPI.cur, el = document.getElementById('place-tabs'); if (!c) return;
+  el.hidden = c.places.length < 2;
+  el.innerHTML = c.places.map((p, i) => { const pl = i + 1, d = placeDone(pl);
+    return `<button data-pl="${pl}" aria-pressed="${pl === curPl}">장소 ${NO(pl)} ${esc(p.kind)}<span class="st">${d === null ? '기록 없음' : d ? '확인 완료' : '확인 전'}</span></button>`; }).join('');
+}
+document.getElementById('place-tabs').addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) loadPlace(+b.dataset.pl); });
+function loadPlace(pl, fresh) {
+  if (!fresh) persistSurvey();   // 사건을 새로 열 때는 화면의 이전 값을 저장하지 않음
+  curPl = pl; editing = null;
+  const c = CaseAPI.cur, sv = svOf(pl), kind = (c && c.places[pl - 1] || {}).kind || '발생 시설';
+  applyRows(structuredClone(sv && Array.isArray(sv.rows) && sv.rows.length ? sv.rows : (pl === 1 && noCase() ? DEMO : EMPTY)));
+  paperDone = sv ? !!sv.checkedAt : (pl === 1 ? demoDone : false);
+  agree.checked = paperDone;
+  document.getElementById('sv-title').textContent = c && c.places.length > 1 ? `현장 확인 조사표 · 장소 ${NO(pl)} ${kind}` : '현장 확인 조사표';   // 장소가 둘 이상일 때만 어느 장소인지 표시
+  document.getElementById('agree-txt').textContent = (c && c.places.length > 1 ? `장소 ${NO(pl)} ` : '') + '현장에서 입력한 조사표 내용을 확인했습니다';
+  showLoaded(sv, pl); render(); updateLeft(); setLock();
+}
+function showLoaded(sv, pl = curPl) {
+  const note = document.getElementById('rec-note'), flag = document.getElementById('p2-flag'); note.hidden = false;
+  if (sv) {
+    const n = rows.filter(r => r.ox && r.score).length, k = rows.length - n;
+    note.className = 'note ' + (k ? 'note-warn' : 'note-ok');
+    const tags = [sv.example ? '<span class="tag">예시 조사표(시연용)</span>' : '', CaseAPI.cur && CaseAPI.cur.places.length > 1 ? `<strong>장소 ${NO(pl)}</strong>` : ''].filter(Boolean);   // 12.18. 설명 문장 없이 꼬리표만(빈칸 수는 아래 이동 줄)
+    note.innerHTML = `<div>${tags.join(' ')}</div>`; if (!tags.length) note.hidden = true;
+    flag.hidden = true;
+
+  } else {
+    note.className = 'note note-info';
+    if (noCase()) { note.innerHTML = '<div>현장 기록 없음 · 가상 데이터</div>'; flag.hidden = pl !== 1; note.hidden = pl === 1; }
+    else { note.innerHTML = `<div>${CaseAPI.cur.places.length > 1 ? `<strong>장소 ${NO(pl)}</strong> · ` : ''}현장 기록 없음</div>`; flag.hidden = true; note.hidden = false; }
+  }
+}
+// 시설 현황: ① 사전 정보(급식방법·인원·조리종사자) 값. 종사자 위생은 한글에서 작성
+window.onCaseOpen = c => {
+  demoDone = false; curPl = 1; if (c) surveys(c);
+  loadPlace(1, true);
+};
+if (window.CaseAPI && CaseAPI.cur) window.onCaseOpen(CaseAPI.cur);
+// 12.18. '비상용 종이 조사표로 직접 입력' 단추 삭제: 기록이 없는 장소는 빈 조사표로 보이고, '수정'으로 저장하면 장소 기록이 생김(saveRow)
+// 현장 기록(이 PC의 휴대폰 기록 · 서버 구축 후에는 서버 기록)을 지금 사건의 장소 기록으로 넣음. many: 여러 장소를 한꺼번에 넣을 때 안내를 한 번만
+async function applyRec(data, name, many) {
+  const c = CaseAPI.cur;
+  if (data.caseId !== 'demo' && data.caseId !== c.caseId && !confirm(`이 기록은 사건 ${data.caseId}의 기록입니다. 지금 열린 사건(${c.caseId})에 불러올까요?`)) return false;
+  const pl = (data.place && +data.place.no) || 1, kind = (data.place && data.place.kind) || '발생 시설';
+  while (c.places.length < pl) c.places.push({ placeId: 'P' + (c.places.length + 1), kind: c.places.length + 1 === pl ? kind : '추가 장소', sigungu: c.sigungu || '', device: '', exportedAt: '', confirmedAt: '' });
+  // 같은 장소에 다른 휴대폰(또는 직접 입력) 기록이 이미 있으면 덮어쓸지 물음(12.7. 작업 H). 같은 휴대폰의 예전 파일이면 알려 줌
+  { const ex = surveys(c)[pl], tm = t => t ? new Date(t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '시각 모름';
+    if (ex && ex.file) {
+      const other = ex.manual || (ex.device || '') !== (data.device || '');
+      if (other && !confirm(`장소 ${NO(pl)} ${c.places[pl - 1] ? c.places[pl - 1].kind : ''}에 ${ex.example ? '예시 조사표(시연용)가' : ex.manual ? '보고서 단계에서 직접 입력한 조사표가' : `다른 기기의 현장조사 기록(${ex.device || '기기 모름'}, ${tm(ex.exportedAt)})이`} 이미 있습니다.\n새 현장조사 기록(${tm(data.exportedAt)})으로 바꿀까요?\n취소하면 지금 조사표를 그대로 둡니다.`)) { toast('불러오지 않았습니다'); return false; }
+      if (!other && ex.exportedAt && data.exportedAt && data.exportedAt < ex.exportedAt && !confirm(`이미 불러온 장소 ${NO(pl)} 기록(${tm(ex.exportedAt)})보다 이전에 만든 파일(${tm(data.exportedAt)})입니다. 그래도 바꿀까요?`)) { toast('불러오지 않았습니다'); return false; }
+    } }
+  if (placeDone(pl) === true && !confirm(`장소 ${NO(pl)}의 확인을 마친 조사표를 새 파일 값으로 바꿉니다. 다시 확인해야 합니다. 계속할까요?`)) return false;
+  // 휴대폰에서 고친 사건 정보(섭취식품·용수·일시·증상) → PC 사건 정보
+  if (data.info && pl === 1) {
+    const MAP = { foods: 'foods', water: 'water', ma: 'mealAt', fs: 'firstSymptomAt', sym: 'symptoms', menu: 'menu' }, NM = { menu: '식단', foods: '섭취식품', water: '용수', ma: '공통 섭취 일시', fs: '최초 증상 일시', sym: '주요증상' };
+    const ch = Object.keys(MAP).filter(k => k in data.info && JSON.stringify(data.info[k]) !== JSON.stringify(c.report[MAP[k]]));
+    if (ch.length && confirm(`휴대폰에서 고친 사건 정보가 있습니다: ${ch.map(k => NM[k]).join(', ')}\n① 출동 전 사건 정보를 휴대폰 값으로 바꿀까요?`))
+      CaseAPI.setReport(Object.fromEntries(ch.map(k => [MAP[k], data.info[k]])));
+  }
+  persistSurvey(); curPl = pl;
+  const sv = data.survey || {};
+  rows.forEach(r => { const x = sv[r.no] || {};
+    Object.assign(r, { ox: x.ox || null, score: x.score || null, sample: x.sample === 'Y' ? ((x.loc || '').trim() || '채취(위치 미입력)') : '',
+      obs: [(x.text || '').replace(/\s*\n\s*/g, ' ').trim(), eggText(x.egg)].filter(Boolean).join(' '), obsL: Array.isArray(x.obs) ? x.obs : [], obsId: Array.isArray(x.obs) ? (x.obsId || CaseModel.obsIds(r.no, x.obs)) : [], method: '', src: x.ox ? 'auto' : null }); });
+  // case-2(작업 B): 장소별 기기·만든 시각·시군, 보여 준 후보, 현장 조치·검체 종류 코드
+  const P = c.places[pl - 1]; Object.assign(P, { device: data.device || '', exportedAt: data.exportedAt || '', confirmedAt: '' }); if (data.place && data.place.sigungu) P.sigungu = data.place.sigungu;
+  const ck = data.checks || {}, codes = { actions: Object.keys(ck).filter(k => /^(act|ax)/.test(k) && /^(함|안내함)$/.test((ck[k] || {}).v)), samples: {} };
+  Object.entries(sv).forEach(([no, x]) => { if (x && x.sample === 'Y') String(x.loc || '').split(/\s*[,，]\s*/).filter(Boolean).forEach(it => { const k = CaseModel.sampleKind(no, it); codes.samples[k] = (codes.samples[k] || 0) + 1; }); });
+  if (data.shown) { if (pl === 1) c.shown = Object.assign({}, c.shown, data.shown); }
+  if (data.usage) { c.usage = Object.assign(Usage.blank(), c.usage); c.usage.phone = Object.assign({}, c.usage.phone, { [pl]: data.usage }); }   // 휴대폰 이용 지표(작업 C)
+  surveys(c)[pl] = { file: name, importedAt: new Date().toISOString(), exportedAt: data.exportedAt, fromCase: data.caseId, device: data.device || '', schema: data.schema || 'fpcase-1', checks: ck, codes, shown: data.shown || null, rows: rows.map(r => ({ ...r })), checkedAt: null };
+  paperDone = false;
+  persistSurvey(); loadPlace(pl);
+  dropAgain = false; setLock();
+  if (!many) { toast(`장소 ${NO(pl)} 현장 기록을 넣었습니다. 1단계에서 현장 기록을 확인하세요`);
+  rpSub('fs-2'); }
+  return true;
+}
+// ---- 이 PC의 현장 기록(12.8., 시연용 · 서버 구축 시 서버 목록으로 바꿈) ----
+// 휴대폰 화면(같은 PC·같은 브라우저)이 저장한 기록 fp-m:사건ID:장소 를 기록 파일 없이 바로 불러옴
+const LR = {
+  places(id) { try { return Object.keys(localStorage).filter(k => k.startsWith('fp-m:' + id + ':')).map(k => +k.split(':')[2]).filter(n => n > 0).sort((x, y) => x - y); } catch (e) { return []; } },
+  rec(id, pl) { return FpRecord.load(id, pl) || {}; },
+  tm(t) { return t ? new Date(t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '시각 모름'; },
+};
+// 12.18. 보고서를 열 때 같은 PC의 현장 기록 중 보고서에 들어간 것보다 새로운 것만 넣음(불러오기 단계 대신, 보관판 12.17.과 같은 방식)
+window.autoLoadField = async function () {
+  const c = window.CaseAPI && CaseAPI.cur; if (!c || window._autoLoading) return; window._autoLoading = true;
+  try {
+    let n = 0, last = 0;
+    for (const pl of LR.places(c.caseId)) {
+      const r = LR.rec(c.caseId, pl), sv = (c.surveys || {})[pl];
+      if (!r.updatedAt || (sv && sv.exportedAt && sv.exportedAt >= r.updatedAt)) continue;
+      const P = c.places[pl - 1];
+      const data = { schema: 'fpcase-2', caseId: c.caseId, place: { no: pl, kind: P ? P.kind : '추가 장소', sigungu: P ? P.sigungu : '' }, exportedAt: r.updatedAt,
+        device: FpRecord.device(), app: CaseModel.APP, kb: KB.version, survey: r.survey || {}, checks: r.checks || {}, ...(r.info ? { info: r.info } : {}), ...(r.shown ? { shown: r.shown } : {}), ...(r.usage ? { usage: r.usage } : {}) };
+      if (await applyRec(data, `현장 기록(장소 ${pl})`, true)) { n++; last = pl; }
+    }
+    if (n) { if (last) loadPlace(last); if (typeof renderReport === 'function') renderReport(); toast(`현장 기록 ${n}곳을 보고서에 넣었습니다`); }
+  } finally { window._autoLoading = false; }
+};
+
+
+document.querySelectorAll('[data-copy-script]').forEach(b => b.addEventListener('click', async () => {
+  const t = document.getElementById(b.dataset.copyScript).innerText.trim();
+  try { await navigator.clipboard.writeText(t); toast('문구를 복사했습니다'); } catch (e) { toast('복사하지 못했습니다'); }
+}));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const t = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); toast('복사했습니다'); } catch (e) { toast('복사하지 못했습니다. 글을 직접 선택해 복사하세요'); }
+}));
+</script>
+<script>
+// 출동 전 서브탭(12.7.): 사건 정보 → 사전 브리핑 → 출동 준비. 고른 탭은 이 창에서 기억
+// 필수 항목이 비어 있으면 현장 화면 열기 위에 한 줄(열기는 막지 않음)
+function goMiss() {
+  const el = document.getElementById('go-miss'); if (!el) return;
+  const n = [...document.querySelectorAll('#form label.is-missing')].map(l => (l.querySelector('.lb-row') || l).childNodes[0].textContent.trim()).filter(Boolean);
+  el.hidden = !n.length; el.innerHTML = n.length ? `<b>${n.join('·')}</b> 비어 있음 → <button type="button" class="link" data-sub-go="info">사건 정보</button>에서 채우면 후보가 더 정확해집니다` : '';
+}
+window.pcSub = function (k) {
+  if (!document.querySelector(`[data-sub="${k}"]`)) return;
+  document.querySelectorAll('#work [data-sub]').forEach(el => { el.hidden = el.dataset.sub !== k; });
+  const W = document.getElementById('work'); if (W) W.dataset.cur = k;   // 12.8. 3단계에서만 오른쪽 '현장으로 가져가기'
+  if (k === 'prep') goMiss();
+  { const L = [...document.querySelectorAll('#sub-tabs [data-sub-go]')], i = L.findIndex(b => b.dataset.subGo === k); L.forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.classList.toggle('past', j < i); }); }   // 12.22. 지난 단계는 past(동그라미 채움)
+  try { sessionStorage.setItem('fp-sub', k); } catch (e) { /* 무시 */ }
+  if (k === 'brief' && window.Briefing) Briefing.render();
+  if (window.USE) try { USE.step('pc-' + k); } catch (e) { /* 무시 */ }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-sub-go]'); if (!b) return; pcSub(b.dataset.subGo); if (b.closest('.sub-next')) scrollTo(0, 0); });   // 12.18. 보고서 단계와 같이 맨 위로
+// 12.18. 시설 종류: 칸 대신 고르는 타일(값은 그대로 #facility 선택 상자가 가짐)
+window.syncFacTiles = function () {
+  const sel = document.getElementById('facility'), box = document.getElementById('fac-tiles'); if (!sel || !box) return;
+  const opts = [...sel.options].filter(o => o.value);
+  if (box.children.length !== opts.length) box.innerHTML = opts.map(o => `<button type="button" class="fac-tile" role="radio" data-fac="${o.value}">${o.value}</button>`).join('');
+  box.querySelectorAll('[data-fac]').forEach(b => { const on = b.dataset.fac === sel.value; b.setAttribute('aria-checked', String(on)); b.classList.toggle('is-on', on); });
+  box.classList.toggle('is-missing', !sel.value);
+};
+document.getElementById('fac-tiles').addEventListener('click', e => { const b = e.target.closest('[data-fac]'); if (!b) return; const sel = document.getElementById('facility'); if (sel.value === b.dataset.fac) return; sel.value = b.dataset.fac; sel.dispatchEvent(new Event('change', { bubbles: true })); syncFacTiles(); });
+document.getElementById('facility').addEventListener('change', () => syncFacTiles());
+syncFacTiles();
+// 12.18. 임시 저장: 입력은 저절로 저장되지만, 담당자가 직접 눌러 저장을 확인할 수 있게
+document.addEventListener('click', e => { if (!e.target.closest('[data-tmp-save]')) return;
+  if (!(window.CaseAPI && CaseAPI.cur)) { toast('저장할 사건이 없습니다'); return; }
+  if (typeof persistSurvey === 'function' && svOf(curPl)) persistSurvey();
+  CaseAPI.save(); const d = new Date(); toast(`임시 저장했습니다 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`); });
+if (window.Briefing) Briefing.mount({ cur: () => window.CaseAPI && CaseAPI.cur, save: () => CaseAPI.save() });
+// 사건 정보가 바뀌면 브리핑 칸 수 다시 계산(보이는 경우 다시 그림)
+['input', 'change', 'click'].forEach(ev => document.getElementById('form').addEventListener(ev, () => setTimeout(() => window.Briefing && Briefing.render(), 0)));
+try { const k = sessionStorage.getItem('fp-sub'); if (k) pcSub(k); } catch (e) { /* 무시 */ }
+</script>
+<!-- 12.8. 연습 모드(tutorial.js) 삭제 -->
+<!-- 12.7. 프로토타입: 의견·업무 질문(feedback.js)은 빼 둠 -->
+<script>
+// 사건 마무리(12.8.): status '마무리' + closedAt 기록(기록은 지우지 않음). 다시 누르면 마무리 취소
+(function () {
+  const btn = document.getElementById('case-close'), st = document.getElementById('close-st');
+  const sync = () => { const c = window.CaseAPI && CaseAPI.cur; const on = !!(c && c.status === '마무리');
+    btn.textContent = on ? '마무리 취소' : '사건 마무리'; btn.classList.toggle('btn-primary', !on); btn.disabled = !c;
+    const d = on && c.closedAt ? new Date(c.closedAt) : null;
+    st.textContent = on ? `마무리됨 ${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
+    document.getElementById('close-bar').classList.toggle('is-closed', on); };
+  btn.addEventListener('click', () => { const c = CaseAPI.cur; if (!c) return;
+    if (c.status === '마무리') { if (!confirm('사건 마무리를 취소하고 다시 진행 중으로 돌립니다. 계속할까요?')) return; c.status = c.prevStatus || '출동전'; delete c.closedAt; delete c.prevStatus; CaseAPI.save(); sync(); toast('마무리를 취소했습니다'); return; }
+    if (!confirm('사건을 마무리합니다.\n· 보고관리시스템에 두 보고서를 등록했는지 확인하세요.\n기록은 남고 사건 목록에 \'마무리\'로 표시됩니다.')) return;
+    c.prevStatus = c.status; c.status = '마무리'; c.closedAt = new Date().toISOString(); CaseAPI.save(); sync(); toast('사건을 마무리했습니다'); });
+  const o = window.onCaseOpen; window.onCaseOpen = c => { if (o) o(c); setTimeout(() => { sync(); window.goMiss && goMiss(); }, 0); };
+  sync();
+})();
+</script>
+<script>
+// 12.22. ② 현장조사(사용자 결정): 출동 준비의 '현장 화면 열기'·휴대폰 모양 겹쳐 보기를 없애고, 메뉴 '2 현장조사'에서 현장 화면(m.html)을 본문 안에 엶.
+// 현장 화면은 PC·태블릿·휴대폰 폭에 맞춰 넓어짐(m.html .m-embed). 마지막 '현장 조사 마치기' → ③ 보고서 1단계, 첫 단계 '‹' → 출동 준비
+(function () {
+  const fr = document.getElementById('fld-frame'), none = document.getElementById('fld-none');
+  const CIRC = '①②③④⑤⑥⑦⑧⑨';
+  let pl = 1, loaded = '';
+  const cur = () => window.CaseAPI && CaseAPI.cur;
+  // 위에 붙어 있는 줄(사건 줄·업무 단계 줄)을 뺀 높이를 현장 화면에 줌 → 바깥 쪽은 거의 움직이지 않고 현장 화면 안에서만 내려 봄
+  function stickH() { return ['.pc-header', '#rd-nav'].reduce((n, q) => { const el = document.querySelector(q); return n + (el && getComputedStyle(el).position === 'sticky' ? el.offsetHeight : 0); }, 0); }
+  function fit() {   // 12.22. 장소 고르기·동그라미 단계부터 화면 아래까지 보이게(그 아래 현장 화면이 남은 높이를 채움)
+    if (fr.hidden || document.getElementById('p2').hidden) return;
+    const top = stickH(), pls = document.getElementById('fld-pls'), anc = pls && !pls.hidden ? pls : document.getElementById('fld-steps');
+    const y = anc.getBoundingClientRect().top + scrollY - top - 8, above = fr.getBoundingClientRect().top - anc.getBoundingClientRect().top + 8;
+    fr.style.height = Math.max(420, innerHeight - top - above) + 'px';
+    if (Math.abs(scrollY - y) > 2) scrollTo(0, y);
+  }
+  window.renderFieldMenu = function () {   // 장소가 둘 이상이면 현장조사 단계 위에 장소 고르기
+    const c = cur(), P = c ? c.places || [] : [], box = document.getElementById('fld-pls');
+    if (pl > Math.max(1, P.length)) pl = 1;
+    box.hidden = P.length < 2;
+    box.innerHTML = P.length < 2 ? '' : P.map((p, k) => `<button type="button" data-fld-pl="${k + 1}" aria-pressed="${k + 1 === pl}">장소 ${CIRC[k] || k + 1} ${esc(p.kind)}</button>`).join('');
+  };
+  // 현장 화면이 알려 준 단계(phase)를 동그라미에 표시, 동그라미를 누르면 현장 화면의 그 단계로
+  function markPh(ph) { document.querySelectorAll('#fld-steps [data-fld-ph]').forEach(li => { const n = +li.dataset.fldPh; li.classList.toggle('cur', n === ph); li.classList.toggle('past', n < ph); if (n === ph) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
+  markPh(1);
+  window.openField = function (p) {
+    if (p) pl = +p;
+    const c = cur(); none.hidden = !!c; fr.hidden = !c;
+    renderFieldMenu();
+    if (!c) { loaded = ''; return; }
+    const h = 'm.html' + CaseModel.qrHash(c, pl);
+    if (h !== loaded) { markPh(1); fr.src = h.replace('m.html#', 'm.html?t=' + Date.now() + '#'); loaded = h; }   // 주소 뒤(#)만 바뀌면 다시 읽지 않으므로 매번 새로 엶(장소·사건 정보가 바뀐 경우)
+    setTimeout(fit, 0);
+  };
+  window.goField = function (p) { if (p) pl = +p; enterPanel('p2'); };
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-fld-pl]'); if (f) { goField(+f.dataset.fldPl); return; }
+    const ph = e.target.closest('[data-fld-ph]'); if (ph) { if (document.getElementById('p2').hidden) goField(); markPh(+ph.dataset.fldPh); try { fr.contentWindow.postMessage({ fp: 'go-phase', ph: +ph.dataset.fldPh }, '*'); } catch (er) { /* 무시 */ } return; }
+    if (e.target.closest('[data-fld-list]')) { plTarget = 'p2'; show('pl'); return; }
+    const m = e.target.closest('#m-preview'); if (m) { e.preventDefault(); goField(+m.dataset.pl || 1); }
+  });
+  addEventListener('resize', fit);
+  addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.fp === 'phone-done') { enterPanel('p3'); if (window.rpSub) rpSub('fs-2'); }   // 현장 조사 마치기 → 보고서 1단계(현장 기록 확인)
+    if (d.fp === 'phase' && e.source === fr.contentWindow) markPh(+d.ph);
+    if (d.fp === 'phone-back') { enterPanel('p1'); if (window.pcSub) pcSub('prep'); }   // 첫 단계에서 이전 → 출동 준비
+  });
+  { const o = window.onCaseOpen; window.onCaseOpen = c => { if (o) o(c); loaded = ''; pl = 1; if (!document.getElementById('p2').hidden) openField(); else renderFieldMenu(); }; }
+  window.Field = { open: openField, fit, frame: fr };
+})();
+</script>
+<script src="js/ui.js"></script>
+</body>
+</html>
