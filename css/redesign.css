@@ -957,3 +957,18 @@ html.m-embed .phase-bar { display: none !important; }   /* 단계는 바깥 동�
 /* 12.23. 현장 조치 처분 방식 안내(행정절차법) */
 .act-note { font-size: 12.5px; line-height: 1.55; color: var(--ink-3); background: #F7F8FA; border-radius: 8px; padding: 8px 10px; margin: 8px 0 12px; word-break: keep-all; }
 .act-note:empty { display: none; }
+/* 12.24. 검증 11: 사전 브리핑 식단 조사 기간 7일 안내 */
+.brief .br-menu-d { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #FFF7E6; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
+.brief .br-menu-d b { margin-right: 4px; color: #7A3E00; }
+/* 12.24. 검증 12: 관찰 결과 직접 입력 */
+.wf-opts .wf-memo { flex: 1 1 100%; margin-top: 2px; padding: 8px 10px; font: inherit; font-size: 14px; border: 1px solid #C7CCD4; border-radius: 8px; }
+/* 12.24. 검증 1: 내려받기 대체 단추 */
+.dl-bar { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #1F2937; color: #fff; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25); white-space: nowrap; }
+/* 12.24. 검증 34: 조리식품별 주요 점검(지침 p.54) */
+.wf-p54 { margin: 8px 0 10px; padding: 10px 12px; border-radius: 10px; background: #F3F6FA; font-size: 13.5px; line-height: 1.5; }
+.wf-p54-h { margin: 0 0 4px; font-weight: 700; } .wf-p54-h span { font-weight: 400; color: var(--ink-3, #6B7280); font-size: 12px; margin-left: 4px; }
+.wf-p54 ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; } .wf-p54 li b { display: block; } .wf-p54 li small { color: var(--ink-3, #6B7280); }
+.wf-p54-n { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3, #6B7280); }
+
+/* 12.24. 2차: 처분 기준 별도 카드는 위 구분선 없음 */
+#conf-pc .conf-box { margin-top: 0; padding-top: 0; border-top: 0; }

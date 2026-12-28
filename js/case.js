@@ -124,7 +124,7 @@
     const r = c.report, h = incubation(r), d = toDate(r.firstSymptomAt) || toDate(r.mealAt), P = pl ? (c.places || [])[pl - 1] : null;
     const q = new URLSearchParams({ c: c.caseId, b: r.bizType || '', w: r.water || '', f: (r.foods || []).join(','), m: (c.pre && c.pre.mealType) || '', u: r.upjong || '',
       p: c.places.map(p => p.kind).join(','), s: (r.symptoms || []).join(','), h: h == null ? '' : String(h), t: d ? String(d.getMonth() + 1) : '',
-      ma: r.mealAt || '', fs: r.firstSymptomAt || '', sg: (P && P.sigungu) || c.sigungu || '' });   // 공통 섭취·최초 증상 일시: 휴대폰에서 고칠 수 있게(개인정보 아님)
+      ma: r.mealAt || '', fs: r.firstSymptomAt || '', sg: (P && P.sigungu) || c.sigungu || '', dm: (c.pre && c.pre.dorm) || '' });   // 12.24. dm: 기숙사 학교(사전 정보)   // 공통 섭취·최초 증상 일시: 휴대폰에서 고칠 수 있게(개인정보 아님)
     if (P) q.set('pl', String(pl));
     return '#' + q.toString();
   }
